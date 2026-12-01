@@ -7,7 +7,7 @@
     "options": ["11", "10", "9", "12"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Association_football",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-02",
@@ -17,7 +17,7 @@
     "options": ["4 سنوات", "سنتان", "3 سنوات", "5 سنوات"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Summer_Olympic_Games",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-03",
@@ -27,7 +27,7 @@
     "options": ["45 دقيقة", "40 دقيقة", "30 دقيقة", "50 دقيقة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Association_football",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-04",
@@ -37,7 +37,7 @@
     "options": ["الشطرنج", "الطاولة", "الدومينو", "البلياردو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Checkmate",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-05",
@@ -47,7 +47,7 @@
     "options": ["5", "6", "7", "4"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Basketball",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-06",
@@ -57,7 +57,7 @@
     "options": ["الريشة الطائرة", "التنس", "الإسكواش", "تنس الطاولة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Badminton",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-07",
@@ -67,7 +67,7 @@
     "options": ["قطر", "الإمارات", "السعودية", "مصر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-08",
@@ -77,7 +77,7 @@
     "options": ["5", "4", "6", "7"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Olympic_symbols",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-09",
@@ -87,7 +87,7 @@
     "options": ["42 كيلومتراً", "21 كيلومتراً", "50 كيلومتراً", "30 كيلومتراً"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Marathon",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-10",
@@ -97,7 +97,7 @@
     "options": ["البيسبول", "الكريكيت", "الغولف", "الهوكي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Home_run",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-01",
@@ -107,7 +107,7 @@
     "options": ["الأوروغواي", "البرازيل", "الأرجنتين", "إيطاليا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-02",
@@ -117,7 +117,7 @@
     "options": ["أثينا", "باريس", "لندن", "روما"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-03",
@@ -127,7 +127,7 @@
     "options": ["3", "2", "4", "1"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Three-point_field_goal",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-04",
@@ -137,7 +137,7 @@
     "options": ["مصر", "المغرب", "تونس", "السعودية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Egypt_national_football_team",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-05",
@@ -147,7 +147,7 @@
     "options": ["64", "81", "100", "49"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Chessboard",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-06",
@@ -157,7 +157,7 @@
     "options": ["الغولف", "التنس", "الكريكيت", "البولو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Golf",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-07",
@@ -167,7 +167,7 @@
     "options": ["6", "5", "7", "9"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Volleyball",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-08",
@@ -177,7 +177,7 @@
     "options": ["تونس", "المغرب", "الجزائر", "مصر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Tunisia_national_football_team",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-09",
@@ -187,7 +187,7 @@
     "options": ["الجودو", "الملاكمة", "المصارعة الرومانية", "المبارزة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Black_belt_(martial_arts)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-10",
@@ -197,7 +197,7 @@
     "options": ["100 متر", "60 متراً", "200 متر", "50 متراً"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/100_metres",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-01",
@@ -207,7 +207,7 @@
     "options": ["المغرب", "السعودية", "الجزائر", "تونس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Morocco_national_football_team",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-02",
@@ -217,7 +217,7 @@
     "options": ["الإسكندرية", "القاهرة", "بيروت", "الدار البيضاء"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1953_Arab_Games",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-03",
@@ -227,7 +227,7 @@
     "options": ["7.26 كيلوغرام", "5 كيلوغرامات", "6 كيلوغرامات", "8 كيلوغرامات"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Shot_put",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-04",
@@ -237,7 +237,7 @@
     "options": ["إنجلترا", "الهند", "أستراليا", "جنوب أفريقيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cricket",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-05",
@@ -247,7 +247,7 @@
     "options": ["11 متراً", "9 أمتار", "12 متراً", "16.5 متراً"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Penalty_kick_(association_football)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-06",
@@ -257,7 +257,7 @@
     "options": ["3.05 أمتار", "2.75 متر", "3.35 أمتار", "2.90 متر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Basketball",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-07",
@@ -267,7 +267,7 @@
     "options": ["كأس هنري ديلوناي", "كأس جول ريميه", "كأس ستانلي", "كأس ديفيز"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/UEFA_European_Championship",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-08",
@@ -277,7 +277,7 @@
     "options": ["كأس جول ريميه", "كأس هنري ديلوناي", "كأس ستانلي", "كأس ديفيز"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Jules_Rimet_Trophy",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-09",
@@ -287,7 +287,7 @@
     "options": ["الجودو", "الكاراتيه", "التايكوندو", "الكندو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Judo",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-10",
@@ -297,6 +297,6 @@
     "options": ["18", "9", "12", "24"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Golf_course",
-    "verified": false
+    "verified": true
   }
 ]

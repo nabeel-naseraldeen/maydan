@@ -7,7 +7,7 @@
     "options": ["النيل", "الكونغو", "النيجر", "الزمبيزي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Nile",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-02",
@@ -17,7 +17,7 @@
     "options": ["الرباط", "الدار البيضاء", "مراكش", "فاس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Rabat",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-03",
@@ -27,7 +27,7 @@
     "options": ["آسيا", "أفريقيا", "أمريكا الشمالية", "أوروبا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Asia",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-04",
@@ -37,7 +37,7 @@
     "options": ["البحر المتوسط", "البحر الأحمر", "بحر العرب", "البحر الأسود"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Alexandria",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-05",
@@ -47,7 +47,7 @@
     "options": ["المحيط الهادئ", "المحيط الأطلسي", "المحيط الهندي", "المحيط المتجمد الشمالي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Pacific_Ocean",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-06",
@@ -57,7 +57,7 @@
     "options": ["الأردن", "سوريا", "مصر", "السعودية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Petra",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-07",
@@ -67,7 +67,7 @@
     "options": ["طوكيو", "أوساكا", "كيوتو", "سول"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Tokyo",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-08",
@@ -77,7 +77,7 @@
     "options": ["الصحراء الكبرى", "الربع الخالي", "صحراء غوبي", "صحراء كالاهاري"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sahara",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-09",
@@ -87,7 +87,7 @@
     "options": ["دجلة والفرات", "النيل والأردن", "العاصي والليطاني", "السند والغانج"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Tigris%E2%80%93Euphrates_river_system",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-10",
@@ -97,7 +97,7 @@
     "options": ["إيفرست", "كليمنجارو", "كي 2", "مون بلان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mount_Everest",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-01",
@@ -107,7 +107,7 @@
     "options": ["كانبرا", "سيدني", "ملبورن", "بيرث"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Canberra",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-02",
@@ -117,7 +117,7 @@
     "options": ["بايكال", "فيكتوريا", "تنجانيقا", "سوبيريور"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lake_Baikal",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-03",
@@ -127,7 +127,7 @@
     "options": ["جبل طارق", "باب المندب", "هرمز", "البوسفور"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Strait_of_Gibraltar",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-04",
@@ -137,7 +137,7 @@
     "options": ["البحر الميت", "وادي الموت", "منخفض القطارة", "بحيرة عسل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Dead_Sea",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-05",
@@ -147,7 +147,7 @@
     "options": ["أوتاوا", "تورنتو", "مونتريال", "فانكوفر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ottawa",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-06",
@@ -157,7 +157,7 @@
     "options": ["باب المندب", "هرمز", "جبل طارق", "ملقا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Bab-el-Mandeb",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-07",
@@ -167,7 +167,7 @@
     "options": ["زامبيا وزيمبابوي", "كينيا وتنزانيا", "أوغندا ورواندا", "مصر والسودان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Victoria_Falls",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-08",
@@ -177,7 +177,7 @@
     "options": ["الأنديز", "الهيمالايا", "جبال روكي", "جبال الألب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Andes",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-09",
@@ -187,7 +187,7 @@
     "options": ["أنقرة", "إسطنبول", "إزمير", "بورصة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ankara",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-10",
@@ -197,7 +197,7 @@
     "options": ["غرينلاند", "مدغشقر", "بورنيو", "غينيا الجديدة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Greenland",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-01",
@@ -207,7 +207,7 @@
     "options": ["موروني", "جيبوتي", "فكتوريا", "أنتاناناريفو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Moroni,_Comoros",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-02",
@@ -217,7 +217,7 @@
     "options": ["يانغتسي", "الغانج", "الميكونغ", "الفرات"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Yangtze",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-03",
@@ -227,7 +227,7 @@
     "options": ["مصر", "ليبيا", "تونس", "الجزائر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Siwa_Oasis",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-04",
@@ -237,7 +237,7 @@
     "options": ["كليمنجارو", "جبل كينيا", "توبقال", "رونزوري"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-05",
@@ -247,7 +247,7 @@
     "options": ["توبقال", "الشعانبي", "إيمي كوسي", "جبل كاترين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Toubkal",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-06",
@@ -257,7 +257,7 @@
     "options": ["تانا", "فيكتوريا", "ألبرت", "تشاد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lake_Tana",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-07",
@@ -267,7 +267,7 @@
     "options": ["بيرينغ", "ماجلان", "دريك", "ملقا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Bering_Strait",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-08",
@@ -277,7 +277,7 @@
     "options": ["فيكتوريا", "تنجانيقا", "ملاوي", "تشاد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lake_Victoria",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-09",
@@ -287,7 +287,7 @@
     "options": ["نواكشوط", "نواذيبو", "باماكو", "داكار"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Nouakchott",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-10",
@@ -297,6 +297,6 @@
     "options": ["الربع الخالي", "النفود", "الدهناء", "صحراء سيناء"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Rub%27_al_Khali",
-    "verified": false
+    "verified": true
   }
 ]

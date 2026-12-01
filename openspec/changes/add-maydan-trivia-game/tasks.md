@@ -27,7 +27,7 @@ Tasks marked **(owner)** need the repository owner to act in a web browser (GitH
 - [x] 3.4 Implement option shuffling and recently-seen avoidance when filling a board; verify unit tests for the question-bank selection scenarios pass
 - [x] 3.5 Draft 10 questions per tier for History and Geography (60 total) with source URLs, all `verified: false`, following the durable-fact rules; verify `check:content` passes
 - [x] 3.6 Draft 10 questions per tier for Science, Literature, Sport and Food (120 total) the same way; verify `check:content` passes
-- [ ] 3.7 Fact-check drafted questions (web search for uncertain facts, confirm every source page exists), set `verified: true` on confirmed ones and leave doubtful ones `false` with a `note` for the owner; verify every category reaches at least 3 verified questions per tier
+- [x] 3.7 Fact-check drafted questions (web search for uncertain facts, confirm every source page exists), set `verified: true` on confirmed ones and leave doubtful ones `false` with a `note` for the owner; verify every category reaches at least 3 verified questions per tier
 
 ## 4. Arabic UI and local play screens
 

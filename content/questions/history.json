@@ -7,7 +7,7 @@
     "options": ["دمشق", "بغداد", "القاهرة", "قرطبة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Umayyad_Mosque",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-02",
@@ -17,7 +17,7 @@
     "options": ["خوفو", "خفرع", "منقرع", "رمسيس الثاني"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-03",
@@ -27,7 +27,7 @@
     "options": ["صلاح الدين الأيوبي", "الظاهر بيبرس", "نور الدين زنكي", "سيف الدين قطز"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Saladin",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-04",
@@ -37,7 +37,7 @@
     "options": ["الأنباط", "الرومان", "الفينيقيون", "الآشوريون"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Petra",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-05",
@@ -47,7 +47,7 @@
     "options": ["1914", "1918", "1939", "1905"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/World_War_I",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-06",
@@ -57,7 +57,7 @@
     "options": ["1945", "1939", "1950", "1918"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/World_War_II",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-07",
@@ -67,7 +67,7 @@
     "options": ["بغداد", "دمشق", "القاهرة", "الكوفة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Baghdad",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-08",
@@ -77,7 +77,7 @@
     "options": ["بلاد الرافدين", "بلاد الشام", "وادي النيل", "وادي السند"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mesopotamia",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-09",
@@ -87,7 +87,7 @@
     "options": ["نيل أرمسترونغ", "يوري غاغارين", "باز ألدرين", "مايكل كولينز"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Neil_Armstrong",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-10",
@@ -97,7 +97,7 @@
     "options": ["الدولة العثمانية", "الدولة المملوكية", "الدولة الصفوية", "الدولة السلجوقية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-01",
@@ -107,7 +107,7 @@
     "options": ["1492", "1258", "1453", "1517"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Fall_of_Granada",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-02",
@@ -117,7 +117,7 @@
     "options": ["1258", "1492", "1099", "1171"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Siege_of_Baghdad_(1258)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-03",
@@ -127,7 +127,7 @@
     "options": ["طارق بن زياد", "موسى بن نصير", "عقبة بن نافع", "عبد الرحمن الداخل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Tariq_ibn_Ziyad",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-04",
@@ -137,7 +137,7 @@
     "options": ["عين جالوت", "حطين", "اليرموك", "القادسية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Battle_of_Ain_Jalut",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-05",
@@ -147,7 +147,7 @@
     "options": ["1869", "1956", "1882", "1798"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Suez_Canal",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-06",
@@ -157,7 +157,7 @@
     "options": ["حمورابي", "نبوخذ نصر", "سرجون الأكدي", "آشور بانيبال"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-07",
@@ -167,7 +167,7 @@
     "options": ["الدولة الفاطمية", "الدولة الأيوبية", "الدولة الطولونية", "الدولة المملوكية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cairo",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-08",
@@ -177,7 +177,7 @@
     "options": ["1989", "1991", "1961", "1975"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Berlin_Wall",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-09",
@@ -187,7 +187,7 @@
     "options": ["ابن بطوطة", "ابن خلدون", "الإدريسي", "ابن جبير"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ibn_Battuta",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-10",
@@ -197,7 +197,7 @@
     "options": ["حطين", "عين جالوت", "الزلاقة", "ملاذكرد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Battle_of_Hattin",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-01",
@@ -207,7 +207,7 @@
     "options": ["1086", "1212", "1031", "1144"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Battle_of_Sagrajas",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-02",
@@ -217,7 +217,7 @@
     "options": ["سامراء", "الرقة", "واسط", "الكوفة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Samarra",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-03",
@@ -227,7 +227,7 @@
     "options": ["الأموية", "العباسية", "الفاطمية", "الموحدية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Emirate_of_C%C3%B3rdoba",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-04",
@@ -237,7 +237,7 @@
     "options": ["سايكس بيكو", "فرساي", "لوزان", "سيفر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sykes%E2%80%93Picot_Agreement",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-05",
@@ -247,7 +247,7 @@
     "options": ["آشور بانيبال", "حمورابي", "سرجون الثاني", "سنحاريب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-06",
@@ -257,7 +257,7 @@
     "options": ["فاس", "القيروان", "تونس", "مراكش"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/University_of_al-Qarawiyyin",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-07",
@@ -267,7 +267,7 @@
     "options": ["أحمد بن طولون", "جوهر الصقلي", "محمد بن طغج الإخشيد", "الظاهر بيبرس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ahmad_ibn_Tulun",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-08",
@@ -277,7 +277,7 @@
     "options": ["زنوبيا", "كليوباترا", "بلقيس", "نفرتيتي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Zenobia",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-09",
@@ -287,7 +287,7 @@
     "options": ["ملاذكرد", "حطين", "اليرموك", "نهاوند"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Battle_of_Manzikert",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-10",
@@ -297,6 +297,6 @@
     "options": ["الإدريسي", "ابن بطوطة", "المسعودي", "ياقوت الحموي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Muhammad_al-Idrisi",
-    "verified": false
+    "verified": true
   }
 ]

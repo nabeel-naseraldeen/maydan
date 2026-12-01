@@ -84,7 +84,7 @@ For local two-window testing without Supabase, open the dev server twice with `?
 
 ### Questions
 
-Questions live in `content/questions/<category>.json`. Every question needs a source URL and starts as `"verified": false`; only `"verified": true` questions ship in builds, and a category appears only when it has at least 3 verified questions per point value. To review: open the `source`, confirm the correct option is the one at `answer`, that the fact does not change over time, and that the difficulty fits the points, then set `verified` to `true`. Option order is shuffled in the game, so the position of the correct answer in the file does not matter.
+Questions live in `content/questions/<category>.json`. Every question needs a source URL and starts as `"verified": false`; it is set to `true` after an AI fact-check (web search for uncertain facts, and the `Check question sources` workflow confirming each source page exists). Only `"verified": true` questions ship in builds, and a category appears only when it has at least 3 verified questions per point value. To review: open the `source`, confirm the correct option is the one at `answer`, that the fact does not change over time, and that the difficulty fits the points, then set `verified` to `true`. Option order is shuffled in the game, so the position of the correct answer in the file does not matter.
 
 ### One-time setup by the repository owner
 
