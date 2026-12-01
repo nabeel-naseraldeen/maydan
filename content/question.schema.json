@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nabeel-naseraldeen.github.io/maydan/question.schema.json",
+  "title": "Maydan question record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "category", "points", "question", "options", "answer", "source", "verified"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "category": { "type": "string", "minLength": 1 },
+    "points": { "enum": [200, 400, 600] },
+    "question": { "type": "string", "minLength": 5 },
+    "options": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "answer": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "source": { "type": "string", "pattern": "^https://\\S+$" },
+    "verified": { "type": "boolean" },
+    "note": { "type": "string" }
+  }
+}

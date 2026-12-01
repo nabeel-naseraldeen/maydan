@@ -1,0 +1,61 @@
+[
+  {
+    "id": "history-bad-three-options",
+    "category": "history",
+    "points": 200,
+    "question": "سؤال بثلاثة خيارات فقط؟",
+    "options": ["أ", "ب", "ج"],
+    "answer": 0,
+    "source": "https://example.org/a",
+    "verified": false
+  },
+  {
+    "id": "history-dup",
+    "category": "history",
+    "points": 400,
+    "question": "سؤال مكرر المعرف؟",
+    "options": ["أ", "ب", "ج", "د"],
+    "answer": 1,
+    "source": "https://example.org/b",
+    "verified": false
+  },
+  {
+    "id": "history-dup",
+    "category": "history",
+    "points": 400,
+    "question": "سؤال مكرر المعرف مرة أخرى؟",
+    "options": ["أ", "ب", "ج", "د"],
+    "answer": 1,
+    "source": "https://example.org/c",
+    "verified": false
+  },
+  {
+    "id": "history-no-source",
+    "category": "history",
+    "points": 600,
+    "question": "سؤال بلا مصدر؟",
+    "options": ["أ", "ب", "ج", "د"],
+    "answer": 2,
+    "verified": false
+  },
+  {
+    "id": "history-http-source",
+    "category": "history",
+    "points": 600,
+    "question": "سؤال بمصدر غير آمن؟",
+    "options": ["أ", "ب", "ج", "د"],
+    "answer": 2,
+    "source": "http://example.org/d",
+    "verified": false
+  },
+  {
+    "id": "history-same-options",
+    "category": "history",
+    "points": 600,
+    "question": "سؤال بخيارات متكررة؟",
+    "options": ["أ", "ب", "ب ", "د"],
+    "answer": 2,
+    "source": "https://example.org/e",
+    "verified": false
+  }
+]

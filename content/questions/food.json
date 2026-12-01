@@ -1,0 +1,302 @@
+[
+  {
+    "id": "food-200-01",
+    "category": "food",
+    "points": 200,
+    "question": "ما المكوّن الرئيسي لطبق الحمّص بالطحينة؟",
+    "options": ["الحمص", "الفول", "العدس", "الفاصولياء"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hummus",
+    "verified": false
+  },
+  {
+    "id": "food-200-02",
+    "category": "food",
+    "points": 200,
+    "question": "من أي حبوب يُصنع البرغل؟",
+    "options": ["القمح", "الأرز", "الذرة", "الشعير"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Bulgur",
+    "verified": false
+  },
+  {
+    "id": "food-200-03",
+    "category": "food",
+    "points": 200,
+    "question": "ما المكوّن الأساسي للطحينة؟",
+    "options": ["السمسم", "الفول السوداني", "اللوز", "بذور عباد الشمس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tahini",
+    "verified": false
+  },
+  {
+    "id": "food-200-04",
+    "category": "food",
+    "points": 200,
+    "question": "ما الطبق المغاربي المصنوع من حبيبات السميد المطهوة على البخار؟",
+    "options": ["الكسكس", "البرغل", "الفريكة", "الأرز"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Couscous",
+    "verified": false
+  },
+  {
+    "id": "food-200-05",
+    "category": "food",
+    "points": 200,
+    "question": "ما المكوّن الرئيسي للطعمية (الفلافل) في مصر؟",
+    "options": ["الفول", "الحمص", "العدس", "البازلاء"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Falafel",
+    "verified": false
+  },
+  {
+    "id": "food-200-06",
+    "category": "food",
+    "points": 200,
+    "question": "من أي ثمرة يُستخرج الزيت الأشهر في مطبخ البحر المتوسط؟",
+    "options": ["الزيتون", "جوز الهند", "الذرة", "الأفوكادو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Olive_oil",
+    "verified": false
+  },
+  {
+    "id": "food-200-07",
+    "category": "food",
+    "points": 200,
+    "question": "من أي بلد أصل البيتزا؟",
+    "options": ["إيطاليا", "فرنسا", "اليونان", "إسبانيا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Pizza",
+    "verified": false
+  },
+  {
+    "id": "food-200-08",
+    "category": "food",
+    "points": 200,
+    "question": "«العجوة» صنف من أصناف أي ثمرة؟",
+    "options": ["التمر", "التين", "العنب", "المشمش"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Date_palm",
+    "verified": false
+  },
+  {
+    "id": "food-200-09",
+    "category": "food",
+    "points": 200,
+    "question": "ما المكوّن الرئيسي للتبولة؟",
+    "options": ["البقدونس", "الخس", "الملفوف", "السبانخ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tabbouleh",
+    "verified": false
+  },
+  {
+    "id": "food-200-10",
+    "category": "food",
+    "points": 200,
+    "question": "ما الطبق الإيطالي المكوّن من طبقات العجين واللحم والصلصة والجبن؟",
+    "options": ["اللازانيا", "الريزوتو", "البيتزا", "الرافيولي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Lasagna",
+    "verified": false
+  },
+  {
+    "id": "food-400-01",
+    "category": "food",
+    "points": 400,
+    "question": "في أي بلد تُعد الكبسة طبقاً وطنياً؟",
+    "options": ["السعودية", "المغرب", "لبنان", "مصر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Kabsa",
+    "verified": false
+  },
+  {
+    "id": "food-400-02",
+    "category": "food",
+    "points": 400,
+    "question": "ما التابل الذي يُستخرج من مياسم زهرة ويُعد من أغلى التوابل وزناً؟",
+    "options": ["الزعفران", "الهيل", "القرفة", "الفانيليا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Saffron",
+    "verified": false
+  },
+  {
+    "id": "food-400-03",
+    "category": "food",
+    "points": 400,
+    "question": "ما الطبق الفلسطيني المكوّن من خبز الطابون والدجاج والبصل والسماق؟",
+    "options": ["المسخّن", "المقلوبة", "المنسف", "الكنافة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Musakhan",
+    "verified": false
+  },
+  {
+    "id": "food-400-04",
+    "category": "food",
+    "points": 400,
+    "question": "ما المكوّنان الأساسيان لطبق المجدّرة؟",
+    "options": ["العدس والأرز أو البرغل", "الحمص والطحينة", "الفول والبيض", "الفاصولياء واللحم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mujaddara",
+    "verified": false
+  },
+  {
+    "id": "food-400-05",
+    "category": "food",
+    "points": 400,
+    "question": "ما الطبق الأردني الوطني المطبوخ باللبن الجميد؟",
+    "options": ["المنسف", "المقلوبة", "الكبسة", "المندي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mansaf",
+    "verified": false
+  },
+  {
+    "id": "food-400-06",
+    "category": "food",
+    "points": 400,
+    "question": "ما اسم الخبز الإثيوبي الإسفنجي المصنوع من دقيق التيف؟",
+    "options": ["الإنجيرا", "التورتيا", "النان", "البيتا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Injera",
+    "verified": false
+  },
+  {
+    "id": "food-400-07",
+    "category": "food",
+    "points": 400,
+    "question": "من أي حبوب تُصنع الشوكولاتة؟",
+    "options": ["الكاكاو", "البن", "الخرّوب", "الفانيليا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cocoa_bean",
+    "verified": false
+  },
+  {
+    "id": "food-400-08",
+    "category": "food",
+    "points": 400,
+    "question": "ما الحلوى العربية المصنوعة من العجين والجبن والمسقية بالقطر؟",
+    "options": ["الكنافة", "البقلاوة", "البسبوسة", "القطايف"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Knafeh",
+    "verified": false
+  },
+  {
+    "id": "food-400-09",
+    "category": "food",
+    "points": 400,
+    "question": "ما الطبق الياباني المكوّن من الأرز المتبَّل بالخل مع السمك غالباً؟",
+    "options": ["السوشي", "الرامن", "التمبورا", "الأودون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sushi",
+    "verified": false
+  },
+  {
+    "id": "food-400-10",
+    "category": "food",
+    "points": 400,
+    "question": "ما التابل الذي يمنح الكاري لونه الأصفر؟",
+    "options": ["الكركم", "الزعفران", "الكمون", "الزنجبيل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Turmeric",
+    "verified": false
+  },
+  {
+    "id": "food-600-01",
+    "category": "food",
+    "points": 600,
+    "question": "ما الطبق المغربي الذي يُطهى في إناء فخاري مخروطي الغطاء يحمل الاسم نفسه؟",
+    "options": ["الطاجين", "الكسكس", "الحريرة", "البسطيلة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tajine",
+    "verified": false
+  },
+  {
+    "id": "food-600-02",
+    "category": "food",
+    "points": 600,
+    "question": "ما الحساء المغربي الذي يُقدَّم كثيراً على مائدة الإفطار في رمضان؟",
+    "options": ["الحريرة", "البيصارة", "الملوخية", "شوربة العدس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Harira",
+    "verified": false
+  },
+  {
+    "id": "food-600-03",
+    "category": "food",
+    "points": 600,
+    "question": "من أوراق أي نبات تُطبخ الملوخية؟",
+    "options": ["الجوت", "السبانخ", "الخبيزة", "البقلة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mulukhiyah",
+    "verified": false
+  },
+  {
+    "id": "food-600-04",
+    "category": "food",
+    "points": 600,
+    "question": "ما هي الفريكة؟",
+    "options": ["قمح أخضر محمّص", "أرز بري", "ذرة مطحونة", "شعير مقشور"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Freekeh",
+    "verified": false
+  },
+  {
+    "id": "food-600-05",
+    "category": "food",
+    "points": 600,
+    "question": "ما الطبق اليمني الذي يُطهى فيه اللحم والأرز في حفرة تحت الأرض؟",
+    "options": ["المندي", "الكبسة", "المضغوط", "الزربيان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mandi_(food)",
+    "verified": false
+  },
+  {
+    "id": "food-600-06",
+    "category": "food",
+    "points": 600,
+    "question": "ما الفطيرة المغربية المحشوة بالدجاج أو الحمام واللوز والمرشوشة بالسكر والقرفة؟",
+    "options": ["البسطيلة", "المسمّن", "البريوات", "الرغايف"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Pastilla",
+    "verified": false
+  },
+  {
+    "id": "food-600-07",
+    "category": "food",
+    "points": 600,
+    "question": "ما نوع العجين المستخدم في البقلاوة؟",
+    "options": ["عجين الفيلو الرقيق", "عجين البيتزا", "عجين الكرواسون", "عجين الخبز"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Baklava",
+    "verified": false
+  },
+  {
+    "id": "food-600-08",
+    "category": "food",
+    "points": 600,
+    "question": "أي بلد عربي يشتهر بطبق الكشري؟",
+    "options": ["مصر", "السودان", "ليبيا", "العراق"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Koshary",
+    "verified": false
+  },
+  {
+    "id": "food-600-09",
+    "category": "food",
+    "points": 600,
+    "question": "من أي حبوب يُصنع طبق الهريس؟",
+    "options": ["القمح", "الأرز", "الذرة", "الشوفان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Harees",
+    "verified": false
+  },
+  {
+    "id": "food-600-10",
+    "category": "food",
+    "points": 600,
+    "question": "ما التابل الأحمر الحامض الذي يُرش على الفتوش؟",
+    "options": ["السماق", "الزعتر", "البابريكا", "الكركم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sumac",
+    "verified": false
+  }
+]

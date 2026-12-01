@@ -1,0 +1,33 @@
+export type DigitStyle = 'arabic' | 'western';
+
+export interface Settings {
+  digits: DigitStyle;
+  name: string;
+  iosGuideDismissed: boolean;
+}
+
+const KEY = 'maydan.settings';
+const DEFAULTS: Settings = { digits: 'arabic', name: '', iosGuideDismissed: false };
+
+export function loadSettings(): Settings {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return { ...DEFAULTS };
+    const parsed = JSON.parse(raw) as Partial<Settings>;
+    return {
+      digits: parsed.digits === 'western' ? 'western' : 'arabic',
+      name: typeof parsed.name === 'string' ? parsed.name : '',
+      iosGuideDismissed: parsed.iosGuideDismissed === true,
+    };
+  } catch {
+    return { ...DEFAULTS };
+  }
+}
+
+export function saveSettings(settings: Settings): void {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(settings));
+  } catch {
+    // storage unavailable (private mode): settings last for this session only
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "history-test-1",
+    "category": "history",
+    "points": 200,
+    "question": "في أي مدينة يقع المسجد الأموي؟",
+    "options": ["دمشق", "بغداد", "القاهرة", "تونس"],
+    "answer": 0,
+    "source": "https://ar.wikipedia.org/wiki/الجامع_الأموي",
+    "verified": false
+  }
+]

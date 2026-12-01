@@ -1,0 +1,312 @@
+[
+  {
+    "id": "science-200-01",
+    "category": "science",
+    "points": 200,
+    "question": "ما الكوكب الأقرب إلى الشمس؟",
+    "options": ["عطارد", "الزهرة", "المريخ", "الأرض"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+    "verified": false
+  },
+  {
+    "id": "science-200-02",
+    "category": "science",
+    "points": 200,
+    "question": "ما الغاز الذي تمتصه النباتات في عملية البناء الضوئي؟",
+    "options": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيليوم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Photosynthesis",
+    "verified": false
+  },
+  {
+    "id": "science-200-03",
+    "category": "science",
+    "points": 200,
+    "question": "ما أكبر كواكب المجموعة الشمسية؟",
+    "options": ["المشتري", "زحل", "الأرض", "نبتون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Jupiter",
+    "verified": false
+  },
+  {
+    "id": "science-200-04",
+    "category": "science",
+    "points": 200,
+    "question": "ما العضو الذي يضخ الدم في جسم الإنسان؟",
+    "options": ["القلب", "الرئة", "الكبد", "الكلية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Heart",
+    "verified": false
+  },
+  {
+    "id": "science-200-05",
+    "category": "science",
+    "points": 200,
+    "question": "عند أي درجة مئوية يغلي الماء النقي عند مستوى سطح البحر؟",
+    "options": ["100", "90", "80", "120"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Boiling_point",
+    "verified": false
+  },
+  {
+    "id": "science-200-06",
+    "category": "science",
+    "points": 200,
+    "question": "ما أقرب نجم إلى الأرض؟",
+    "options": ["الشمس", "الشعرى اليمانية", "بروكسيما قنطورس", "نجم القطب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sun",
+    "verified": false
+  },
+  {
+    "id": "science-200-07",
+    "category": "science",
+    "points": 200,
+    "question": "ما الغاز الأكثر وفرة في الغلاف الجوي للأرض؟",
+    "options": ["النيتروجين", "الأكسجين", "ثاني أكسيد الكربون", "الأرغون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+    "verified": false
+  },
+  {
+    "id": "science-200-08",
+    "category": "science",
+    "points": 200,
+    "question": "ما أكبر عضو في جسم الإنسان؟",
+    "options": ["الجلد", "الكبد", "الدماغ", "الرئتان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Skin",
+    "verified": false
+  },
+  {
+    "id": "science-200-09",
+    "category": "science",
+    "points": 200,
+    "question": "كم عدد أرجل الحشرة البالغة؟",
+    "options": ["6", "8", "4", "10"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Insect",
+    "verified": false
+  },
+  {
+    "id": "science-200-10",
+    "category": "science",
+    "points": 200,
+    "question": "أي كوكب يُعرف بالكوكب الأحمر؟",
+    "options": ["المريخ", "الزهرة", "عطارد", "زحل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mars",
+    "verified": false
+  },
+  {
+    "id": "science-400-01",
+    "category": "science",
+    "points": 400,
+    "question": "ما العنصر الكيميائي الذي عدده الذري 1؟",
+    "options": ["الهيدروجين", "الهيليوم", "الأكسجين", "الكربون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hydrogen",
+    "verified": false
+  },
+  {
+    "id": "science-400-02",
+    "category": "science",
+    "points": 400,
+    "question": "من العالم الذي وضع قوانين الحركة الثلاثة؟",
+    "options": ["إسحاق نيوتن", "ألبرت أينشتاين", "غاليليو غاليلي", "يوهانس كبلر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion",
+    "verified": false
+  },
+  {
+    "id": "science-400-03",
+    "category": "science",
+    "points": 400,
+    "question": "ما أصلب مادة طبيعية معروفة؟",
+    "options": ["الألماس", "الحديد", "الكوارتز", "الياقوت"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Diamond",
+    "verified": false
+  },
+  {
+    "id": "science-400-04",
+    "category": "science",
+    "points": 400,
+    "question": "كم عدد الكروموسومات في الخلية الجسدية البشرية الطبيعية؟",
+    "options": ["46", "23", "44", "48"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Chromosome",
+    "verified": false
+  },
+  {
+    "id": "science-400-05",
+    "category": "science",
+    "points": 400,
+    "question": "ما الجسيم الذي يحمل شحنة سالبة في الذرة؟",
+    "options": ["الإلكترون", "البروتون", "النيوترون", "الفوتون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Electron",
+    "verified": false
+  },
+  {
+    "id": "science-400-06",
+    "category": "science",
+    "points": 400,
+    "question": "ما العضيّة المسؤولة عن إنتاج معظم طاقة الخلية؟",
+    "options": ["الميتوكوندريا", "النواة", "الرايبوسوم", "جهاز غولجي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mitochondrion",
+    "verified": false
+  },
+  {
+    "id": "science-400-07",
+    "category": "science",
+    "points": 400,
+    "question": "من اكتشف البنسلين؟",
+    "options": ["ألكسندر فليمنغ", "لويس باستور", "ماري كوري", "إدوارد جينر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Penicillin",
+    "verified": false
+  },
+  {
+    "id": "science-400-08",
+    "category": "science",
+    "points": 400,
+    "question": "كم تبلغ سرعة الضوء في الفراغ تقريباً؟",
+    "options": [
+      "300 ألف كيلومتر في الثانية",
+      "30 ألف كيلومتر في الثانية",
+      "3 آلاف كيلومتر في الثانية",
+      "3 ملايين كيلومتر في الثانية"
+    ],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Speed_of_light",
+    "verified": false
+  },
+  {
+    "id": "science-400-09",
+    "category": "science",
+    "points": 400,
+    "question": "أي كوكب يملك أوضح نظام حلقات في المجموعة الشمسية؟",
+    "options": ["زحل", "المشتري", "أورانوس", "نبتون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Saturn",
+    "verified": false
+  },
+  {
+    "id": "science-400-10",
+    "category": "science",
+    "points": 400,
+    "question": "أي فيتامين ينتجه الجلد عند التعرض لأشعة الشمس؟",
+    "options": ["فيتامين د", "فيتامين ج", "فيتامين أ", "فيتامين ب12"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Vitamin_D",
+    "verified": false
+  },
+  {
+    "id": "science-600-01",
+    "category": "science",
+    "points": 600,
+    "question": "ما العنصر الأكثر وفرة في القشرة الأرضية؟",
+    "options": ["الأكسجين", "السيليكون", "الحديد", "الألمنيوم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust",
+    "verified": false
+  },
+  {
+    "id": "science-600-02",
+    "category": "science",
+    "points": 600,
+    "question": "من العالم صاحب «كتاب المناظر» في علم البصريات؟",
+    "options": ["ابن الهيثم", "ابن سينا", "الخوارزمي", "البيروني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ibn_al-Haytham",
+    "verified": false
+  },
+  {
+    "id": "science-600-03",
+    "category": "science",
+    "points": 600,
+    "question": "من العالم الذي يُنسب إليه قانون التناسب العكسي بين ضغط الغاز وحجمه عند ثبات الحرارة؟",
+    "options": ["روبرت بويل", "جاك شارل", "أميديو أفوغادرو", "جون دالتون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Boyle%27s_law",
+    "verified": false
+  },
+  {
+    "id": "science-600-04",
+    "category": "science",
+    "points": 600,
+    "question": "ما الوحدة الدولية لقياس شدة التيار الكهربائي؟",
+    "options": ["الأمبير", "الفولت", "الأوم", "الواط"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ampere",
+    "verified": false
+  },
+  {
+    "id": "science-600-05",
+    "category": "science",
+    "points": 600,
+    "question": "من أول شخص فاز بجائزة نوبل مرتين؟",
+    "options": ["ماري كوري", "لينوس باولنغ", "ألبرت أينشتاين", "نيلز بور"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Marie_Curie",
+    "verified": false
+  },
+  {
+    "id": "science-600-06",
+    "category": "science",
+    "points": 600,
+    "question": "ما العدد الذري للكربون؟",
+    "options": ["6", "8", "12", "14"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Carbon",
+    "verified": false
+  },
+  {
+    "id": "science-600-07",
+    "category": "science",
+    "points": 600,
+    "question": "من العالم الذي اشتُقت من اسمه كلمة «خوارزمية»؟",
+    "options": ["محمد بن موسى الخوارزمي", "يعقوب الكندي", "أبو بكر الرازي", "جابر بن حيان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Muhammad_ibn_Musa_al-Khwarizmi",
+    "verified": false
+  },
+  {
+    "id": "science-600-08",
+    "category": "science",
+    "points": 600,
+    "question": "أي غدة تفرز هرمون الإنسولين؟",
+    "options": ["البنكرياس", "الغدة الدرقية", "الغدة الكظرية", "الغدة النخامية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Insulin",
+    "verified": false
+  },
+  {
+    "id": "science-600-09",
+    "category": "science",
+    "points": 600,
+    "question": "ما أقرب مجرة حلزونية كبيرة إلى مجرة درب التبانة؟",
+    "options": [
+      "أندروميدا (المرأة المسلسلة)",
+      "مجرة المثلث",
+      "سحابة ماجلان الكبرى",
+      "مجرة الدوامة"
+    ],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Andromeda_Galaxy",
+    "verified": false
+  },
+  {
+    "id": "science-600-10",
+    "category": "science",
+    "points": 600,
+    "question": "ما أخف الغازات النبيلة؟",
+    "options": ["الهيليوم", "النيون", "الأرغون", "الكريبتون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Helium",
+    "verified": false
+  }
+]

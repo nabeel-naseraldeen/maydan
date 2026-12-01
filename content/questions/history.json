@@ -1,0 +1,302 @@
+[
+  {
+    "id": "history-200-01",
+    "category": "history",
+    "points": 200,
+    "question": "في أي مدينة يقع الجامع الأموي الكبير؟",
+    "options": ["دمشق", "بغداد", "القاهرة", "قرطبة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Umayyad_Mosque",
+    "verified": false
+  },
+  {
+    "id": "history-200-02",
+    "category": "history",
+    "points": 200,
+    "question": "لأي فرعون بُني الهرم الأكبر في الجيزة؟",
+    "options": ["خوفو", "خفرع", "منقرع", "رمسيس الثاني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+    "verified": false
+  },
+  {
+    "id": "history-200-03",
+    "category": "history",
+    "points": 200,
+    "question": "من القائد الذي استعاد القدس من الصليبيين عام 1187م؟",
+    "options": ["صلاح الدين الأيوبي", "الظاهر بيبرس", "نور الدين زنكي", "سيف الدين قطز"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Saladin",
+    "verified": false
+  },
+  {
+    "id": "history-200-04",
+    "category": "history",
+    "points": 200,
+    "question": "أي شعب قديم بنى مدينة البتراء؟",
+    "options": ["الأنباط", "الرومان", "الفينيقيون", "الآشوريون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Petra",
+    "verified": false
+  },
+  {
+    "id": "history-200-05",
+    "category": "history",
+    "points": 200,
+    "question": "في أي عام بدأت الحرب العالمية الأولى؟",
+    "options": ["1914", "1918", "1939", "1905"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/World_War_I",
+    "verified": false
+  },
+  {
+    "id": "history-200-06",
+    "category": "history",
+    "points": 200,
+    "question": "في أي عام انتهت الحرب العالمية الثانية؟",
+    "options": ["1945", "1939", "1950", "1918"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/World_War_II",
+    "verified": false
+  },
+  {
+    "id": "history-200-07",
+    "category": "history",
+    "points": 200,
+    "question": "أي مدينة أسسها الخليفة العباسي أبو جعفر المنصور عاصمةً له؟",
+    "options": ["بغداد", "دمشق", "القاهرة", "الكوفة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Baghdad",
+    "verified": false
+  },
+  {
+    "id": "history-200-08",
+    "category": "history",
+    "points": 200,
+    "question": "ما اسم المنطقة التاريخية التي نشأت فيها حضارات سومر وبابل بين دجلة والفرات؟",
+    "options": ["بلاد الرافدين", "بلاد الشام", "وادي النيل", "وادي السند"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mesopotamia",
+    "verified": false
+  },
+  {
+    "id": "history-200-09",
+    "category": "history",
+    "points": 200,
+    "question": "من أول إنسان مشى على سطح القمر؟",
+    "options": ["نيل أرمسترونغ", "يوري غاغارين", "باز ألدرين", "مايكل كولينز"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Neil_Armstrong",
+    "verified": false
+  },
+  {
+    "id": "history-200-10",
+    "category": "history",
+    "points": 200,
+    "question": "أي دولة فتحت القسطنطينية عام 1453م؟",
+    "options": ["الدولة العثمانية", "الدولة المملوكية", "الدولة الصفوية", "الدولة السلجوقية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+    "verified": false
+  },
+  {
+    "id": "history-400-01",
+    "category": "history",
+    "points": 400,
+    "question": "في أي عام سقطت غرناطة، آخر ممالك المسلمين في الأندلس؟",
+    "options": ["1492", "1258", "1453", "1517"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Fall_of_Granada",
+    "verified": false
+  },
+  {
+    "id": "history-400-02",
+    "category": "history",
+    "points": 400,
+    "question": "في أي عام سقطت بغداد على يد المغول؟",
+    "options": ["1258", "1492", "1099", "1171"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Siege_of_Baghdad_(1258)",
+    "verified": false
+  },
+  {
+    "id": "history-400-03",
+    "category": "history",
+    "points": 400,
+    "question": "من القائد الذي عبر المضيق إلى الأندلس عام 711م؟",
+    "options": ["طارق بن زياد", "موسى بن نصير", "عقبة بن نافع", "عبد الرحمن الداخل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tariq_ibn_Ziyad",
+    "verified": false
+  },
+  {
+    "id": "history-400-04",
+    "category": "history",
+    "points": 400,
+    "question": "في أي معركة هزم المماليك المغولَ عام 1260م؟",
+    "options": ["عين جالوت", "حطين", "اليرموك", "القادسية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Ain_Jalut",
+    "verified": false
+  },
+  {
+    "id": "history-400-05",
+    "category": "history",
+    "points": 400,
+    "question": "في أي عام افتُتحت قناة السويس للملاحة؟",
+    "options": ["1869", "1956", "1882", "1798"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Suez_Canal",
+    "verified": false
+  },
+  {
+    "id": "history-400-06",
+    "category": "history",
+    "points": 400,
+    "question": "من الملك البابلي الذي اشتهر بشريعته المكتوبة؟",
+    "options": ["حمورابي", "نبوخذ نصر", "سرجون الأكدي", "آشور بانيبال"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+    "verified": false
+  },
+  {
+    "id": "history-400-07",
+    "category": "history",
+    "points": 400,
+    "question": "أي دولة أسست مدينة القاهرة عام 969م؟",
+    "options": ["الدولة الفاطمية", "الدولة الأيوبية", "الدولة الطولونية", "الدولة المملوكية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cairo",
+    "verified": false
+  },
+  {
+    "id": "history-400-08",
+    "category": "history",
+    "points": 400,
+    "question": "في أي عام سقط جدار برلين؟",
+    "options": ["1989", "1991", "1961", "1975"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Berlin_Wall",
+    "verified": false
+  },
+  {
+    "id": "history-400-09",
+    "category": "history",
+    "points": 400,
+    "question": "من الرحالة المغربي صاحب كتاب «تحفة النظار في غرائب الأمصار وعجائب الأسفار»؟",
+    "options": ["ابن بطوطة", "ابن خلدون", "الإدريسي", "ابن جبير"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ibn_Battuta",
+    "verified": false
+  },
+  {
+    "id": "history-400-10",
+    "category": "history",
+    "points": 400,
+    "question": "في أي معركة انتصر صلاح الدين على الصليبيين عام 1187م؟",
+    "options": ["حطين", "عين جالوت", "الزلاقة", "ملاذكرد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Hattin",
+    "verified": false
+  },
+  {
+    "id": "history-600-01",
+    "category": "history",
+    "points": 600,
+    "question": "في أي عام وقعت معركة الزلاقة بين المرابطين ومملكة قشتالة؟",
+    "options": ["1086", "1212", "1031", "1144"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Sagrajas",
+    "verified": false
+  },
+  {
+    "id": "history-600-02",
+    "category": "history",
+    "points": 600,
+    "question": "ما المدينة التي بناها الخليفة المعتصم عاصمةً بدلاً من بغداد؟",
+    "options": ["سامراء", "الرقة", "واسط", "الكوفة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Samarra",
+    "verified": false
+  },
+  {
+    "id": "history-600-03",
+    "category": "history",
+    "points": 600,
+    "question": "أي سلالة أسس منها عبد الرحمن الداخل إمارة قرطبة؟",
+    "options": ["الأموية", "العباسية", "الفاطمية", "الموحدية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Emirate_of_C%C3%B3rdoba",
+    "verified": false
+  },
+  {
+    "id": "history-600-04",
+    "category": "history",
+    "points": 600,
+    "question": "ما اسم الاتفاقية السرية بين بريطانيا وفرنسا عام 1916 لتقسيم المشرق؟",
+    "options": ["سايكس بيكو", "فرساي", "لوزان", "سيفر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sykes%E2%80%93Picot_Agreement",
+    "verified": false
+  },
+  {
+    "id": "history-600-05",
+    "category": "history",
+    "points": 600,
+    "question": "أي ملك آشوري اشتهرت مكتبته في نينوى؟",
+    "options": ["آشور بانيبال", "حمورابي", "سرجون الثاني", "سنحاريب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Library_of_Ashurbanipal",
+    "verified": false
+  },
+  {
+    "id": "history-600-06",
+    "category": "history",
+    "points": 600,
+    "question": "في أي مدينة تقع جامعة القرويين التي تُعد من أقدم الجامعات في العالم؟",
+    "options": ["فاس", "القيروان", "تونس", "مراكش"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/University_of_al-Qarawiyyin",
+    "verified": false
+  },
+  {
+    "id": "history-600-07",
+    "category": "history",
+    "points": 600,
+    "question": "من مؤسس الدولة الطولونية في مصر؟",
+    "options": ["أحمد بن طولون", "جوهر الصقلي", "محمد بن طغج الإخشيد", "الظاهر بيبرس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ahmad_ibn_Tulun",
+    "verified": false
+  },
+  {
+    "id": "history-600-08",
+    "category": "history",
+    "points": 600,
+    "question": "أي ملكة حكمت تدمر وتحدّت روما في القرن الثالث الميلادي؟",
+    "options": ["زنوبيا", "كليوباترا", "بلقيس", "نفرتيتي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Zenobia",
+    "verified": false
+  },
+  {
+    "id": "history-600-09",
+    "category": "history",
+    "points": 600,
+    "question": "في أي معركة هزم السلاجقة البيزنطيين عام 1071م؟",
+    "options": ["ملاذكرد", "حطين", "اليرموك", "نهاوند"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Manzikert",
+    "verified": false
+  },
+  {
+    "id": "history-600-10",
+    "category": "history",
+    "points": 600,
+    "question": "من الجغرافي الذي رسم خريطة العالم لروجر الثاني ملك صقلية؟",
+    "options": ["الإدريسي", "ابن بطوطة", "المسعودي", "ياقوت الحموي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Muhammad_al-Idrisi",
+    "verified": false
+  }
+]
