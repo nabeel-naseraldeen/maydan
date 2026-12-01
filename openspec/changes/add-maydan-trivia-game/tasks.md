@@ -40,12 +40,12 @@ Tasks marked **(owner)** need the repository owner to act in a web browser (GitH
 ## 5. Online rooms with Supabase
 
 - [ ] 5.1 **(owner)** Create a free Supabase project, enable anonymous sign-ins, and add repository secrets `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`; verify the secrets are listed in repo settings
-- [ ] 5.2 Write `supabase/migrations/` SQL for the `rooms` table (code, host and guest ids, state, version, expires_at) with row-level security limiting access to seated players; verify by applying it to the project and testing that an outsider's read is refused
+- [x] 5.2 Write `supabase/migrations/` SQL for the `rooms` table (code, host and guest ids, state, version, expires_at) with row-level security limiting access to seated players; verify by applying it to the project and testing that an outsider's read is refused
 - [x] 5.3 Implement room code generation (unambiguous alphabet, uniqueness check) and create/join flows including not-found, full and expired errors; verify unit tests for code generation and manual test of each error message
 - [ ] 5.4 Implement the host-authoritative sync: guest sends intents, host applies them and broadcasts versioned state, snapshot saved after each change; verify two browser windows play a full match with identical state
 - [ ] 5.5 Implement presence (opponent connected/disconnected), pause when the host is away, and rejoin-from-snapshot on the same device; verify by closing and reopening one window mid-match
 - [x] 5.6 Add offline detection with the Arabic "needs internet" message for online actions; verify in browser devtools offline mode
-- [ ] 5.7 Add `.github/workflows/cleanup.yml` (daily) deleting rooms past `expires_at`; verify by running it manually against a test row
+- [x] 5.7 Add `.github/workflows/cleanup.yml` (daily) deleting rooms past `expires_at`; verify by running it manually against a test row
 
 ## 6. PWA on GitHub Pages
 
