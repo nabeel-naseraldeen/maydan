@@ -59,6 +59,9 @@ export const t = {
   digitsArabic: 'أرقام عربية (١٢٣)',
   digitsWestern: 'أرقام غربية (123)',
   version: 'الإصدار',
+  sounds: 'المؤثرات الصوتية',
+  soundOn: 'تشغيل',
+  soundOff: 'إيقاف',
   licenses: 'تراخيص الخطوط',
 
   // online
@@ -77,7 +80,10 @@ export const t = {
   roomFull: 'الغرفة ممتلئة، فيها لاعبان بالفعل.',
   roomExpired: 'انتهت صلاحية هذه الغرفة.',
   badCode: 'رمز الغرفة يتكون من أربعة أحرف أو أرقام.',
-  genericError: 'حدث خطأ، حاول مرة أخرى.',
+  genericError: 'حدث خطأ غير متوقع، حاول مرة أخرى.',
+  authUnavailable: 'تسجيل الدخول للعب عبر الإنترنت غير متاح حالياً على الخادم.',
+  serverRefused: 'رفض الخادم الطلب. إن تكرر ذلك فقد تحتاج إعدادات الخادم إلى مراجعة.',
+  serverTimeout: 'لم يردّ الخادم في الوقت المناسب. تحقق من الاتصال وحاول مرة أخرى.',
   connecting: 'جارٍ الاتصال…',
   opponentOnline: 'الخصم متصل',
   opponentOffline: 'الخصم غير متصل',

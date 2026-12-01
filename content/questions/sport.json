@@ -298,5 +298,155 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Golf_course",
     "verified": true
+  },
+  {
+    "id": "sport-200-11",
+    "category": "sport",
+    "points": 200,
+    "question": "كم عدد لاعبي فريق كرة اليد داخل الملعب؟",
+    "options": ["7", "6", "5", "11"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Handball",
+    "verified": true
+  },
+  {
+    "id": "sport-200-12",
+    "category": "sport",
+    "points": 200,
+    "question": "في أي رياضة تُقام بطولة رولان غاروس؟",
+    "options": ["التنس", "الغولف", "الدراجات", "سباق السيارات"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/French_Open",
+    "verified": true
+  },
+  {
+    "id": "sport-200-13",
+    "category": "sport",
+    "points": 200,
+    "question": "كم عدد الأرباع في مباراة كرة السلة؟",
+    "options": ["4", "2", "3", "5"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Basketball",
+    "verified": true
+  },
+  {
+    "id": "sport-200-14",
+    "category": "sport",
+    "points": 200,
+    "question": "ما لون البطاقة التي تعني طرد اللاعب في كرة القدم؟",
+    "options": ["الحمراء", "الصفراء", "الزرقاء", "الخضراء"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Penalty_card",
+    "verified": true
+  },
+  {
+    "id": "sport-200-15",
+    "category": "sport",
+    "points": 200,
+    "question": "كل كم سنة تُقام كأس العالم لكرة القدم للرجال؟",
+    "options": ["4 سنوات", "سنتان", "3 سنوات", "5 سنوات"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+    "verified": true
+  },
+  {
+    "id": "sport-400-11",
+    "category": "sport",
+    "points": 400,
+    "question": "في أي رياضة تتنافس المنتخبات على «كأس ديفيز»؟",
+    "options": ["التنس", "الغولف", "كرة الطاولة", "الريشة الطائرة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Davis_Cup",
+    "verified": true
+  },
+  {
+    "id": "sport-400-12",
+    "category": "sport",
+    "points": 400,
+    "question": "أي مدينة استضافت دورة الألعاب الأولمبية الصيفية 2012؟",
+    "options": ["لندن", "بكين", "ريو دي جانيرو", "طوكيو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2012_Summer_Olympics",
+    "verified": true
+  },
+  {
+    "id": "sport-400-13",
+    "category": "sport",
+    "points": 400,
+    "question": "كم يبلغ طول حوض السباحة الأولمبي؟",
+    "options": ["50 متراً", "25 متراً", "100 متر", "75 متراً"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+    "verified": true
+  },
+  {
+    "id": "sport-400-14",
+    "category": "sport",
+    "points": 400,
+    "question": "كم عدد لاعبي فريق الرغبي (اتحاد الرغبي) داخل الملعب؟",
+    "options": ["15", "11", "13", "9"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Rugby_union",
+    "verified": true
+  },
+  {
+    "id": "sport-400-15",
+    "category": "sport",
+    "points": 400,
+    "question": "في أي رياضة يُستخدم مصطلح «سلام دانك»؟",
+    "options": ["كرة السلة", "الكرة الطائرة", "التنس", "كرة اليد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Slam_dunk",
+    "verified": true
+  },
+  {
+    "id": "sport-600-11",
+    "category": "sport",
+    "points": 600,
+    "question": "أي منتخب فاز بكأس العالم لكرة القدم 2010؟",
+    "options": ["إسبانيا", "هولندا", "ألمانيا", "البرازيل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+    "verified": true
+  },
+  {
+    "id": "sport-600-12",
+    "category": "sport",
+    "points": 600,
+    "question": "في أي مدينة أُقيمت مباريات أول كأس عالم لكرة القدم عام 1930؟",
+    "options": ["مونتيفيديو", "بوينس آيرس", "ريو دي جانيرو", "سانتياغو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+    "verified": true
+  },
+  {
+    "id": "sport-600-13",
+    "category": "sport",
+    "points": 600,
+    "question": "أي دولة استضافت أول كأس أمم أفريقيا عام 1957؟",
+    "options": ["السودان", "مصر", "إثيوبيا", "غانا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1957_African_Cup_of_Nations",
+    "verified": true
+  },
+  {
+    "id": "sport-600-14",
+    "category": "sport",
+    "points": 600,
+    "question": "كم يبلغ طول ملعب كرة السلة وفق قوانين الاتحاد الدولي؟",
+    "options": ["28 متراً", "24 متراً", "30 متراً", "32 متراً"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Basketball_court",
+    "verified": true
+  },
+  {
+    "id": "sport-600-15",
+    "category": "sport",
+    "points": 600,
+    "question": "كم نقطة تُحتسب للهبوط بالكرة («تاتش داون») في كرة القدم الأمريكية؟",
+    "options": ["6", "3", "7", "2"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Touchdown",
+    "verified": true
   }
 ]

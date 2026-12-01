@@ -298,5 +298,155 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sumac",
     "verified": true
+  },
+  {
+    "id": "food-200-11",
+    "category": "food",
+    "points": 200,
+    "question": "ما المكوّن الرئيسي في البابا غنوج؟",
+    "options": ["الباذنجان", "الكوسا", "الحمص", "الطماطم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Baba_ghanoush",
+    "verified": true
+  },
+  {
+    "id": "food-200-12",
+    "category": "food",
+    "points": 200,
+    "question": "من حليب أي حيوان تُصنع الموزاريلا الإيطالية التقليدية؟",
+    "options": ["الجاموس", "الماعز", "الغنم", "الإبل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mozzarella",
+    "verified": true
+  },
+  {
+    "id": "food-200-13",
+    "category": "food",
+    "points": 200,
+    "question": "ما المشروب الذي يُحضّر من حبوب البن المحمصة؟",
+    "options": ["القهوة", "الشاي", "الكاكاو", "العرقسوس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Coffee",
+    "verified": true
+  },
+  {
+    "id": "food-200-14",
+    "category": "food",
+    "points": 200,
+    "question": "ما السلطة الشامية التي تحتوي على قطع خبز محمص؟",
+    "options": ["الفتوش", "التبولة", "البابا غنوج", "المتبل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Fattoush",
+    "verified": true
+  },
+  {
+    "id": "food-200-15",
+    "category": "food",
+    "points": 200,
+    "question": "ما الطبق الذي يُقلب رأساً على عقب عند تقديمه؟",
+    "options": ["المقلوبة", "الكبسة", "المنسف", "المندي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Maqluba",
+    "verified": true
+  },
+  {
+    "id": "food-400-11",
+    "category": "food",
+    "points": 400,
+    "question": "ما الطبق الهندي المكوّن من الأرز المتبَّل واللحم؟",
+    "options": ["البرياني", "الكاري", "التندوري", "السمبوسة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Biryani",
+    "verified": true
+  },
+  {
+    "id": "food-400-12",
+    "category": "food",
+    "points": 400,
+    "question": "إلى أي بلد يُنسب طبق «التاكو»؟",
+    "options": ["المكسيك", "إسبانيا", "البرازيل", "الأرجنتين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Taco",
+    "verified": true
+  },
+  {
+    "id": "food-400-13",
+    "category": "food",
+    "points": 400,
+    "question": "ما الحلوى الشرقية المصنوعة من السميد والمسقية بالقطر؟",
+    "options": ["البسبوسة", "الكنافة", "البقلاوة", "الغريبة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Basbousa",
+    "verified": true
+  },
+  {
+    "id": "food-400-14",
+    "category": "food",
+    "points": 400,
+    "question": "ما اسم الخبز الفرنسي الطويل الرفيع؟",
+    "options": ["الباغيت", "الكرواسون", "البريوش", "الفوكاتشا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Baguette",
+    "verified": true
+  },
+  {
+    "id": "food-400-15",
+    "category": "food",
+    "points": 400,
+    "question": "ما التابل الذي يُستخرج من لحاء الشجر؟",
+    "options": ["القرفة", "الهيل", "القرنفل", "الكمون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cinnamon",
+    "verified": true
+  },
+  {
+    "id": "food-600-11",
+    "category": "food",
+    "points": 600,
+    "question": "ما الطبق الإسباني المطبوخ بالأرز والزعفران في مقلاة واسعة؟",
+    "options": ["الباييلا", "الريزوتو", "التاباس", "الغازباتشو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Paella",
+    "verified": true
+  },
+  {
+    "id": "food-600-12",
+    "category": "food",
+    "points": 600,
+    "question": "ما الطبق العراقي من السمك المشوي المفتوح على النار؟",
+    "options": ["المسكوف", "الصيادية", "القوزي", "التشريب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Masgouf",
+    "verified": true
+  },
+  {
+    "id": "food-600-13",
+    "category": "food",
+    "points": 600,
+    "question": "من أي بلد أصل حساء «الفو»؟",
+    "options": ["فيتنام", "تايلاند", "اليابان", "كوريا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Pho",
+    "verified": true
+  },
+  {
+    "id": "food-600-14",
+    "category": "food",
+    "points": 600,
+    "question": "ما الجبن اليوناني المصنوع من حليب الغنم والمحفوظ في الماء المالح؟",
+    "options": ["الفيتا", "الهالومي", "الريكوتا", "البارميزان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Feta",
+    "verified": true
+  },
+  {
+    "id": "food-600-15",
+    "category": "food",
+    "points": 600,
+    "question": "ما الطبق الكوري المصنوع من الخضار المخمّرة، وأشهره من الملفوف؟",
+    "options": ["الكيمتشي", "البيبيمباب", "البولغوغي", "السوشي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Kimchi",
+    "verified": true
   }
 ]

@@ -298,5 +298,155 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Rub%27_al_Khali",
     "verified": true
+  },
+  {
+    "id": "geography-200-11",
+    "category": "geography",
+    "points": 200,
+    "question": "ما عاصمة فرنسا؟",
+    "options": ["باريس", "ليون", "مرسيليا", "بروكسل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Paris",
+    "verified": true
+  },
+  {
+    "id": "geography-200-12",
+    "category": "geography",
+    "points": 200,
+    "question": "ما أكبر دولة في العالم مساحةً؟",
+    "options": ["روسيا", "كندا", "الصين", "الولايات المتحدة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Russia",
+    "verified": true
+  },
+  {
+    "id": "geography-200-13",
+    "category": "geography",
+    "points": 200,
+    "question": "ما عاصمة مصر؟",
+    "options": ["القاهرة", "الإسكندرية", "الأقصر", "أسوان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cairo",
+    "verified": true
+  },
+  {
+    "id": "geography-200-14",
+    "category": "geography",
+    "points": 200,
+    "question": "في أي قارة تقع البرازيل؟",
+    "options": ["أمريكا الجنوبية", "أمريكا الشمالية", "أفريقيا", "أوروبا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Brazil",
+    "verified": true
+  },
+  {
+    "id": "geography-200-15",
+    "category": "geography",
+    "points": 200,
+    "question": "ما البحر الذي يفصل شبه الجزيرة العربية عن أفريقيا؟",
+    "options": ["البحر الأحمر", "البحر المتوسط", "بحر العرب", "البحر الأسود"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Red_Sea",
+    "verified": true
+  },
+  {
+    "id": "geography-400-11",
+    "category": "geography",
+    "points": 400,
+    "question": "ما عاصمة نيجيريا؟",
+    "options": ["أبوجا", "لاغوس", "كانو", "إبادان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abuja",
+    "verified": true
+  },
+  {
+    "id": "geography-400-12",
+    "category": "geography",
+    "points": 400,
+    "question": "ما أطول نهر في أوروبا؟",
+    "options": ["الفولغا", "الدانوب", "الراين", "السين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Volga",
+    "verified": true
+  },
+  {
+    "id": "geography-400-13",
+    "category": "geography",
+    "points": 400,
+    "question": "ما المدينة الاتحادية التي تضم مقر حكومة سويسرا؟",
+    "options": ["برن", "زيورخ", "جنيف", "بازل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Bern",
+    "verified": true
+  },
+  {
+    "id": "geography-400-14",
+    "category": "geography",
+    "points": 400,
+    "question": "أي محيط يقع بين أفريقيا وأستراليا؟",
+    "options": ["المحيط الهندي", "المحيط الأطلسي", "المحيط الهادئ", "المحيط الجنوبي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Indian_Ocean",
+    "verified": true
+  },
+  {
+    "id": "geography-400-15",
+    "category": "geography",
+    "points": 400,
+    "question": "ما عاصمة البرازيل؟",
+    "options": ["برازيليا", "ريو دي جانيرو", "ساو باولو", "سلفادور"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+    "verified": true
+  },
+  {
+    "id": "geography-600-11",
+    "category": "geography",
+    "points": 600,
+    "question": "ما عاصمة إريتريا؟",
+    "options": ["أسمرة", "مصوع", "عصب", "كرن"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Asmara",
+    "verified": true
+  },
+  {
+    "id": "geography-600-12",
+    "category": "geography",
+    "points": 600,
+    "question": "ما أعلى قمة في أمريكا الجنوبية؟",
+    "options": ["أكونكاغوا", "تشيمبورازو", "هواسكاران", "إيليماني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Aconcagua",
+    "verified": true
+  },
+  {
+    "id": "geography-600-13",
+    "category": "geography",
+    "points": 600,
+    "question": "ما أكبر بحيرة في العالم مساحةً؟",
+    "options": ["بحر قزوين", "بحيرة سوبيريور", "بحيرة فيكتوريا", "بحيرة بايكال"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Caspian_Sea",
+    "verified": true
+  },
+  {
+    "id": "geography-600-14",
+    "category": "geography",
+    "points": 600,
+    "question": "ما عاصمة بوتان؟",
+    "options": ["تيمفو", "كاتماندو", "دكا", "بارو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Thimphu",
+    "verified": true
+  },
+  {
+    "id": "geography-600-15",
+    "category": "geography",
+    "points": 600,
+    "question": "ما المضيق الذي يفصل جزيرة صقلية عن البر الإيطالي؟",
+    "options": ["مضيق ميسينا", "مضيق البوسفور", "مضيق جبل طارق", "مضيق أوترانتو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Strait_of_Messina",
+    "verified": true
   }
 ]

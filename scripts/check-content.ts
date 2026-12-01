@@ -4,10 +4,11 @@
  */
 import { checkContent, type RawQuestion } from '../src/content/validate';
 import { readContentDir } from './content-files';
+import { mapIds } from './map-ids';
 
 const dir = process.argv[2] ?? 'content';
 const { categories, files } = readContentDir(dir);
-const errors = checkContent(categories, files);
+const errors = checkContent(categories, files, mapIds());
 
 if (errors.length > 0) {
   console.error(`Content check failed (${errors.length} problem(s)):`);

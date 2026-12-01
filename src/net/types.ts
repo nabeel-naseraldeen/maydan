@@ -22,6 +22,8 @@ export interface ChannelHandlers {
   onMessage(msg: NetMessage): void;
   /** Seats currently connected to the channel (including our own). */
   onPresence(seats: Seat[]): void;
+  /** Called when the channel re-joins after a dropped connection. */
+  onReady?(): void;
 }
 
 /** Where rooms live. Supabase in production; a same-browser fake for local testing. */

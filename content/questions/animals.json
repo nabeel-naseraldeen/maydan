@@ -1,0 +1,302 @@
+[
+  {
+    "id": "animals-200-01",
+    "category": "animals",
+    "points": 200,
+    "question": "ما أسرع حيوان بري؟",
+    "options": ["الفهد الصياد", "الأسد", "الحصان", "الغزال"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cheetah",
+    "verified": true
+  },
+  {
+    "id": "animals-200-02",
+    "category": "animals",
+    "points": 200,
+    "question": "ما أكبر حيوان عاش على وجه الأرض؟",
+    "options": ["الحوت الأزرق", "الفيل الأفريقي", "القرش الحوتي", "الزرافة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Blue_whale",
+    "verified": true
+  },
+  {
+    "id": "animals-200-03",
+    "category": "animals",
+    "points": 200,
+    "question": "ما أطول الحيوانات الحية؟",
+    "options": ["الزرافة", "الفيل", "الجمل", "النعامة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Giraffe",
+    "verified": true
+  },
+  {
+    "id": "animals-200-04",
+    "category": "animals",
+    "points": 200,
+    "question": "ما أكبر الطيور الحية حجماً؟",
+    "options": ["النعامة", "البطريق الإمبراطور", "الإيمو", "الكيوي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Common_ostrich",
+    "verified": true
+  },
+  {
+    "id": "animals-200-05",
+    "category": "animals",
+    "points": 200,
+    "question": "كم عدد أرجل العنكبوت؟",
+    "options": ["8", "6", "10", "12"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Spider",
+    "verified": true
+  },
+  {
+    "id": "animals-200-06",
+    "category": "animals",
+    "points": 200,
+    "question": "أي حيوان يُعرف بقدرته على تغيير لون جلده؟",
+    "options": ["الحرباء", "الضفدع", "الثعبان", "السلحفاة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Chameleon",
+    "verified": true
+  },
+  {
+    "id": "animals-200-07",
+    "category": "animals",
+    "points": 200,
+    "question": "أي من هذه الحيوانات من الثدييات؟",
+    "options": ["الدلفين", "القرش", "التونة", "السلمون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Dolphin",
+    "verified": true
+  },
+  {
+    "id": "animals-200-08",
+    "category": "animals",
+    "points": 200,
+    "question": "ماذا تأكل الباندا العملاقة في الغالب؟",
+    "options": ["الخيزران (البامبو)", "الأسماك", "الحشرات", "الفاكهة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Giant_panda",
+    "verified": true
+  },
+  {
+    "id": "animals-200-09",
+    "category": "animals",
+    "points": 200,
+    "question": "كم سناماً للجمل العربي؟",
+    "options": ["واحد", "اثنان", "ثلاثة", "لا سنام له"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Dromedary",
+    "verified": true
+  },
+  {
+    "id": "animals-200-10",
+    "category": "animals",
+    "points": 200,
+    "question": "ما أكبر أنواع القطط حجماً؟",
+    "options": ["النمر البنغالي (التايغر)", "الأسد", "اليغور", "الفهد الصياد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tiger",
+    "verified": true
+  },
+  {
+    "id": "animals-400-01",
+    "category": "animals",
+    "points": 400,
+    "question": "ما الثديي الوحيد القادر على الطيران الحقيقي؟",
+    "options": ["الخفاش", "السنجاب الطائر", "الليمور الطائر", "الكوالا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Bat",
+    "verified": true
+  },
+  {
+    "id": "animals-400-02",
+    "category": "animals",
+    "points": 400,
+    "question": "كم قلباً للأخطبوط؟",
+    "options": ["3", "1", "2", "4"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Octopus",
+    "verified": true
+  },
+  {
+    "id": "animals-400-03",
+    "category": "animals",
+    "points": 400,
+    "question": "ما الطائر الأسرع في الانقضاض على فريسته؟",
+    "options": ["الشاهين", "النسر الذهبي", "البومة", "الغراب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Peregrine_falcon",
+    "verified": true
+  },
+  {
+    "id": "animals-400-04",
+    "category": "animals",
+    "points": 400,
+    "question": "ما الموطن الأصلي لحيوان الكنغر؟",
+    "options": ["أستراليا", "أفريقيا", "أمريكا الجنوبية", "آسيا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Kangaroo",
+    "verified": true
+  },
+  {
+    "id": "animals-400-05",
+    "category": "animals",
+    "points": 400,
+    "question": "إلى أي فصيلة ينتمي الحوت القاتل (الأوركا)؟",
+    "options": ["الدلافين المحيطية", "القروش", "الحيتان البالينية", "الفقمات"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Orca",
+    "verified": true
+  },
+  {
+    "id": "animals-400-06",
+    "category": "animals",
+    "points": 400,
+    "question": "أي من هذه الحيوانات من الزواحف؟",
+    "options": ["التمساح", "الضفدع", "السلمندر", "الدلفين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Reptile",
+    "verified": true
+  },
+  {
+    "id": "animals-400-07",
+    "category": "animals",
+    "points": 400,
+    "question": "ما الطائر الذي يضع أكبر بيضة بين الطيور الحية؟",
+    "options": ["النعامة", "النسر", "البطريق", "البجعة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Common_ostrich",
+    "verified": true
+  },
+  {
+    "id": "animals-400-08",
+    "category": "animals",
+    "points": 400,
+    "question": "ما الثديي الذي يضع البيض؟",
+    "options": ["خلد الماء (البلاتيبوس)", "الكوالا", "الكنغر", "الوومبات"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Platypus",
+    "verified": true
+  },
+  {
+    "id": "animals-400-09",
+    "category": "animals",
+    "points": 400,
+    "question": "أي من هذه الحيوانات من البرمائيات؟",
+    "options": ["الضفدع", "السحلية", "السلحفاة", "التمساح"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Amphibian",
+    "verified": true
+  },
+  {
+    "id": "animals-400-10",
+    "category": "animals",
+    "points": 400,
+    "question": "أي حيوان يستخدم تحديد الموقع بالصدى للتنقل في الظلام؟",
+    "options": ["الخفاش", "البومة", "القط", "الثعلب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Animal_echolocation",
+    "verified": true
+  },
+  {
+    "id": "animals-600-01",
+    "category": "animals",
+    "points": 600,
+    "question": "ما أطول الفقاريات المعروفة عمراً؟",
+    "options": ["قرش غرينلاند", "السلحفاة العملاقة", "الحوت مقوس الرأس", "الفيل الأفريقي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Greenland_shark",
+    "verified": true
+  },
+  {
+    "id": "animals-600-02",
+    "category": "animals",
+    "points": 600,
+    "question": "ما الطائر القادر على الطيران إلى الخلف؟",
+    "options": ["الطنان", "السنونو", "العصفور الدوري", "الهدهد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hummingbird",
+    "verified": true
+  },
+  {
+    "id": "animals-600-03",
+    "category": "animals",
+    "points": 600,
+    "question": "ما أكبر الأسماك الحية؟",
+    "options": ["القرش الحوتي", "القرش الأبيض الكبير", "سمك الشمس", "التونة الزرقاء"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Whale_shark",
+    "verified": true
+  },
+  {
+    "id": "animals-600-04",
+    "category": "animals",
+    "points": 600,
+    "question": "أي حيوان يتغذى بشكل شبه حصري على أوراق الأوكالبتوس؟",
+    "options": ["الكوالا", "الكنغر", "الوومبات", "الباندا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Koala",
+    "verified": true
+  },
+  {
+    "id": "animals-600-05",
+    "category": "animals",
+    "points": 600,
+    "question": "كم ذراعاً لمعظم أنواع نجم البحر؟",
+    "options": ["5", "4", "6", "8"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Starfish",
+    "verified": true
+  },
+  {
+    "id": "animals-600-06",
+    "category": "animals",
+    "points": 600,
+    "question": "أي حيوان يظهر مع الإيمو على شعار النبالة الأسترالي؟",
+    "options": ["الكنغر", "الكوالا", "الوومبات", "خلد الماء"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Australia",
+    "verified": true
+  },
+  {
+    "id": "animals-600-07",
+    "category": "animals",
+    "points": 600,
+    "question": "ما أثقل الحيوانات البرية الحية؟",
+    "options": ["فيل السافانا الأفريقي", "وحيد القرن الأبيض", "فرس النهر", "الزرافة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/African_bush_elephant",
+    "verified": true
+  },
+  {
+    "id": "animals-600-08",
+    "category": "animals",
+    "points": 600,
+    "question": "إلى أي طائفة من الحيوانات ينتمي العنكبوت؟",
+    "options": ["العنكبيات", "الحشرات", "القشريات", "الرخويات"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Arachnid",
+    "verified": true
+  },
+  {
+    "id": "animals-600-09",
+    "category": "animals",
+    "points": 600,
+    "question": "أي طائر حي يملك أطول باع للجناحين؟",
+    "options": ["القطرس الجوال", "النسر الأصلع", "الكندور", "البجع"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Wandering_albatross",
+    "verified": true
+  },
+  {
+    "id": "animals-600-10",
+    "category": "animals",
+    "points": 600,
+    "question": "ما أكبر أنواع البطاريق الحية؟",
+    "options": ["البطريق الإمبراطور", "البطريق الملك", "بطريق أديلي", "البطريق الصغير"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Emperor_penguin",
+    "verified": true
+  }
+]

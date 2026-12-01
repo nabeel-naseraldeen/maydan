@@ -10,7 +10,7 @@
 ## طريقة اللعب
 
 1. ينشئ أحد اللاعبين غرفة ويرسل رمزها المكوّن من أربعة أحرف إلى صديقه، فيدخله الصديق في «الانضمام إلى غرفة».
-2. يختار كل لاعب ثلاث فئات بالتناوب، فتتكوّن لوحة من ست فئات، في كل فئة أسئلة بقيمة ٢٠٠ و٤٠٠ و٦٠٠ نقطة.
+2. يختار كل لاعب ثلاث فئات بالتناوب من تسع فئات (منها الخرائط والحيوانات والاختراعات)، فتتكوّن لوحة من ست فئات، في كل فئة أسئلة بقيمة ٢٠٠ و٤٠٠ و٦٠٠ نقطة. في أسئلة الخرائط تظهر دولة مظلَّلة وعليك معرفتها.
 3. في دورك اختر سؤالاً من اللوحة، ولديك ٣٠ ثانية لاختيار الإجابة الصحيحة من أربع إجابات.
 4. إذا أخطأت أو انتهى الوقت، يحصل خصمك على فرصة **سرقة** لمدة ١٥ ثانية بعد حذف إجابتك الخاطئة، ويكسب النقاط نفسها إن أصاب.
 5. ينتقل الدور بعد كل سؤال، ولا تُخصم نقاط على الخطأ أبداً.
@@ -40,7 +40,7 @@ A two-player Arabic trivia game. Challenge a friend on a category board, each on
 ## How to play
 
 1. One player creates a room and sends the 4-character code to a friend, who enters it under "join a room".
-2. Players take turns picking three categories each; the board has six categories with 200, 400 and 600 point questions.
+2. Players take turns picking three categories each from nine (including maps, animals and inventions); the board has six categories with 200, 400 and 600 point questions. Map questions show a highlighted country to name.
 3. On your turn pick a tile; you have 30 seconds to choose the right answer out of four.
 4. A wrong answer or timeout gives your opponent a 15-second **steal** with your wrong pick removed, for the same points.
 5. The turn passes after every tile. Wrong answers never cost points.
@@ -84,7 +84,7 @@ For local two-window testing without Supabase, open the dev server twice with `?
 
 ### Questions
 
-Questions live in `content/questions/<category>.json`. Every question needs a source URL and starts as `"verified": false`; it is set to `true` after an AI fact-check (web search for uncertain facts, and the `Check question sources` workflow confirming each source page exists). Only `"verified": true` questions ship in builds, and a category appears only when it has at least 3 verified questions per point value. To review: open the `source`, confirm the correct option is the one at `answer`, that the fact does not change over time, and that the difficulty fits the points, then set `verified` to `true`. Option order is shuffled in the game, so the position of the correct answer in the file does not matter.
+Questions live in `content/questions/<category>.json`. A map question adds `"map": "<ISO 3166-1 numeric code>"` (for example `"818"` for Egypt); the map is drawn from the bundled Natural Earth data in [`world-atlas`](https://github.com/topojson/world-atlas), and the content check rejects codes it does not contain. Every question needs a source URL and starts as `"verified": false`; it is set to `true` after an AI fact-check (web search for uncertain facts, and the `Check question sources` workflow confirming each source page exists). Only `"verified": true` questions ship in builds, and a category appears only when it has at least 3 verified questions per point value. To review: open the `source`, confirm the correct option is the one at `answer`, that the fact does not change over time, and that the difficulty fits the points, then set `verified` to `true`. Option order is shuffled in the game, so the position of the correct answer in the file does not matter.
 
 ### One-time setup by the repository owner
 

@@ -308,5 +308,155 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Helium",
     "verified": true
+  },
+  {
+    "id": "science-200-11",
+    "category": "science",
+    "points": 200,
+    "question": "ما الغاز الذي نحتاج إلى تنفسه لنعيش؟",
+    "options": ["الأكسجين", "النيتروجين", "ثاني أكسيد الكربون", "الهيليوم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Oxygen",
+    "verified": true
+  },
+  {
+    "id": "science-200-12",
+    "category": "science",
+    "points": 200,
+    "question": "كم عدد عظام جسم الإنسان البالغ عادةً؟",
+    "options": ["206", "186", "226", "300"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Human_skeleton",
+    "verified": true
+  },
+  {
+    "id": "science-200-13",
+    "category": "science",
+    "points": 200,
+    "question": "ما التابع الطبيعي الوحيد للأرض؟",
+    "options": ["القمر", "الشمس", "المريخ", "الزهرة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Moon",
+    "verified": true
+  },
+  {
+    "id": "science-200-14",
+    "category": "science",
+    "points": 200,
+    "question": "ما العضو المسؤول عن التفكير في جسم الإنسان؟",
+    "options": ["الدماغ", "القلب", "الكبد", "المعدة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Brain",
+    "verified": true
+  },
+  {
+    "id": "science-200-15",
+    "category": "science",
+    "points": 200,
+    "question": "ماذا يسمى الماء عندما يتجمد؟",
+    "options": ["الجليد", "البخار", "الندى", "الضباب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ice",
+    "verified": true
+  },
+  {
+    "id": "science-400-11",
+    "category": "science",
+    "points": 400,
+    "question": "ما الوحدة البنائية الأساسية في الكائنات الحية؟",
+    "options": ["الخلية", "الذرة", "النسيج", "العضو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cell_(biology)",
+    "verified": true
+  },
+  {
+    "id": "science-400-12",
+    "category": "science",
+    "points": 400,
+    "question": "كم يوماً تستغرق الأرض تقريباً لتدور حول الشمس؟",
+    "options": ["365", "30", "100", "730"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+    "verified": true
+  },
+  {
+    "id": "science-400-13",
+    "category": "science",
+    "points": 400,
+    "question": "من صاحب نظرية النسبية؟",
+    "options": ["ألبرت أينشتاين", "إسحاق نيوتن", "نيلز بور", "ماكس بلانك"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Theory_of_relativity",
+    "verified": true
+  },
+  {
+    "id": "science-400-14",
+    "category": "science",
+    "points": 400,
+    "question": "ما العنصر الذي يكوّن معظم كتلة الشمس؟",
+    "options": ["الهيدروجين", "الهيليوم", "الأكسجين", "الحديد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sun",
+    "verified": true
+  },
+  {
+    "id": "science-400-15",
+    "category": "science",
+    "points": 400,
+    "question": "ما الصبغة التي تمنح النبات لونه الأخضر؟",
+    "options": ["الكلوروفيل", "الكاروتين", "الميلانين", "الهيموغلوبين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Chlorophyll",
+    "verified": true
+  },
+  {
+    "id": "science-600-11",
+    "category": "science",
+    "points": 600,
+    "question": "ما الجسيم المتعادل الشحنة في نواة الذرة؟",
+    "options": ["النيوترون", "البروتون", "الإلكترون", "الفوتون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Neutron",
+    "verified": true
+  },
+  {
+    "id": "science-600-12",
+    "category": "science",
+    "points": 600,
+    "question": "ما الوحدة الدولية لقياس القوة؟",
+    "options": ["النيوتن", "الجول", "الباسكال", "الواط"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Newton_(unit)",
+    "verified": true
+  },
+  {
+    "id": "science-600-13",
+    "category": "science",
+    "points": 600,
+    "question": "من العالم الذي وصف الدورة الدموية الرئوية في القرن الثالث عشر؟",
+    "options": ["ابن النفيس", "ابن سينا", "الرازي", "الزهراوي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ibn_al-Nafis",
+    "verified": true
+  },
+  {
+    "id": "science-600-14",
+    "category": "science",
+    "points": 600,
+    "question": "ما أكثر العناصر توصيلاً للكهرباء؟",
+    "options": ["الفضة", "النحاس", "الذهب", "الألمنيوم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Silver",
+    "verified": true
+  },
+  {
+    "id": "science-600-15",
+    "category": "science",
+    "points": 600,
+    "question": "ما أكبر قمر في المجموعة الشمسية؟",
+    "options": ["غانيميد", "تيتان", "كاليستو", "القمر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ganymede_(moon)",
+    "verified": true
   }
 ]

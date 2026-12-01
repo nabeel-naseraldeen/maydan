@@ -303,5 +303,155 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Pen_League",
     "verified": true
+  },
+  {
+    "id": "literature-200-11",
+    "category": "literature",
+    "points": 200,
+    "question": "من مؤلف مسرحية «هاملت»؟",
+    "options": ["وليم شكسبير", "موليير", "تشارلز ديكنز", "فيكتور هوغو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hamlet",
+    "verified": true
+  },
+  {
+    "id": "literature-200-12",
+    "category": "literature",
+    "points": 200,
+    "question": "من الشاعر السوري الملقب بشاعر المرأة؟",
+    "options": ["نزار قباني", "أدونيس", "محمود درويش", "بدوي الجبل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Nizar_Qabbani",
+    "verified": true
+  },
+  {
+    "id": "literature-200-13",
+    "category": "literature",
+    "points": 200,
+    "question": "من مؤلف رواية «الحرب والسلام»؟",
+    "options": ["ليو تولستوي", "فيودور دوستويفسكي", "أنطون تشيخوف", "مكسيم غوركي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/War_and_Peace",
+    "verified": true
+  },
+  {
+    "id": "literature-200-14",
+    "category": "literature",
+    "points": 200,
+    "question": "في أي كتاب ترد حكاية «علي بابا والأربعين لصاً»؟",
+    "options": ["ألف ليلة وليلة", "كليلة ودمنة", "البخلاء", "المقامات"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ali_Baba_and_the_Forty_Thieves",
+    "verified": true
+  },
+  {
+    "id": "literature-200-15",
+    "category": "literature",
+    "points": 200,
+    "question": "من صاحب «الرباعيات» التي ترجمها أحمد رامي إلى العربية؟",
+    "options": ["عمر الخيام", "حافظ الشيرازي", "جلال الدين الرومي", "الفردوسي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Omar_Khayyam",
+    "verified": true
+  },
+  {
+    "id": "literature-400-11",
+    "category": "literature",
+    "points": 400,
+    "question": "من مؤلف رواية «الشيخ والبحر»؟",
+    "options": ["إرنست همنغواي", "جون شتاينبك", "مارك توين", "ويليام فوكنر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/The_Old_Man_and_the_Sea",
+    "verified": true
+  },
+  {
+    "id": "literature-400-12",
+    "category": "literature",
+    "points": 400,
+    "question": "من الشاعر التونسي صاحب «إذا الشعب يوماً أراد الحياة»؟",
+    "options": ["أبو القاسم الشابي", "محمود درويش", "أحمد شوقي", "نزار قباني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Aboul-Qacem_Echebbi",
+    "verified": true
+  },
+  {
+    "id": "literature-400-13",
+    "category": "literature",
+    "points": 400,
+    "question": "من مؤلف «المقدمة» في علم الاجتماع والتاريخ؟",
+    "options": ["ابن خلدون", "ابن رشد", "الطبري", "المسعودي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Muqaddimah",
+    "verified": true
+  },
+  {
+    "id": "literature-400-14",
+    "category": "literature",
+    "points": 400,
+    "question": "من مؤلف رواية «مئة عام من العزلة»؟",
+    "options": ["غابرييل غارسيا ماركيز", "خورخي لويس بورخيس", "بابلو نيرودا", "إيزابيل الليندي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude",
+    "verified": true
+  },
+  {
+    "id": "literature-400-15",
+    "category": "literature",
+    "points": 400,
+    "question": "من الأديب المصري صاحب «عودة الروح» ورائد المسرح الذهني؟",
+    "options": ["توفيق الحكيم", "نجيب محفوظ", "يوسف إدريس", "طه حسين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tawfiq_al-Hakim",
+    "verified": true
+  },
+  {
+    "id": "literature-600-11",
+    "category": "literature",
+    "points": 600,
+    "question": "من مؤلف رواية «الجريمة والعقاب»؟",
+    "options": ["فيودور دوستويفسكي", "ليو تولستوي", "إيفان تورغينيف", "نيكولاي غوغول"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Crime_and_Punishment",
+    "verified": true
+  },
+  {
+    "id": "literature-600-12",
+    "category": "literature",
+    "points": 600,
+    "question": "من مؤلف رواية «اللص والكلاب»؟",
+    "options": ["نجيب محفوظ", "يوسف السباعي", "إحسان عبد القدوس", "يحيى حقي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/The_Thief_and_the_Dogs",
+    "verified": true
+  },
+  {
+    "id": "literature-600-13",
+    "category": "literature",
+    "points": 600,
+    "question": "من الشاعر الأموي الذي اشتهر بالنقائض مع جرير؟",
+    "options": ["الفرزدق", "المتنبي", "أبو نواس", "بشار بن برد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Farazdaq",
+    "verified": true
+  },
+  {
+    "id": "literature-600-14",
+    "category": "literature",
+    "points": 600,
+    "question": "من مؤلف «الكوميديا الإلهية»؟",
+    "options": ["دانتي أليغييري", "جيوفاني بوكاتشيو", "فرانشيسكو بترارك", "نيكولو مكيافيلي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Divine_Comedy",
+    "verified": true
+  },
+  {
+    "id": "literature-600-15",
+    "category": "literature",
+    "points": 600,
+    "question": "من الشاعر العباسي الذي اشتهر بالخمريات؟",
+    "options": ["أبو نواس", "المتنبي", "أبو تمام", "البحتري"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abu_Nuwas",
+    "verified": true
   }
 ]

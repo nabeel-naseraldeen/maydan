@@ -62,10 +62,13 @@ export class SupabaseBackend implements RoomBackend {
         const keys = Object.keys(channel.presenceState());
         h.onPresence(([0, 1] as Seat[]).filter((s) => keys.includes(`seat${s}`)));
       });
+    let joined = false;
     await new Promise<void>((resolve, reject) => {
       channel.subscribe((status, err) => {
         if (status === 'SUBSCRIBED') {
           void channel.track({ seat });
+          if (joined) h.onReady?.();
+          joined = true;
           resolve();
         } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
           reject(err ?? new Error(status));

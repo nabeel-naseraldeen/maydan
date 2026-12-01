@@ -1,4 +1,8 @@
+import { useContext, useEffect, useRef } from 'preact/hooks';
+import type { GameState } from '../../game';
+import { playSound, soundEvents } from '../sound';
 import { t } from '../strings';
+import { SoundContext } from '../view';
 import type { GameView } from '../view';
 import { Board } from './Board';
 import { Categories } from './Categories';
@@ -8,6 +12,12 @@ import { Scores } from './Scores';
 
 export function Game({ view, onLeave }: { view: GameView; onLeave: () => void }) {
   const { state } = view;
+  const soundOn = useContext(SoundContext);
+  const prev = useRef<GameState | null>(null);
+  useEffect(() => {
+    if (soundOn) soundEvents(prev.current, state).forEach(playSound);
+    prev.current = state;
+  }, [state, soundOn]);
   return (
     <div class="screen">
       <div class="row spread">

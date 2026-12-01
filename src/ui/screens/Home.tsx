@@ -20,7 +20,16 @@ export interface HomeProps {
 export function Home(p: HomeProps) {
   return (
     <div class="screen center">
-      <div class="logo display">{t.appName}</div>
+      <div class="brand">
+        <img
+          class="brand-mark"
+          src={`${import.meta.env.BASE_URL}icon.svg`}
+          alt=""
+          width={88}
+          height={88}
+        />
+        <h1 class="logo display">{t.appName}</h1>
+      </div>
       <p class="muted">{t.tagline}</p>
       <div class="stack">
         {!p.online && <div class="banner warn">{t.offlineBanner}</div>}

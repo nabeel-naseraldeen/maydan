@@ -1,7 +1,11 @@
+import { useContext, useEffect } from 'preact/hooks';
 import { canUseLifeline } from '../../game';
+import { playSound } from '../sound';
+import { SoundContext } from '../view';
 import { t } from '../strings';
 import { seatName, useCategory, useDigits, useTicker, type GameView } from '../view';
 import { LifelineBar } from './Lifelines';
+import { CountryMap } from './CountryMap';
 
 export function Question({ view }: { view: GameView }) {
   const { state } = view;
@@ -11,6 +15,11 @@ export function Question({ view }: { view: GameView }) {
   const rv = state.reveal;
   const pos = a ?? rv;
   useTicker(!!a);
+  const soundOn = useContext(SoundContext);
+  const tickSecs = a ? Math.ceil(Math.max(0, a.deadline - view.hostNow()) / 1000) : 0;
+  useEffect(() => {
+    if (soundOn && a && tickSecs > 0 && tickSecs <= 5) playSound('tick');
+  }, [tickSecs]);
   if (!pos) return null;
 
   const tile = state.columns[pos.col].tiles[pos.row];
@@ -57,6 +66,7 @@ export function Question({ view }: { view: GameView }) {
         <div class="banner warn">{t.timeCutActive}</div>
       )}
       <div class="qtext">{text(q.question)}</div>
+      {q.map && <CountryMap id={q.map} />}
       {a && (
         <div
           class={`timer ${secs <= 5 ? 'low' : ''}`}

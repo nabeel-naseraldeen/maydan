@@ -6,6 +6,9 @@ import type { NetMessage, RoomBackend, RoomChannel } from '../net/types';
 
 /** How long the host may be gone before the guest is told the match is paused. */
 export const HOST_GRACE_MS = 5000;
+/** How long the guest waits for the host to reflect a move before sending it again. */
+export const RESEND_MS = 1500;
+export const MAX_RESENDS = 5;
 
 export interface OnlineSnapshot {
   state: GameState | null;
@@ -14,7 +17,8 @@ export interface OnlineSnapshot {
   code: string;
   opponentConnected: boolean;
   paused: boolean;
-  error: string | null;
+  /** The error that stopped the connection, if any. */
+  error: unknown;
 }
 
 /**
@@ -31,6 +35,12 @@ export class OnlineController {
   /** Estimated host clock minus local clock (guest only); never under-estimates host time. */
   private offset = 0;
   private bestRtt = Infinity;
+  /** Guest move not yet reflected in a newer host state. */
+  private pending: { intent: Intent; version: number; tries: number } | null = null;
+  private resendTimer: ReturnType<typeof setTimeout> | null = null;
+  private onVisible = () => {
+    if (typeof document !== 'undefined' && document.visibilityState === 'visible') this.resync();
+  };
   snap: OnlineSnapshot;
 
   constructor(
@@ -65,12 +75,15 @@ export class OnlineController {
       this.channel = await this.backend.connect(code, seat, {
         onMessage: (m) => this.onMessage(m),
         onPresence: (seats) => this.onPresence(seats),
+        onReady: () => this.resync(),
       });
-    } catch {
-      this.set({ error: 'connect' });
+    } catch (err) {
+      this.set({ error: err ?? new Error('connect failed') });
       return;
     }
     if (this.closed) return this.channel.close();
+    if (typeof document !== 'undefined')
+      document.addEventListener('visibilitychange', this.onVisible);
     if (seat === 0) {
       const initial = this.snap.state ?? createGame(this.opts.bank.categories.map((c) => c.id));
       this.engine = new HostEngine(initial, {
@@ -87,13 +100,49 @@ export class OnlineController {
 
   send(seat: Seat, intent: Intent): void {
     if (seat !== this.snap.seat || this.snap.paused) return;
-    if (this.engine) this.engine.intent(0, intent);
-    else this.channel?.send({ t: 'intent', intent });
+    if (this.engine) {
+      this.engine.intent(0, intent);
+      return;
+    }
+    this.pending = { intent, version: this.snap.version, tries: 0 };
+    this.channel?.send({ t: 'intent', intent });
+    this.scheduleResend();
+  }
+
+  /** Re-send the guest's move until a newer host state shows it was received. */
+  private scheduleResend() {
+    if (this.resendTimer) clearTimeout(this.resendTimer);
+    this.resendTimer = setTimeout(() => {
+      this.resendTimer = null;
+      const p = this.pending;
+      if (!p || this.closed) return;
+      if (p.tries >= MAX_RESENDS) {
+        this.pending = null;
+        return;
+      }
+      p.tries++;
+      this.channel?.send({ t: 'intent', intent: p.intent });
+      this.scheduleResend();
+    }, RESEND_MS);
+  }
+
+  /** After a suspend or reconnect: the guest asks for the latest state, the host re-announces it. */
+  resync(): void {
+    if (this.closed) return;
+    if (this.engine) {
+      const { state, version } = this.snap;
+      if (state) this.channel?.send({ t: 'state', state, version, sentAt: Date.now() });
+    } else {
+      this.hello();
+    }
   }
 
   close(): void {
     this.closed = true;
     if (this.pauseTimer) clearTimeout(this.pauseTimer);
+    if (this.resendTimer) clearTimeout(this.resendTimer);
+    if (typeof document !== 'undefined')
+      document.removeEventListener('visibilitychange', this.onVisible);
     this.engine?.dispose();
     this.channel?.close();
     this.listeners.clear();
@@ -141,6 +190,11 @@ export class OnlineController {
     // guest side
     if (m.t === 'state') {
       if (m.version > this.snap.version) this.set({ state: m.state, version: m.version });
+      if (this.pending && m.version > this.pending.version) {
+        this.pending = null;
+        if (this.resendTimer) clearTimeout(this.resendTimer);
+        this.resendTimer = null;
+      }
       if (this.bestRtt === Infinity) this.offset = m.sentAt - Date.now() + 1000;
     } else if (m.t === 'pong') {
       const rtt = Date.now() - m.at;
