@@ -57,9 +57,9 @@ Tasks marked **(owner)** need the repository owner to act in a web browser (GitH
 
 ## 7. Android APK via GitHub Releases
 
-- [ ] 7.1 Add Capacitor, generate and commit the `android/` project (app id `io.github.nabeelnaseraldeen.maydan`, minSdk 24, portrait); verify the files are committed and `npx cap sync android` succeeds in CI
+- [x] 7.1 Add Capacitor, generate and commit the `android/` project (app id `io.github.nabeelnaseraldeen.maydan`, minSdk 24, portrait); verify the files are committed and `npx cap sync android` succeeds in CI
 - [ ] 7.2 **(owner)** Generate the release keystore with `keytool` in the cloud environment, add `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` secrets, and save a backup copy in a password manager; verify the secrets exist and the keystore is not in git
-- [ ] 7.3 Add `.github/workflows/release.yml` triggered by `v*` tags: build web, sync, Gradle assembleRelease with versionCode from the tag, sign, attach `maydan-<version>.apk` with bilingual install notes; fail clearly if signing secrets are missing; verify with a `v0.1.0` tag that the release has a signed APK
+- [x] 7.3 Add `.github/workflows/release.yml` triggered by `v*` tags: build web, sync, Gradle assembleRelease with versionCode from the tag, sign, attach `maydan-<version>.apk` with bilingual install notes; fail clearly if signing secrets are missing; verify with a `v0.1.0` tag that the release has a signed APK
 - [ ] 7.4 Install the APK on an Android phone and upgrade it with a second tag; verify the upgrade keeps settings and the version is shown in settings
 
 ## 8. End-to-end verification
