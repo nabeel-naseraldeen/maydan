@@ -1,0 +1,307 @@
+[
+  {
+    "id": "literature-200-01",
+    "category": "literature",
+    "points": 200,
+    "question": "من الشخصية التي تروي الحكايات في «ألف ليلة وليلة»؟",
+    "options": ["شهرزاد", "شهريار", "دنيازاد", "علاء الدين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/One_Thousand_and_One_Nights",
+    "verified": true
+  },
+  {
+    "id": "literature-200-02",
+    "category": "literature",
+    "points": 200,
+    "question": "من الشاعر الملقب بـ«أمير الشعراء»؟",
+    "options": ["أحمد شوقي", "حافظ إبراهيم", "المتنبي", "نزار قباني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ahmed_Shawqi",
+    "verified": true
+  },
+  {
+    "id": "literature-200-03",
+    "category": "literature",
+    "points": 200,
+    "question": "من الأديب المصري الحائز على جائزة نوبل للآداب عام 1988؟",
+    "options": ["نجيب محفوظ", "طه حسين", "توفيق الحكيم", "يوسف إدريس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Naguib_Mahfouz",
+    "verified": true
+  },
+  {
+    "id": "literature-200-04",
+    "category": "literature",
+    "points": 200,
+    "question": "من مؤلف مسرحية «روميو وجولييت»؟",
+    "options": ["وليم شكسبير", "موليير", "غوته", "تشارلز ديكنز"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Romeo_and_Juliet",
+    "verified": true
+  },
+  {
+    "id": "literature-200-05",
+    "category": "literature",
+    "points": 200,
+    "question": "من صاحب المعلقة التي مطلعها «قفا نبكِ من ذكرى حبيبٍ ومنزلِ»؟",
+    "options": ["امرؤ القيس", "عنترة بن شداد", "زهير بن أبي سلمى", "طرفة بن العبد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Imru%27_al-Qais",
+    "verified": true
+  },
+  {
+    "id": "literature-200-06",
+    "category": "literature",
+    "points": 200,
+    "question": "من الأديب الملقب بـ«عميد الأدب العربي»؟",
+    "options": ["طه حسين", "عباس محمود العقاد", "مصطفى لطفي المنفلوطي", "جبران خليل جبران"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Taha_Hussein",
+    "verified": true
+  },
+  {
+    "id": "literature-200-07",
+    "category": "literature",
+    "points": 200,
+    "question": "من نقل كتاب «كليلة ودمنة» إلى العربية؟",
+    "options": ["ابن المقفع", "الجاحظ", "ابن قتيبة", "أبو الفرج الأصفهاني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Kalila_and_Dimna",
+    "verified": true
+  },
+  {
+    "id": "literature-200-08",
+    "category": "literature",
+    "points": 200,
+    "question": "من الشاعر الفارس الذي اشتهر بحب عبلة؟",
+    "options": ["عنترة بن شداد", "امرؤ القيس", "قيس بن الملوح", "جميل بثينة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Antarah_ibn_Shaddad",
+    "verified": true
+  },
+  {
+    "id": "literature-200-09",
+    "category": "literature",
+    "points": 200,
+    "question": "من مؤلف رواية «البؤساء»؟",
+    "options": ["فيكتور هوغو", "ليو تولستوي", "تشارلز ديكنز", "أونوريه دي بلزاك"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables",
+    "verified": true
+  },
+  {
+    "id": "literature-200-10",
+    "category": "literature",
+    "points": 200,
+    "question": "من الشاعر الملقب بـ«مجنون ليلى»؟",
+    "options": ["قيس بن الملوح", "جميل بثينة", "كثير عزة", "عمر بن أبي ربيعة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Layla_and_Majnun",
+    "verified": true
+  },
+  {
+    "id": "literature-400-01",
+    "category": "literature",
+    "points": 400,
+    "question": "من مؤلف رواية «موسم الهجرة إلى الشمال»؟",
+    "options": ["الطيب صالح", "عبد الرحمن منيف", "حنا مينه", "غسان كنفاني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Season_of_Migration_to_the_North",
+    "verified": true
+  },
+  {
+    "id": "literature-400-02",
+    "category": "literature",
+    "points": 400,
+    "question": "من مؤلف كتاب «النبي» المكتوب بالإنجليزية؟",
+    "options": ["جبران خليل جبران", "ميخائيل نعيمة", "إيليا أبو ماضي", "أمين الريحاني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/The_Prophet_(book)",
+    "verified": true
+  },
+  {
+    "id": "literature-400-03",
+    "category": "literature",
+    "points": 400,
+    "question": "من الشاعر القائل «الخيل والليل والبيداء تعرفني»؟",
+    "options": ["المتنبي", "أبو تمام", "البحتري", "أبو فراس الحمداني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Mutanabbi",
+    "verified": true
+  },
+  {
+    "id": "literature-400-04",
+    "category": "literature",
+    "points": 400,
+    "question": "من مؤلف كتاب «البخلاء»؟",
+    "options": ["الجاحظ", "ابن المقفع", "أبو حيان التوحيدي", "بديع الزمان الهمذاني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Jahiz",
+    "verified": true
+  },
+  {
+    "id": "literature-400-05",
+    "category": "literature",
+    "points": 400,
+    "question": "من مؤلف السيرة الذاتية «الأيام»؟",
+    "options": ["طه حسين", "عباس محمود العقاد", "إبراهيم المازني", "أحمد أمين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Taha_Hussein",
+    "verified": true
+  },
+  {
+    "id": "literature-400-06",
+    "category": "literature",
+    "points": 400,
+    "question": "من الشاعر صاحب قصيدة «بطاقة هوية» التي تبدأ بـ«سجّل أنا عربي»؟",
+    "options": ["محمود درويش", "سميح القاسم", "توفيق زياد", "فدوى طوقان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mahmoud_Darwish",
+    "verified": true
+  },
+  {
+    "id": "literature-400-07",
+    "category": "literature",
+    "points": 400,
+    "question": "من مؤلف رواية «دون كيخوته»؟",
+    "options": [
+      "ميغيل دي ثيربانتس",
+      "فيديريكو غارسيا لوركا",
+      "غابرييل غارسيا ماركيز",
+      "خورخي لويس بورخيس"
+    ],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Don_Quixote",
+    "verified": true
+  },
+  {
+    "id": "literature-400-08",
+    "category": "literature",
+    "points": 400,
+    "question": "أي رواية من هذه جزء من ثلاثية نجيب محفوظ؟",
+    "options": ["قصر الشوق", "اللص والكلاب", "زقاق المدق", "ميرامار"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cairo_Trilogy",
+    "verified": true
+  },
+  {
+    "id": "literature-400-09",
+    "category": "literature",
+    "points": 400,
+    "question": "من الشاعر العراقي صاحب قصيدة «أنشودة المطر»؟",
+    "options": ["بدر شاكر السياب", "عبد الوهاب البياتي", "محمد مهدي الجواهري", "معروف الرصافي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Badr_Shakir_al-Sayyab",
+    "verified": true
+  },
+  {
+    "id": "literature-400-10",
+    "category": "literature",
+    "points": 400,
+    "question": "من يُعد مبتكر فن المقامات في الأدب العربي؟",
+    "options": ["بديع الزمان الهمذاني", "الحريري", "الجاحظ", "أبو العلاء المعري"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Maqama",
+    "verified": true
+  },
+  {
+    "id": "literature-600-01",
+    "category": "literature",
+    "points": 600,
+    "question": "من مؤلف «رسالة الغفران»؟",
+    "options": ["أبو العلاء المعري", "الجاحظ", "أبو حيان التوحيدي", "ابن زيدون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Maarri",
+    "verified": true
+  },
+  {
+    "id": "literature-600-02",
+    "category": "literature",
+    "points": 600,
+    "question": "من الشاعر الأندلسي الذي اشتهر بقصائده في ولّادة بنت المستكفي؟",
+    "options": ["ابن زيدون", "ابن خفاجة", "ابن هانئ الأندلسي", "المعتمد بن عباد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ibn_Zaydun",
+    "verified": true
+  },
+  {
+    "id": "literature-600-03",
+    "category": "literature",
+    "points": 600,
+    "question": "من مؤلف خماسية «مدن الملح»؟",
+    "options": ["عبد الرحمن منيف", "جبرا إبراهيم جبرا", "إبراهيم الكوني", "الطيب صالح"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cities_of_Salt",
+    "verified": true
+  },
+  {
+    "id": "literature-600-04",
+    "category": "literature",
+    "points": 600,
+    "question": "من مؤلف رواية «رجال في الشمس»؟",
+    "options": ["غسان كنفاني", "إميل حبيبي", "جبرا إبراهيم جبرا", "سحر خليفة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Men_in_the_Sun",
+    "verified": true
+  },
+  {
+    "id": "literature-600-05",
+    "category": "literature",
+    "points": 600,
+    "question": "من صاحب «كتاب الأغاني»؟",
+    "options": ["أبو الفرج الأصفهاني", "ابن عبد ربه", "ابن قتيبة", "المبرّد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Kitab_al-Aghani",
+    "verified": true
+  },
+  {
+    "id": "literature-600-06",
+    "category": "literature",
+    "points": 600,
+    "question": "من مؤلف «العقد الفريد»؟",
+    "options": ["ابن عبد ربه", "أبو الفرج الأصفهاني", "الجاحظ", "ابن خلدون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ibn_Abd_Rabbih",
+    "verified": true
+  },
+  {
+    "id": "literature-600-07",
+    "category": "literature",
+    "points": 600,
+    "question": "من الشاعرة العراقية صاحبة قصيدة «الكوليرا» من رواد الشعر الحر؟",
+    "options": ["نازك الملائكة", "فدوى طوقان", "لميعة عباس عمارة", "سعاد الصباح"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Nazik_al-Malaika",
+    "verified": true
+  },
+  {
+    "id": "literature-600-08",
+    "category": "literature",
+    "points": 600,
+    "question": "من مؤلف قصة «حي بن يقظان» الفلسفية الأندلسية؟",
+    "options": ["ابن طفيل", "ابن رشد", "ابن باجة", "ابن حزم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hayy_ibn_Yaqdhan",
+    "verified": true
+  },
+  {
+    "id": "literature-600-09",
+    "category": "literature",
+    "points": 600,
+    "question": "من مؤلف «طوق الحمامة في الألفة والألاف»؟",
+    "options": ["ابن حزم", "ابن زيدون", "ابن طفيل", "ابن رشد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/The_Ring_of_the_Dove",
+    "verified": true
+  },
+  {
+    "id": "literature-600-10",
+    "category": "literature",
+    "points": 600,
+    "question": "من ترأس «الرابطة القلمية» التي أُسست في نيويورك عام 1920؟",
+    "options": ["جبران خليل جبران", "ميخائيل نعيمة", "إيليا أبو ماضي", "نسيب عريضة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Pen_League",
+    "verified": true
+  }
+]

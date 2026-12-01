@@ -51,7 +51,7 @@ All rules live in a framework-free module: `(state, action) -> state`. The UI re
 - One file per category: `content/questions/<category-id>.json`, plus `content/categories.json` (id, Arabic name, icon).
 - Question record: `id`, `category`, `points` (200|400|600), `question`, `options` (exactly 4 strings), `answer` (index 0-3), `source` (URL), `verified` (boolean), optional `note`.
 - A schema check runs in CI and fails the build on malformed records, duplicate ids, or duplicate options within a question.
-- The build includes only `verified: true` questions. AI-drafted questions start as `verified: false` with a source URL and are flipped to `true` after the owner checks the source.
+- The build includes only `verified: true` questions. AI-drafted questions start as `verified: false` with a source URL. An AI fact-check pass confirms each fact (web search for any fact that is less than certain) and that its source page exists, then sets `verified: true`; anything doubtful stays `false` with a `note` explaining why, for the owner to decide. The owner chose this over reviewing every question by hand.
 - Selection: the host picks questions for the board using a seeded shuffle; each device remembers recently seen question ids locally and the host avoids ids seen by either player when enough alternatives exist.
 - Initial target: 6 categories x 3 tiers x 10 questions = 180. Initial categories: تاريخ (History), جغرافيا (Geography), علوم (Science), أدب (Literature), رياضة (Sport), أكل (Food).
 - Content rules: no time-sensitive facts (current office holders, current champions); exactly one defensible correct option; distractors plausible but clearly wrong per the source.
@@ -96,7 +96,7 @@ All rules live in a framework-free module: `(state, action) -> state`. The UI re
 - [Supabase free projects pause after a week of inactivity] -> The daily cleanup workflow also keeps the project active; the README documents how to resume a paused project.
 - [Host leaves mid-match] -> The snapshot is persisted after every change; when the host returns the match resumes. Host migration is out of scope.
 - [iOS may evict PWA storage after weeks unused] -> Only the device id and recently seen questions live locally; losing them is harmless.
-- [AI-drafted questions contain errors] -> `verified` gate plus a required source URL; only owner-verified questions ship.
+- [AI-drafted questions contain errors] -> `verified` gate plus a required source URL; an AI fact-check sets `verified` and flags doubtful items for the owner. Residual risk: a wrong answer the fact-check misses can ship; players can report it and it is fixed as a content change.
 - [Sideloaded APK warnings scare players] -> README and release notes explain "install unknown apps" in Arabic and English.
 - [Lost signing keystore] -> Backup outside GitHub, as noted in D8.
 

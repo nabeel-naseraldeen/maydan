@@ -1,0 +1,9 @@
+dist/
+dev-dist/
+node_modules/
+android/
+openspec/
+.agents/
+.claude/
+package-lock.json
+public/fonts/

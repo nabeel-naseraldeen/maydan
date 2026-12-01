@@ -1,0 +1,302 @@
+[
+  {
+    "id": "sport-200-01",
+    "category": "sport",
+    "points": 200,
+    "question": "كم عدد لاعبي فريق كرة القدم داخل الملعب؟",
+    "options": ["11", "10", "9", "12"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Association_football",
+    "verified": true
+  },
+  {
+    "id": "sport-200-02",
+    "category": "sport",
+    "points": 200,
+    "question": "كل كم سنة تُقام الألعاب الأولمبية الصيفية عادةً؟",
+    "options": ["4 سنوات", "سنتان", "3 سنوات", "5 سنوات"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Summer_Olympic_Games",
+    "verified": true
+  },
+  {
+    "id": "sport-200-03",
+    "category": "sport",
+    "points": 200,
+    "question": "كم مدة الشوط الواحد في مباراة كرة القدم الرسمية؟",
+    "options": ["45 دقيقة", "40 دقيقة", "30 دقيقة", "50 دقيقة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Association_football",
+    "verified": true
+  },
+  {
+    "id": "sport-200-04",
+    "category": "sport",
+    "points": 200,
+    "question": "في أي لعبة تُستخدم عبارة «كش ملك»؟",
+    "options": ["الشطرنج", "الطاولة", "الدومينو", "البلياردو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Checkmate",
+    "verified": true
+  },
+  {
+    "id": "sport-200-05",
+    "category": "sport",
+    "points": 200,
+    "question": "كم عدد لاعبي فريق كرة السلة داخل الملعب؟",
+    "options": ["5", "6", "7", "4"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Basketball",
+    "verified": true
+  },
+  {
+    "id": "sport-200-06",
+    "category": "sport",
+    "points": 200,
+    "question": "في أي رياضة يُستخدم المضرب والريشة؟",
+    "options": ["الريشة الطائرة", "التنس", "الإسكواش", "تنس الطاولة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Badminton",
+    "verified": true
+  },
+  {
+    "id": "sport-200-07",
+    "category": "sport",
+    "points": 200,
+    "question": "أي دولة استضافت كأس العالم لكرة القدم 2022؟",
+    "options": ["قطر", "الإمارات", "السعودية", "مصر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+    "verified": true
+  },
+  {
+    "id": "sport-200-08",
+    "category": "sport",
+    "points": 200,
+    "question": "كم عدد الحلقات في شعار الألعاب الأولمبية؟",
+    "options": ["5", "4", "6", "7"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Olympic_symbols",
+    "verified": true
+  },
+  {
+    "id": "sport-200-09",
+    "category": "sport",
+    "points": 200,
+    "question": "كم يبلغ طول سباق الماراثون تقريباً؟",
+    "options": ["42 كيلومتراً", "21 كيلومتراً", "50 كيلومتراً", "30 كيلومتراً"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Marathon",
+    "verified": true
+  },
+  {
+    "id": "sport-200-10",
+    "category": "sport",
+    "points": 200,
+    "question": "في أي رياضة يُحتسب «الهوم رن»؟",
+    "options": ["البيسبول", "الكريكيت", "الغولف", "الهوكي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Home_run",
+    "verified": true
+  },
+  {
+    "id": "sport-400-01",
+    "category": "sport",
+    "points": 400,
+    "question": "أي منتخب فاز بأول كأس عالم لكرة القدم عام 1930؟",
+    "options": ["الأوروغواي", "البرازيل", "الأرجنتين", "إيطاليا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+    "verified": true
+  },
+  {
+    "id": "sport-400-02",
+    "category": "sport",
+    "points": 400,
+    "question": "في أي مدينة أُقيمت أول ألعاب أولمبية حديثة عام 1896؟",
+    "options": ["أثينا", "باريس", "لندن", "روما"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+    "verified": true
+  },
+  {
+    "id": "sport-400-03",
+    "category": "sport",
+    "points": 400,
+    "question": "كم نقطة تُحتسب للتسديدة من خلف القوس في كرة السلة؟",
+    "options": ["3", "2", "4", "1"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Three-point_field_goal",
+    "verified": true
+  },
+  {
+    "id": "sport-400-04",
+    "category": "sport",
+    "points": 400,
+    "question": "ما أول منتخب عربي شارك في كأس العالم لكرة القدم؟",
+    "options": ["مصر", "المغرب", "تونس", "السعودية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Egypt_national_football_team",
+    "verified": true
+  },
+  {
+    "id": "sport-400-05",
+    "category": "sport",
+    "points": 400,
+    "question": "كم عدد مربعات رقعة الشطرنج؟",
+    "options": ["64", "81", "100", "49"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Chessboard",
+    "verified": true
+  },
+  {
+    "id": "sport-400-06",
+    "category": "sport",
+    "points": 400,
+    "question": "في أي رياضة تُسمّى المنطقة المحيطة بالحفرة «الغرين»؟",
+    "options": ["الغولف", "التنس", "الكريكيت", "البولو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Golf",
+    "verified": true
+  },
+  {
+    "id": "sport-400-07",
+    "category": "sport",
+    "points": 400,
+    "question": "كم عدد لاعبي فريق الكرة الطائرة داخل الملعب؟",
+    "options": ["6", "5", "7", "9"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Volleyball",
+    "verified": true
+  },
+  {
+    "id": "sport-400-08",
+    "category": "sport",
+    "points": 400,
+    "question": "ما أول منتخب عربي وأفريقي يفوز بمباراة في كأس العالم (عام 1978)؟",
+    "options": ["تونس", "المغرب", "الجزائر", "مصر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tunisia_national_football_team",
+    "verified": true
+  },
+  {
+    "id": "sport-400-09",
+    "category": "sport",
+    "points": 400,
+    "question": "في أي رياضة نشأ نظام الأحزمة الملوّنة ومنها «الحزام الأسود»؟",
+    "options": ["الجودو", "الملاكمة", "المصارعة الرومانية", "المبارزة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Black_belt_(martial_arts)",
+    "verified": true
+  },
+  {
+    "id": "sport-400-10",
+    "category": "sport",
+    "points": 400,
+    "question": "ما أقصر سباق عدو في ألعاب القوى الأولمبية للرجال؟",
+    "options": ["100 متر", "60 متراً", "200 متر", "50 متراً"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/100_metres",
+    "verified": true
+  },
+  {
+    "id": "sport-600-01",
+    "category": "sport",
+    "points": 600,
+    "question": "ما أول منتخب عربي يبلغ نصف نهائي كأس العالم لكرة القدم؟",
+    "options": ["المغرب", "السعودية", "الجزائر", "تونس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Morocco_national_football_team",
+    "verified": true
+  },
+  {
+    "id": "sport-600-02",
+    "category": "sport",
+    "points": 600,
+    "question": "في أي مدينة أُقيمت أول دورة للألعاب العربية عام 1953؟",
+    "options": ["الإسكندرية", "القاهرة", "بيروت", "الدار البيضاء"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1953_Arab_Games",
+    "verified": true
+  },
+  {
+    "id": "sport-600-03",
+    "category": "sport",
+    "points": 600,
+    "question": "كم يبلغ وزن الجُلّة في مسابقة رمي الجلة للرجال؟",
+    "options": ["7.26 كيلوغرام", "5 كيلوغرامات", "6 كيلوغرامات", "8 كيلوغرامات"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Shot_put",
+    "verified": true
+  },
+  {
+    "id": "sport-600-04",
+    "category": "sport",
+    "points": 600,
+    "question": "في أي بلد نشأت لعبة الكريكيت؟",
+    "options": ["إنجلترا", "الهند", "أستراليا", "جنوب أفريقيا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cricket",
+    "verified": true
+  },
+  {
+    "id": "sport-600-05",
+    "category": "sport",
+    "points": 600,
+    "question": "كم تبعد علامة ركلة الجزاء عن خط المرمى في كرة القدم؟",
+    "options": ["11 متراً", "9 أمتار", "12 متراً", "16.5 متراً"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Penalty_kick_(association_football)",
+    "verified": true
+  },
+  {
+    "id": "sport-600-06",
+    "category": "sport",
+    "points": 600,
+    "question": "كم يبلغ ارتفاع حلقة السلة عن الأرض؟",
+    "options": ["3.05 أمتار", "2.75 متر", "3.35 أمتار", "2.90 متر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Basketball",
+    "verified": true
+  },
+  {
+    "id": "sport-600-07",
+    "category": "sport",
+    "points": 600,
+    "question": "ما اسم الكأس التي تُمنح لبطل أمم أوروبا لكرة القدم؟",
+    "options": ["كأس هنري ديلوناي", "كأس جول ريميه", "كأس ستانلي", "كأس ديفيز"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/UEFA_European_Championship",
+    "verified": true
+  },
+  {
+    "id": "sport-600-08",
+    "category": "sport",
+    "points": 600,
+    "question": "ما اسم كأس العالم الأصلية التي احتفظت بها البرازيل عام 1970؟",
+    "options": ["كأس جول ريميه", "كأس هنري ديلوناي", "كأس ستانلي", "كأس ديفيز"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Jules_Rimet_Trophy",
+    "verified": true
+  },
+  {
+    "id": "sport-600-09",
+    "category": "sport",
+    "points": 600,
+    "question": "في أي رياضة تُستخدم مصطلحات «إيبون» و«وازاري»؟",
+    "options": ["الجودو", "الكاراتيه", "التايكوندو", "الكندو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Judo",
+    "verified": true
+  },
+  {
+    "id": "sport-600-10",
+    "category": "sport",
+    "points": 600,
+    "question": "كم عدد الحفر في ملعب الغولف القياسي الكامل؟",
+    "options": ["18", "9", "12", "24"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Golf_course",
+    "verified": true
+  }
+]

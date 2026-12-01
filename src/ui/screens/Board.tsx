@@ -1,0 +1,53 @@
+import { canUseLifeline } from '../../game';
+import { t } from '../strings';
+import { seatName, useCategory, useDigits, type GameView } from '../view';
+import { LifelineBar } from './Lifelines';
+
+export function Board({ view }: { view: GameView }) {
+  const { state } = view;
+  const { num } = useDigits();
+  const category = useCategory();
+  const mine = view.mySeats.includes(state.turn);
+  const paused = view.online?.paused ?? false;
+  const canAct = mine && state.phase === 'board' && !paused;
+  return (
+    <>
+      <div class="banner" role="status">
+        {mine
+          ? `${view.mode === 'online' ? t.yourTurn : t.turnOf(seatName(state, state.turn))} - ${t.chooseTile}`
+          : t.waitTile(seatName(state, state.turn))}
+      </div>
+      {state.doublePending && <div class="banner warn">{t.doubleArmed}</div>}
+      {state.timeCutOn !== null && (
+        <div class="banner warn">{t.timeCutArmed(seatName(state, state.timeCutOn))}</div>
+      )}
+      <div class="board" style={{ '--cols': state.columns.length }}>
+        {state.columns.map((col, ci) => {
+          const c = category(col.categoryId);
+          return (
+            <div class="col" key={col.categoryId}>
+              <div class="head">
+                <span aria-hidden="true">{c.icon}</span>
+                {c.name}
+              </div>
+              {col.tiles.map((tile, ri) => (
+                <button
+                  key={ri}
+                  class={`tile ${tile.closed ? 'closed' : ''} ${tile.wonBy !== null ? `p${tile.wonBy}` : ''}`}
+                  disabled={!canAct || tile.closed}
+                  aria-label={`${c.name} ${num(tile.points)} ${t.points}`}
+                  onClick={() => view.send(state.turn, { type: 'openTile', col: ci, row: ri })}
+                >
+                  <span>{num(tile.points)}</span>
+                </button>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+      {canAct && (
+        <LifelineBar view={view} seat={state.turn} avail={canUseLifeline(state, state.turn)} />
+      )}
+    </>
+  );
+}

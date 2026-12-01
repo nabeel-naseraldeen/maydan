@@ -1,0 +1,95 @@
+/** All user-facing text. Arabic only (room codes and URLs excepted). */
+export const t = {
+  appName: 'ميدان',
+  tagline: 'تحدَّ صديقك في أسئلة الثقافة العامة',
+  createRoom: 'إنشاء غرفة',
+  joinRoom: 'الانضمام إلى غرفة',
+  localPlay: 'اللعب على جهاز واحد',
+  settings: 'الإعدادات',
+  back: 'رجوع',
+  yourName: 'اسمك',
+  namePlaceholder: 'اكتب اسمك',
+  player1: 'اللاعب الأول',
+  player2: 'اللاعب الثاني',
+  start: 'ابدأ',
+  noCategories:
+    'لا توجد فئات كافية من الأسئلة المراجَعة بعد. يجب أن تحتوي كل فئة على ثلاثة أسئلة مراجَعة على الأقل في كل مستوى.',
+  needCategories: (n: string) => `نحتاج إلى ${n} فئات على الأقل لبدء المباراة.`,
+
+  // categories
+  pickTitle: 'اختيار الفئات',
+  pickPrompt: (name: string) => `دور ${name} في اختيار فئة`,
+  waitPick: (name: string) => `بانتظار ${name} ليختار فئة…`,
+  buildingBoard: 'جارٍ تجهيز اللوحة…',
+
+  // board & question
+  yourTurn: 'دورك',
+  turnOf: (name: string) => `دور ${name}`,
+  chooseTile: 'اختر سؤالاً من اللوحة',
+  waitTile: (name: string) => `بانتظار ${name} ليختار سؤالاً…`,
+  points: 'نقطة',
+  answering: (name: string) => `يجيب الآن: ${name}`,
+  stealBanner: (name: string) => `فرصة سرقة! ${name} يحاول الإجابة`,
+  stealYou: 'فرصة سرقة! أجب أنت الآن',
+  seconds: 'ثانية',
+  correct: 'إجابة صحيحة!',
+  gained: (name: string, pts: string) => `${name} يكسب ${pts} نقطة`,
+  nobody: 'لم يحصل أحد على النقاط',
+  correctWas: 'الإجابة الصحيحة',
+  doubleActive: 'النقاط مضاعفة لهذا السؤال',
+  timeCutActive: 'الوقت مقلَّص لهذا السؤال',
+
+  // lifelines
+  lifelines: 'وسائل المساعدة',
+  removeTwo: 'حذف إجابتين',
+  double: 'نقاط مضاعفة',
+  timeCut: 'تقليص الوقت',
+  doubleArmed: 'النقاط المضاعفة مفعَّلة للسؤال القادم',
+  timeCutArmed: (name: string) => `سيُقلَّص وقت ${name} في سؤاله القادم`,
+
+  // result
+  winner: (name: string) => `الفائز: ${name}`,
+  draw: 'تعادل!',
+  rematch: 'مباراة جديدة',
+  home: 'الصفحة الرئيسية',
+  passPhone: (name: string) => `أعطِ الجهاز إلى ${name}`,
+
+  // settings
+  digitStyle: 'شكل الأرقام',
+  digitsArabic: 'أرقام عربية (١٢٣)',
+  digitsWestern: 'أرقام غربية (123)',
+  version: 'الإصدار',
+  licenses: 'تراخيص الخطوط',
+
+  // online
+  needInternet: 'اللعب عبر الإنترنت يحتاج إلى اتصال بالإنترنت.',
+  offlineBanner: 'أنت غير متصل بالإنترنت',
+  onlineUnavailable: 'اللعب عبر الإنترنت غير مُعَدّ في هذه النسخة.',
+  roomCode: 'رمز الغرفة',
+  enterCode: 'أدخل رمز الغرفة',
+  join: 'انضمام',
+  copy: 'نسخ',
+  copied: 'تم النسخ',
+  share: 'مشاركة',
+  shareText: (code: string) => `تعال العب معي ميدان! رمز الغرفة: ${code}`,
+  waitingOpponent: 'بانتظار انضمام الخصم…',
+  roomNotFound: 'لم يتم العثور على الغرفة. تأكد من الرمز.',
+  roomFull: 'الغرفة ممتلئة، فيها لاعبان بالفعل.',
+  roomExpired: 'انتهت صلاحية هذه الغرفة.',
+  badCode: 'رمز الغرفة يتكون من أربعة أحرف أو أرقام.',
+  genericError: 'حدث خطأ، حاول مرة أخرى.',
+  connecting: 'جارٍ الاتصال…',
+  opponentOnline: 'الخصم متصل',
+  opponentOffline: 'الخصم غير متصل',
+  paused: 'المباراة متوقفة مؤقتاً حتى يعود منشئ الغرفة',
+  rejoinPrompt: (code: string) => `لديك مباراة جارية في الغرفة ${code} `,
+  rejoin: 'العودة إلى المباراة',
+  leave: 'مغادرة',
+
+  // install
+  iosGuideTitle: 'ثبّت ميدان على شاشتك الرئيسية',
+  iosGuideBody: 'اضغط على زر المشاركة في أسفل متصفح سفاري، ثم اختر «إضافة إلى الشاشة الرئيسية».',
+  dismiss: 'حسناً',
+  updateReady: 'يتوفر إصدار جديد من ميدان',
+  updateNow: 'تحديث الآن',
+} as const;

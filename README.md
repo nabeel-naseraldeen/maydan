@@ -1,0 +1,105 @@
+<div dir="rtl" lang="ar">
+
+# ميدان
+
+لعبة أسئلة عربية لشخصين. تتحدى صديقك على لوحة من الفئات، كلٌّ من جهازه، على أندرويد أو آيفون أو الكمبيوتر.
+
+- **العب من المتصفح (آيفون والكمبيوتر):** https://nabeel-naseraldeen.github.io/maydan/
+- **أندرويد:** نزّل أحدث ملف APK من [صفحة الإصدارات](https://github.com/nabeel-naseraldeen/maydan/releases/latest).
+
+## طريقة اللعب
+
+1. ينشئ أحد اللاعبين غرفة ويرسل رمزها المكوّن من أربعة أحرف إلى صديقه، فيدخله الصديق في «الانضمام إلى غرفة».
+2. يختار كل لاعب ثلاث فئات بالتناوب، فتتكوّن لوحة من ست فئات، في كل فئة أسئلة بقيمة ٢٠٠ و٤٠٠ و٦٠٠ نقطة.
+3. في دورك اختر سؤالاً من اللوحة، ولديك ٣٠ ثانية لاختيار الإجابة الصحيحة من أربع إجابات.
+4. إذا أخطأت أو انتهى الوقت، يحصل خصمك على فرصة **سرقة** لمدة ١٥ ثانية بعد حذف إجابتك الخاطئة، ويكسب النقاط نفسها إن أصاب.
+5. ينتقل الدور بعد كل سؤال، ولا تُخصم نقاط على الخطأ أبداً.
+6. لكل لاعب ثلاث وسائل مساعدة، تُستخدم كل منها مرة واحدة في المباراة:
+   - **حذف إجابتين:** يحذف إجابتين خاطئتين من سؤالك.
+   - **نقاط مضاعفة:** تفعّلها قبل اختيار السؤال، فتتضاعف نقاطه إن أجبت صحيحاً.
+   - **تقليص الوقت:** يصبح وقت خصمك في سؤاله القادم ١٥ ثانية فقط.
+7. تنتهي المباراة عند فتح كل الأسئلة، ويفوز صاحب النقاط الأعلى.
+
+يمكن أيضاً اللعب على جهاز واحد بتمرير الهاتف بين لاعبَين.
+
+## التطوير (في السحابة فقط)
+
+لا يُبنى أي شيء على جهاز شخصي: التطوير في بيئة سحابية (Claude Code على الويب أو GitHub Codespaces)، والبناء والنشر في GitHub Actions. التفاصيل بالإنجليزية أدناه.
+
+</div>
+
+---
+
+# Maydan (ميدان)
+
+A two-player Arabic trivia game. Challenge a friend on a category board, each on your own device: Android (APK), or iPhone and desktop as an installable web app (PWA).
+
+- **Play in the browser (iPhone, desktop):** https://nabeel-naseraldeen.github.io/maydan/
+- **Android:** download the latest APK from [Releases](https://github.com/nabeel-naseraldeen/maydan/releases/latest).
+
+## How to play
+
+1. One player creates a room and sends the 4-character code to a friend, who enters it under "join a room".
+2. Players take turns picking three categories each; the board has six categories with 200, 400 and 600 point questions.
+3. On your turn pick a tile; you have 30 seconds to choose the right answer out of four.
+4. A wrong answer or timeout gives your opponent a 15-second **steal** with your wrong pick removed, for the same points.
+5. The turn passes after every tile. Wrong answers never cost points.
+6. Each player has three one-use lifelines: remove two wrong options, double points (declared before opening a tile), and halve the opponent's time on their next tile.
+7. The match ends when every tile is open; the higher score wins.
+
+There is also a single-device "pass the phone" mode.
+
+## Development (cloud only)
+
+Nothing is built on a personal computer. Work in a cloud environment (Claude Code on the web, or GitHub Codespaces using [`.devcontainer`](.devcontainer/devcontainer.json)); GitHub Actions builds, tests and publishes.
+
+```bash
+npm ci
+```
+
+```bash
+npm run dev
+```
+
+| Command                 | What it does                                                                        |
+| ----------------------- | ----------------------------------------------------------------------------------- |
+| `npm run dev`           | Dev server at `/maydan/` (set `MAYDAN_DRAFTS=1` to include draft questions locally) |
+| `npm test`              | Unit tests (rules engine, question selection, rooms, digits)                        |
+| `npm run lint`          | ESLint and Prettier check                                                           |
+| `npm run typecheck`     | TypeScript                                                                          |
+| `npm run check:content` | Validates the question bank                                                         |
+| `npm run build`         | Production PWA build in `dist/`                                                     |
+
+For local two-window testing without Supabase, open the dev server twice with `?backend=local&user=a` and `?backend=local&user=b`.
+
+### Project layout
+
+- `src/game/` – pure, framework-free rules engine (`(state, action) -> state`).
+- `src/content/` – question bank loading, validation and board filling.
+- `src/session/` – the host engine (timers, board building) and local/online sessions.
+- `src/net/` – room codes and the Supabase realtime backend.
+- `src/ui/` – Preact screens, Arabic strings, RTL styles.
+- `content/` – categories and questions (JSON). `supabase/` – database migration and its tests.
+- `android/` – Capacitor Android project (built only in GitHub Actions).
+
+### Questions
+
+Questions live in `content/questions/<category>.json`. Every question needs a source URL and starts as `"verified": false`; it is set to `true` after an AI fact-check (web search for uncertain facts, and the `Check question sources` workflow confirming each source page exists). Only `"verified": true` questions ship in builds, and a category appears only when it has at least 3 verified questions per point value. To review: open the `source`, confirm the correct option is the one at `answer`, that the fact does not change over time, and that the difficulty fits the points, then set `verified` to `true`. Option order is shuffled in the game, so the position of the correct answer in the file does not matter.
+
+### One-time setup by the repository owner
+
+1. **Supabase:** create a free project, enable _Anonymous sign-ins_ (Authentication → Sign In / Providers), run [`supabase/migrations/`](supabase/migrations/) in the SQL editor, and optionally [`supabase/tests/rooms_test.sql`](supabase/tests/rooms_test.sql) to check access rules. Under Realtime settings, turn off "Allow public access" so only private channels are used.
+2. **Repository secrets** (Settings → Secrets and variables → Actions): `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`.
+3. **GitHub Pages:** Settings → Pages → Source: _GitHub Actions_. Every push to `main` deploys the PWA.
+4. **Android signing:** in the cloud environment run
+   ```bash
+   keytool -genkeypair -v -keystore maydan-release.keystore -alias maydan -keyalg RSA -keysize 4096 -validity 10000
+   ```
+   then add secrets `ANDROID_KEYSTORE_B64` (output of `base64 -w0 maydan-release.keystore`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Keep a backup of the keystore in a password manager and never commit it: losing it means players must uninstall to update.
+5. **Release:** push a tag such as `v1.0.0`; the release workflow attaches `maydan-1.0.0.apk` to a GitHub Release.
+
+A free Supabase project pauses after a week without activity. The daily cleanup workflow keeps it active; if it does pause, open the project in the Supabase dashboard and choose _Restore_.
+
+### Licences
+
+Fonts: [Tajawal](public/licenses/Tajawal-OFL.txt) and [Cairo](public/licenses/Cairo-OFL.txt), SIL Open Font License 1.1, self-hosted so the game works offline.

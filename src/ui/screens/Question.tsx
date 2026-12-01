@@ -1,0 +1,105 @@
+import { canUseLifeline } from '../../game';
+import { t } from '../strings';
+import { seatName, useCategory, useDigits, useTicker, type GameView } from '../view';
+import { LifelineBar } from './Lifelines';
+
+export function Question({ view }: { view: GameView }) {
+  const { state } = view;
+  const { num, text } = useDigits();
+  const category = useCategory();
+  const a = state.active;
+  const rv = state.reveal;
+  const pos = a ?? rv;
+  useTicker(!!a);
+  if (!pos) return null;
+
+  const tile = state.columns[pos.col].tiles[pos.row];
+  const q = tile.question;
+  const answerer = a?.answerer;
+  const iAnswer = a !== null && answerer !== undefined && view.mySeats.includes(answerer);
+  const paused = view.online?.paused ?? false;
+  const remainingMs = a ? Math.max(0, a.deadline - view.hostNow()) : 0;
+  const secs = Math.ceil(remainingMs / 1000);
+  const hidden = a && iAnswer ? a.hidden : [];
+  const wrongShown = new Set<number>();
+  if (a?.stage === 'steal' && a.wrongPick !== null) wrongShown.add(a.wrongPick);
+  if (rv)
+    for (const p of rv.picks)
+      if (p.option !== null && p.option !== rv.correct) wrongShown.add(p.option);
+
+  let status = '';
+  let statusClass = 'status';
+  if (a?.stage === 'steal') {
+    statusClass += ' steal';
+    status =
+      iAnswer && view.mode === 'online' ? t.stealYou : t.stealBanner(seatName(state, a.answerer));
+  } else if (a) {
+    status = t.answering(seatName(state, a.answerer));
+  } else if (rv) {
+    status =
+      rv.scoredBy === null
+        ? t.nobody
+        : `${t.correct} ${t.gained(seatName(state, rv.scoredBy), num(rv.gained))}`;
+  }
+
+  return (
+    <div class="qcard" role="dialog" aria-live="polite">
+      <div class="qmeta">
+        <span>
+          {category(q.category).icon} {category(q.category).name}
+        </span>
+        <span>
+          {num(tile.points)} {t.points}
+        </span>
+      </div>
+      {a?.double && <div class="banner warn">{t.doubleActive}</div>}
+      {a && a.stage === 'answer' && a.limit < 30_000 && (
+        <div class="banner warn">{t.timeCutActive}</div>
+      )}
+      <div class="qtext">{text(q.question)}</div>
+      {a && (
+        <div
+          class={`timer ${secs <= 5 ? 'low' : ''}`}
+          role="timer"
+          aria-label={`${num(secs)} ${t.seconds}`}
+        >
+          <div style={{ width: `${(remainingMs / a.limit) * 100}%` }} />
+        </div>
+      )}
+      <div class={statusClass} role="status">
+        {status}
+        {a ? ` - ${num(secs)} ${t.seconds}` : ''}
+      </div>
+      <div class="options">
+        {q.options.map((opt, i) => {
+          const cls = [
+            'option',
+            hidden.includes(i) ? 'hidden' : '',
+            rv && i === rv.correct ? 'correct' : '',
+            wrongShown.has(i) ? 'wrong' : '',
+          ].join(' ');
+          return (
+            <button
+              key={i}
+              class={cls}
+              disabled={!iAnswer || paused || hidden.includes(i) || wrongShown.has(i)}
+              onClick={() =>
+                answerer !== undefined && view.send(answerer, { type: 'answer', option: i })
+              }
+            >
+              {text(opt)}
+            </button>
+          );
+        })}
+      </div>
+      {rv && rv.scoredBy === null && (
+        <div class="status">
+          {t.correctWas}: {text(q.options[rv.correct])}
+        </div>
+      )}
+      {a && iAnswer && answerer !== undefined && !paused && (
+        <LifelineBar view={view} seat={answerer} avail={canUseLifeline(state, answerer)} />
+      )}
+    </div>
+  );
+}
