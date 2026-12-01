@@ -27,9 +27,15 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          deleted=$(curl --fail-with-body -sS -X DELETE \
+          auth=()
+          # Legacy service_role keys are JWTs and also go in Authorization; new sb_secret_ keys only in apikey.
+          case "$SUPABASE_SERVICE_ROLE_KEY" in eyJ*) auth=(-H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY") ;; esac
+          status=$(curl -sS -o response.json -w '%{http_code}' -X DELETE \
             "$SUPABASE_URL/rest/v1/rooms?expires_at=lt.$now&select=code" \
-            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" "${auth[@]}" \
             -H "Prefer: return=representation")
-          echo "Deleted rooms: $deleted"
+          if [ "$status" -ge 300 ]; then
+            echo "::error::Supabase returned HTTP $status: $(cat response.json)"
+            exit 1
+          fi
+          echo "Deleted rooms: $(cat response.json)"

@@ -63,5 +63,12 @@ select pg_temp.check(public.join_room('TEST')->>'status' = 'expired', 'expired r
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000d4');
 select pg_temp.check(public.create_room('TEST', '{}'), 'expired code can be reused');
 
+-- cleanup job (service role) can delete expired rooms
+reset role;
+set local role service_role;
+with d as (delete from public.rooms where expires_at < now() + interval '2 days' returning 1)
+select pg_temp.check((select count(*) from d) >= 1, 'service role deletes expired rooms');
+reset role;
+
 select 'rooms checks passed' as result;
 rollback;

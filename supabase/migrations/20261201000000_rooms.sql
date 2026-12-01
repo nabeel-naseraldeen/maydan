@@ -22,6 +22,8 @@ alter table public.rooms enable row level security;
 -- rooms are created and joined only through the functions further down.
 revoke all on public.rooms from anon, authenticated;
 grant select, update on public.rooms to authenticated;
+-- The daily cleanup workflow deletes expired rooms with the service-role key.
+grant select, delete on public.rooms to service_role;
 
 -- Seated players can read their room.
 drop policy if exists "seated players read room" on public.rooms;

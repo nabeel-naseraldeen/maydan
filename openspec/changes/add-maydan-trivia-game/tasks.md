@@ -8,7 +8,7 @@ Tasks marked **(owner)** need the repository owner to act in a web browser (GitH
 - [x] 1.2 Add ESLint, Prettier and Vitest with `npm run lint`, `npm run typecheck` and `npm test` scripts; verify all three pass on the empty app
 - [ ] 1.3 Add a `.devcontainer/devcontainer.json` (Node 20 LTS, no Android SDK) so Codespaces works as an alternative to Claude cloud; verify the container builds in a Codespace
 - [x] 1.4 Add `.github/workflows/ci.yml` running lint, typecheck, tests and build on push and pull request; verify the workflow is green on GitHub
-- [ ] 1.5 Write `README.md` (Arabic and English) describing the project, how to play, and the cloud-only development setup; verify links render on GitHub
+- [x] 1.5 Write `README.md` (Arabic and English) describing the project, how to play, and the cloud-only development setup; verify links render on GitHub
 
 ## 2. Game rules engine
 
