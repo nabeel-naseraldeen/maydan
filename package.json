@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "check:content": "tsx scripts/check-content.ts",
-    "build:android": "MAYDAN_BASE=/ npm run build && cap sync android"
+    "build:android": "MAYDAN_BASE=/ npm run build && cap sync android",
+    "check:sources": "tsx scripts/check-sources.ts"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
