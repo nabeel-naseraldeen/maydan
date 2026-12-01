@@ -1,8 +1,47 @@
 [
-  { "id": "history", "name": "تاريخ", "icon": "🏛️" },
-  { "id": "geography", "name": "جغرافيا", "icon": "🌍" },
-  { "id": "science", "name": "علوم", "icon": "🔬" },
-  { "id": "literature", "name": "أدب", "icon": "📚" },
-  { "id": "sport", "name": "رياضة", "icon": "⚽" },
-  { "id": "food", "name": "أكل", "icon": "🍲" }
+  {
+    "id": "history",
+    "name": "تاريخ",
+    "icon": "🏛️"
+  },
+  {
+    "id": "geography",
+    "name": "جغرافيا",
+    "icon": "🌍"
+  },
+  {
+    "id": "science",
+    "name": "علوم",
+    "icon": "🔬"
+  },
+  {
+    "id": "literature",
+    "name": "أدب",
+    "icon": "📚"
+  },
+  {
+    "id": "sport",
+    "name": "رياضة",
+    "icon": "⚽"
+  },
+  {
+    "id": "food",
+    "name": "أكل",
+    "icon": "🍲"
+  },
+  {
+    "id": "maps",
+    "name": "خرائط",
+    "icon": "🗺️"
+  },
+  {
+    "id": "animals",
+    "name": "حيوانات",
+    "icon": "🐪"
+  },
+  {
+    "id": "inventions",
+    "name": "اختراعات وتقنية",
+    "icon": "💡"
+  }
 ]

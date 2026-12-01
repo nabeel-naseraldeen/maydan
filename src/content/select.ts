@@ -14,6 +14,7 @@ export function shuffleOptions(q: RawQuestion, rand: () => number): Question {
     question: q.question,
     options: order.map((i) => q.options[i]) as Question['options'],
     answer: order.indexOf(q.answer),
+    ...(q.map ? { map: q.map } : {}),
   };
 }
 

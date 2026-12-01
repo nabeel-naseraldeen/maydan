@@ -29,16 +29,19 @@ export function questionBank(dir = 'content'): Plugin {
       );
       const bank = buildBank(categories, questions, { includeDrafts });
       // Strip review-only fields from what ships.
-      const shipped = bank.questions.map(({ id, category, points, question, options, answer }) => ({
-        id,
-        category,
-        points,
-        question,
-        options,
-        answer,
-        verified: true,
-        source: '',
-      }));
+      const shipped = bank.questions.map(
+        ({ id, category, points, question, options, answer, map }) => ({
+          id,
+          category,
+          points,
+          question,
+          options,
+          answer,
+          ...(map ? { map } : {}),
+          verified: true,
+          source: '',
+        }),
+      );
       return `export default ${JSON.stringify({ categories: bank.categories, questions: shipped })};`;
     },
   };

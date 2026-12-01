@@ -12,6 +12,7 @@ export interface RawQuestion {
   source: string;
   verified: boolean;
   note?: string;
+  map?: string;
 }
 
 export interface ContentFile {
@@ -36,7 +37,11 @@ const norm = (s: string) => s.normalize('NFC').replace(/\s+/g, ' ').trim();
 /**
  * Check all question files. Every error names the file and the offending question id.
  */
-export function checkContent(categories: Category[], files: ContentFile[]): string[] {
+export function checkContent(
+  categories: Category[],
+  files: ContentFile[],
+  mapIds?: ReadonlySet<string>,
+): string[] {
   const errors: string[] = [];
   const catIds = new Set(categories.map((c) => c.id));
   const seen = new Map<string, string>();
@@ -62,6 +67,9 @@ export function checkContent(categories: Category[], files: ContentFile[]): stri
       }
       if (q.category !== undefined && q.category !== fileCat) {
         errors.push(`${where}: category "${q.category}" does not match file "${fileCat}"`);
+      }
+      if (typeof q.map === 'string' && mapIds && !mapIds.has(q.map)) {
+        errors.push(`${where}: map id "${q.map}" is not a country in the map data`);
       }
       if (Array.isArray(q.options)) {
         const normalized = q.options.map((o) => (typeof o === 'string' ? norm(o) : o));

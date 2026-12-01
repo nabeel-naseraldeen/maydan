@@ -2,6 +2,7 @@ import { canUseLifeline } from '../../game';
 import { t } from '../strings';
 import { seatName, useCategory, useDigits, useTicker, type GameView } from '../view';
 import { LifelineBar } from './Lifelines';
+import { CountryMap } from './CountryMap';
 
 export function Question({ view }: { view: GameView }) {
   const { state } = view;
@@ -57,6 +58,7 @@ export function Question({ view }: { view: GameView }) {
         <div class="banner warn">{t.timeCutActive}</div>
       )}
       <div class="qtext">{text(q.question)}</div>
+      {q.map && <CountryMap id={q.map} />}
       {a && (
         <div
           class={`timer ${secs <= 5 ? 'low' : ''}`}

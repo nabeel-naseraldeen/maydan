@@ -531,3 +531,41 @@ input {
     transition: none !important;
   }
 }
+
+/* Map questions */
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  /* the map itself is not mirrored for RTL */
+  direction: ltr;
+}
+
+.map-loading {
+  background: #cfe3ef;
+}
+
+.map-sea {
+  fill: #cfe3ef;
+}
+
+.map-land {
+  fill: #efe7d4;
+  stroke: #9aa7b8;
+  stroke-width: 0.8;
+}
+
+.map-target {
+  fill: #e8b64c;
+  stroke: #8a5a00;
+  stroke-width: 1.5;
+}
+
+.map-marker {
+  fill: none;
+  stroke: #d6453d;
+  stroke-width: 3;
+}

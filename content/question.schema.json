@@ -20,6 +20,7 @@
     "answer": { "type": "integer", "minimum": 0, "maximum": 3 },
     "source": { "type": "string", "pattern": "^https://\\S+$" },
     "verified": { "type": "boolean" },
-    "note": { "type": "string" }
+    "note": { "type": "string" },
+    "map": { "type": "string", "pattern": "^[0-9]{3}$" }
   }
 }

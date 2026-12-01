@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import { checkContent, schemaErrors } from '../src/content/validate';
 import { readContentDir } from '../scripts/content-files';
+import { mapIds } from '../scripts/map-ids';
 
 const valid = {
   id: 'history-x',
@@ -28,6 +29,29 @@ describe('question schema', () => {
     expect(schemaErrors({ ...valid, answer: 4 })).not.toEqual([]);
     const { source: _source, ...noSource } = valid;
     expect(schemaErrors(noSource)).not.toEqual([]);
+  });
+});
+
+describe('map questions', () => {
+  const ids = mapIds();
+  const file = (map: string) => [
+    { file: 'history.json', data: [{ ...valid, id: 'history-map', map }] },
+  ];
+  const cats = [{ id: 'history', name: 'تاريخ', icon: '' }];
+
+  it('accepts a known country id', () => {
+    expect(ids.has('818')).toBe(true);
+    expect(checkContent(cats, file('818'), ids)).toEqual([]);
+  });
+
+  it('rejects an unknown country id and names the question', () => {
+    const errors = checkContent(cats, file('999'), ids).join('\n');
+    expect(errors).toContain('[history-map]');
+    expect(errors).toContain('map id');
+  });
+
+  it('rejects a malformed map field', () => {
+    expect(schemaErrors({ ...valid, map: 'EG' })).not.toEqual([]);
   });
 });
 

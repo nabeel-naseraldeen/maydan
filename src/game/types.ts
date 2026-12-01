@@ -18,6 +18,8 @@ export interface Question {
   options: [string, string, string, string];
   /** Index (0-3) of the correct option within `options`. */
   answer: number;
+  /** ISO 3166-1 numeric id of a country to highlight on a map, for map questions. */
+  map?: string;
 }
 
 export interface Category {

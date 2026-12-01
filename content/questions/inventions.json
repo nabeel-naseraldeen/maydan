@@ -1,0 +1,307 @@
+[
+  {
+    "id": "inventions-200-01",
+    "category": "inventions",
+    "points": 200,
+    "question": "من حصل على أول براءة اختراع للهاتف عام 1876؟",
+    "options": ["ألكسندر غراهام بيل", "توماس إديسون", "نيكولا تسلا", "غولييلمو ماركوني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell",
+    "verified": false
+  },
+  {
+    "id": "inventions-200-02",
+    "category": "inventions",
+    "points": 200,
+    "question": "من قام بأول طيران بطائرة ذات محرك عام 1903؟",
+    "options": ["الأخوان رايت", "الأخوان لوميير", "الأخوان غريم", "الأخوان مونغولفييه"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Wright_brothers",
+    "verified": false
+  },
+  {
+    "id": "inventions-200-03",
+    "category": "inventions",
+    "points": 200,
+    "question": "من اخترع شبكة الويب العالمية؟",
+    "options": ["تيم بيرنرز-لي", "بيل غيتس", "ستيف جوبز", "مارك زوكربيرغ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tim_Berners-Lee",
+    "verified": false
+  },
+  {
+    "id": "inventions-200-04",
+    "category": "inventions",
+    "points": 200,
+    "question": "من أدخل الطباعة بالحروف المتحركة إلى أوروبا؟",
+    "options": ["يوهان غوتنبرغ", "ليوناردو دافنشي", "إسحاق نيوتن", "مارتن لوثر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Johannes_Gutenberg",
+    "verified": false
+  },
+  {
+    "id": "inventions-200-05",
+    "category": "inventions",
+    "points": 200,
+    "question": "على أي كوكب تعمل المركبتان «كيوريوسيتي» و«برسيفيرانس»؟",
+    "options": ["المريخ", "القمر", "الزهرة", "عطارد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Curiosity_(rover)",
+    "verified": false
+  },
+  {
+    "id": "inventions-200-06",
+    "category": "inventions",
+    "points": 200,
+    "question": "ما اسم أول قمر صناعي أطلقه الإنسان عام 1957؟",
+    "options": ["سبوتنيك 1", "أبولو 11", "فوستوك 1", "هابل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sputnik_1",
+    "verified": false
+  },
+  {
+    "id": "inventions-200-07",
+    "category": "inventions",
+    "points": 200,
+    "question": "ما أصغر وحدة لتخزين المعلومات في الحاسوب (صفر أو واحد)؟",
+    "options": ["البت", "البايت", "الهرتز", "البكسل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Bit",
+    "verified": false
+  },
+  {
+    "id": "inventions-200-08",
+    "category": "inventions",
+    "points": 200,
+    "question": "من اشتهر بتحسين المحرك البخاري في القرن الثامن عشر؟",
+    "options": ["جيمس واط", "توماس إديسون", "ألكسندر فليمنغ", "غاليليو غاليلي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/James_Watt",
+    "verified": false
+  },
+  {
+    "id": "inventions-200-09",
+    "category": "inventions",
+    "points": 200,
+    "question": "في أي بلد اختُرع الورق؟",
+    "options": ["الصين", "مصر", "الهند", "اليونان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Paper",
+    "verified": false
+  },
+  {
+    "id": "inventions-200-10",
+    "category": "inventions",
+    "points": 200,
+    "question": "من أول إنسان سافر إلى الفضاء؟",
+    "options": ["يوري غاغارين", "نيل أرمسترونغ", "باز ألدرين", "جون غلين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
+    "verified": false
+  },
+  {
+    "id": "inventions-400-01",
+    "category": "inventions",
+    "points": 400,
+    "question": "من طوّر أول لقاح ضد الجدري؟",
+    "options": ["إدوارد جينر", "لويس باستور", "ألكسندر فليمنغ", "روبرت كوخ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Edward_Jenner",
+    "verified": false
+  },
+  {
+    "id": "inventions-400-02",
+    "category": "inventions",
+    "points": 400,
+    "question": "ما اسم أول حاسوب إلكتروني رقمي عام الأغراض (1945)؟",
+    "options": ["إنياك", "أبل 1", "آي بي إم بي سي", "كومودور 64"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/ENIAC",
+    "verified": false
+  },
+  {
+    "id": "inventions-400-03",
+    "category": "inventions",
+    "points": 400,
+    "question": "أي لغة برمجة سُميت تيمناً بفرقة كوميدية بريطانية؟",
+    "options": ["بايثون", "جافا", "روبي", "سي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+    "verified": false
+  },
+  {
+    "id": "inventions-400-04",
+    "category": "inventions",
+    "points": 400,
+    "question": "من شارك بول ألن في تأسيس مايكروسوفت؟",
+    "options": ["بيل غيتس", "ستيف جوبز", "لاري بيج", "جيف بيزوس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Microsoft",
+    "verified": false
+  },
+  {
+    "id": "inventions-400-05",
+    "category": "inventions",
+    "points": 400,
+    "question": "ما التلسكوب الفضائي الذي أُطلق عام 2021 خلفاً لهابل؟",
+    "options": ["جيمس ويب", "كبلر", "سبيتزر", "تشاندرا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+    "verified": false
+  },
+  {
+    "id": "inventions-400-06",
+    "category": "inventions",
+    "points": 400,
+    "question": "ما الجهاز الذي اخترعه ويليس كاريير عام 1902؟",
+    "options": ["مكيف الهواء الحديث", "الثلاجة", "الغسالة", "فرن الميكروويف"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Willis_Carrier",
+    "verified": false
+  },
+  {
+    "id": "inventions-400-07",
+    "category": "inventions",
+    "points": 400,
+    "question": "ما شبه الموصل الأكثر استخداماً في صناعة الرقائق الإلكترونية؟",
+    "options": ["السيليكون", "النحاس", "الذهب", "الألمنيوم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Silicon",
+    "verified": false
+  },
+  {
+    "id": "inventions-400-08",
+    "category": "inventions",
+    "points": 400,
+    "question": "من مؤلف كتاب «الجامع بين العلم والعمل النافع في صناعة الحيل»؟",
+    "options": ["الجزري", "ابن الهيثم", "الخوارزمي", "ابن سينا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ismail_al-Jazari",
+    "verified": false
+  },
+  {
+    "id": "inventions-400-09",
+    "category": "inventions",
+    "points": 400,
+    "question": "ما المهمة التي هبط فيها الإنسان على القمر أول مرة؟",
+    "options": ["أبولو 11", "جيميني 4", "سويوز 1", "أبولو 13"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Apollo_11",
+    "verified": false
+  },
+  {
+    "id": "inventions-400-10",
+    "category": "inventions",
+    "points": 400,
+    "question": "ما نظام الملاحة بالأقمار الصناعية الذي تديره الولايات المتحدة؟",
+    "options": ["جي بي إس", "غلوناس", "غاليليو", "بيدو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Global_Positioning_System",
+    "verified": false
+  },
+  {
+    "id": "inventions-600-01",
+    "category": "inventions",
+    "points": 600,
+    "question": "من صاغ مصطلح «الذكاء الاصطناعي» في خمسينيات القرن العشرين؟",
+    "options": ["جون مكارثي", "آلان تورنغ", "كلود شانون", "جون فون نيومان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)",
+    "verified": false
+  },
+  {
+    "id": "inventions-600-02",
+    "category": "inventions",
+    "points": 600,
+    "question": "من تُعد أول مبرمجة في التاريخ لكتابتها خوارزمية للمحرك التحليلي؟",
+    "options": ["آدا لوفلايس", "غريس هوبر", "ماري كوري", "هيدي لامار"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+    "verified": false
+  },
+  {
+    "id": "inventions-600-03",
+    "category": "inventions",
+    "points": 600,
+    "question": "ما اسم الحاسوب الميكانيكي الذي صممه تشارلز باباج؟",
+    "options": ["المحرك التحليلي", "آلة تورنغ", "إنيغما", "الأباكوس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Analytical_engine",
+    "verified": false
+  },
+  {
+    "id": "inventions-600-04",
+    "category": "inventions",
+    "points": 600,
+    "question": "في أي عام طُرح أول هاتف آيفون؟",
+    "options": ["2007", "2005", "2009", "2010"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+    "verified": false
+  },
+  {
+    "id": "inventions-600-05",
+    "category": "inventions",
+    "points": 600,
+    "question": "من اخترع الديناميت؟",
+    "options": ["ألفريد نوبل", "نيكولا تسلا", "ماري كوري", "توماس إديسون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Alfred_Nobel",
+    "verified": false
+  },
+  {
+    "id": "inventions-600-06",
+    "category": "inventions",
+    "points": 600,
+    "question": "من اكتشف الأشعة السينية عام 1895؟",
+    "options": ["فيلهلم رونتغن", "ماري كوري", "ماكس بلانك", "هاينريش هيرتز"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Wilhelm_R%C3%B6ntgen",
+    "verified": false
+  },
+  {
+    "id": "inventions-600-07",
+    "category": "inventions",
+    "points": 600,
+    "question": "بماذا اشتهر عباس بن فرناس في الأندلس؟",
+    "options": [
+      "محاولة الطيران بجناحين",
+      "اختراع البوصلة",
+      "صنع أول ساعة ميكانيكية",
+      "اختراع الطاحونة الهوائية"
+    ],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abbas_ibn_Firnas",
+    "verified": false
+  },
+  {
+    "id": "inventions-600-08",
+    "category": "inventions",
+    "points": 600,
+    "question": "ما اسم شبكة الحواسيب الأمريكية التي سبقت الإنترنت؟",
+    "options": ["أربانت", "إيثرنت", "يوزنت", "بيتنت"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/ARPANET",
+    "verified": false
+  },
+  {
+    "id": "inventions-600-09",
+    "category": "inventions",
+    "points": 600,
+    "question": "في أي مختبرات اختُرع الترانزستور عام 1947؟",
+    "options": ["مختبرات بل", "مختبرات إديسون", "مختبرات آي بي إم", "مختبرات ناسا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Transistor",
+    "verified": false
+  },
+  {
+    "id": "inventions-600-10",
+    "category": "inventions",
+    "points": 600,
+    "question": "ما وحدة قياس التردد التي تُستخدم لسرعة المعالجات؟",
+    "options": ["الهرتز", "الواط", "البايت", "الفولت"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hertz",
+    "verified": false
+  }
+]
