@@ -111,24 +111,25 @@ grant execute on function public.create_room(text, jsonb) to authenticated;
 grant execute on function public.join_room(text) to authenticated;
 
 -- Realtime: the private channel "room:<code>" is usable only by the room's seated players.
+create or replace function public.can_use_room_channel(p_topic text)
+returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from rooms r
+    where p_topic = 'room:' || r.code
+      and (auth.uid() = r.host_id or auth.uid() = r.guest_id)
+  );
+$$;
+
+revoke all on function public.can_use_room_channel(text) from public, anon;
+grant execute on function public.can_use_room_channel(text) to authenticated;
+
 drop policy if exists "seated players receive room channel" on realtime.messages;
 create policy "seated players receive room channel" on realtime.messages
   for select to authenticated
-  using (
-    exists (
-      select 1 from public.rooms r
-      where realtime.topic() = 'room:' || r.code
-        and (auth.uid() = r.host_id or auth.uid() = r.guest_id)
-    )
-  );
+  using (public.can_use_room_channel(realtime.topic()));
 
 drop policy if exists "seated players send on room channel" on realtime.messages;
 create policy "seated players send on room channel" on realtime.messages
   for insert to authenticated
-  with check (
-    exists (
-      select 1 from public.rooms r
-      where realtime.topic() = 'room:' || r.code
-        and (auth.uid() = r.host_id or auth.uid() = r.guest_id)
-    )
-  );
+  with check (public.can_use_room_channel(realtime.topic()));

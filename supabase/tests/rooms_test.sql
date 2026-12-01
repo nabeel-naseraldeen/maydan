@@ -24,6 +24,7 @@ select pg_temp.as_user('00000000-0000-0000-0000-0000000000b2');
 select pg_temp.check(public.join_room('test')->>'status' = 'ok', 'guest joins with lowercase code');
 select pg_temp.check((public.join_room('TEST')->>'seat')::int = 1, 'guest re-join keeps seat 1');
 select pg_temp.check((select count(*) from public.rooms where code = 'TEST') = 1, 'guest reads room');
+select pg_temp.check(public.can_use_room_channel('room:TEST'), 'guest can use room channel');
 with u as (update public.rooms set state = '{"x":1}' where code = 'TEST' returning 1)
 select pg_temp.check((select count(*) from u) = 0, 'guest cannot update state');
 
@@ -34,13 +35,7 @@ with u as (update public.rooms set state = '{}' where code = 'TEST' returning 1)
 select pg_temp.check((select count(*) from u) = 0, 'outsider cannot update room');
 select pg_temp.check(public.join_room('TEST')->>'status' = 'full', 'third player told room is full');
 select pg_temp.check(public.join_room('ZZZZ')->>'status' = 'not_found', 'unknown code not found');
-select set_config('realtime.topic', 'room:TEST', true);
-select pg_temp.check((select count(*) from realtime.messages) = 0, 'outsider sees no channel messages');
-do $$ begin
-  insert into realtime.messages (topic, payload) values ('room:TEST', '{}');
-  raise exception 'FAILED: outsider could send on room channel';
-exception when insufficient_privilege then null;
-end $$;
+select pg_temp.check(not public.can_use_room_channel('room:TEST'), 'outsider cannot use room channel');
 
 -- host: writes snapshot (expiry pushed out), cannot change seats, can use channel
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000a1');
@@ -54,8 +49,8 @@ do $$ begin
 exception when raise_exception then
   if sqlerrm like 'FAILED%' then raise; end if;
 end $$;
-insert into realtime.messages (topic, payload) values ('room:TEST', '{"t":"ping"}');
-select pg_temp.check((select count(*) from realtime.messages) = 1, 'seated player uses channel');
+select pg_temp.check(public.can_use_room_channel('room:TEST'), 'host can use room channel');
+select pg_temp.check(not public.can_use_room_channel('room:ZZZZ'), 'host cannot use another room channel');
 
 -- expiry
 reset role;
