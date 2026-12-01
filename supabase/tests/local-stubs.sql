@@ -13,4 +13,3 @@ alter table realtime.messages enable row level security;
 grant usage on schema auth, realtime, public to anon, authenticated;
 grant select, insert on realtime.messages to authenticated;
 grant usage on sequence realtime.messages_id_seq to authenticated;
-alter default privileges in schema public grant select, insert, update, delete on tables to anon, authenticated;

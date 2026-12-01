@@ -17,6 +17,12 @@ create index if not exists rooms_expires_at_idx on public.rooms (expires_at);
 
 alter table public.rooms enable row level security;
 
+-- Table privileges (newer Supabase projects do not grant these automatically).
+-- Row-level security below still limits which rows each player can see or change;
+-- rooms are created and joined only through the functions further down.
+revoke all on public.rooms from anon, authenticated;
+grant select, update on public.rooms to authenticated;
+
 -- Seated players can read their room.
 drop policy if exists "seated players read room" on public.rooms;
 create policy "seated players read room" on public.rooms
