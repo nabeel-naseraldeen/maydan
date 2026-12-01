@@ -307,7 +307,7 @@
     "options": ["7", "6", "5", "11"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Handball",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-12",
@@ -317,7 +317,7 @@
     "options": ["التنس", "الغولف", "الدراجات", "سباق السيارات"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/French_Open",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-13",
@@ -327,7 +327,7 @@
     "options": ["4", "2", "3", "5"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Basketball",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-14",
@@ -337,7 +337,7 @@
     "options": ["الحمراء", "الصفراء", "الزرقاء", "الخضراء"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Penalty_card",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-200-15",
@@ -347,7 +347,7 @@
     "options": ["4 سنوات", "سنتان", "3 سنوات", "5 سنوات"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-11",
@@ -357,7 +357,7 @@
     "options": ["التنس", "الغولف", "كرة الطاولة", "الريشة الطائرة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Davis_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-12",
@@ -367,7 +367,7 @@
     "options": ["لندن", "بكين", "ريو دي جانيرو", "طوكيو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2012_Summer_Olympics",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-13",
@@ -377,7 +377,7 @@
     "options": ["50 متراً", "25 متراً", "100 متر", "75 متراً"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-14",
@@ -387,7 +387,7 @@
     "options": ["15", "11", "13", "9"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Rugby_union",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-400-15",
@@ -397,7 +397,7 @@
     "options": ["كرة السلة", "الكرة الطائرة", "التنس", "كرة اليد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Slam_dunk",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-11",
@@ -407,7 +407,7 @@
     "options": ["إسبانيا", "هولندا", "ألمانيا", "البرازيل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-12",
@@ -417,7 +417,7 @@
     "options": ["مونتيفيديو", "بوينس آيرس", "ريو دي جانيرو", "سانتياغو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-13",
@@ -427,7 +427,7 @@
     "options": ["السودان", "مصر", "إثيوبيا", "غانا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1957_African_Cup_of_Nations",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-14",
@@ -437,7 +437,7 @@
     "options": ["28 متراً", "24 متراً", "30 متراً", "32 متراً"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Basketball_court",
-    "verified": false
+    "verified": true
   },
   {
     "id": "sport-600-15",
@@ -447,6 +447,6 @@
     "options": ["6", "3", "7", "2"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Touchdown",
-    "verified": false
+    "verified": true
   }
 ]

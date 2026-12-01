@@ -22,7 +22,11 @@ function ScoreCard({ state, seat, view }: { state: GameState; seat: Seat; view: 
         {seatName(state, seat)}
         {view.mySeats.length === 1 && view.mySeats[0] === seat ? ' (أنت)' : ''}
       </div>
-      <div class="value" aria-label={`${num(state.scores[seat])} ${t.points}`}>
+      <div
+        key={state.scores[seat]}
+        class="value bump"
+        aria-label={`${num(state.scores[seat])} ${t.points}`}
+      >
         {num(state.scores[seat])}
       </div>
       <div class="lifeline-marks" aria-label={t.lifelines}>

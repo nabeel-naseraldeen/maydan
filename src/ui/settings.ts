@@ -4,10 +4,11 @@ export interface Settings {
   digits: DigitStyle;
   name: string;
   iosGuideDismissed: boolean;
+  sound: boolean;
 }
 
 const KEY = 'maydan.settings';
-const DEFAULTS: Settings = { digits: 'arabic', name: '', iosGuideDismissed: false };
+const DEFAULTS: Settings = { digits: 'arabic', name: '', iosGuideDismissed: false, sound: true };
 
 export function loadSettings(): Settings {
   try {
@@ -18,6 +19,7 @@ export function loadSettings(): Settings {
       digits: parsed.digits === 'western' ? 'western' : 'arabic',
       name: typeof parsed.name === 'string' ? parsed.name : '',
       iosGuideDismissed: parsed.iosGuideDismissed === true,
+      sound: parsed.sound !== false,
     };
   } catch {
     return { ...DEFAULTS };

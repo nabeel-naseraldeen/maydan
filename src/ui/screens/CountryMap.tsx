@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
-import { geoBounds, geoCentroid, geoMercator, geoPath } from 'd3-geo';
+import { geoCentroid, geoPath } from 'd3-geo';
+import { MAP_H as H, MAP_W as W, mapProjection } from '../mapFrame';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 
 type Countries = FeatureCollection<Geometry, { name: string }>;
@@ -21,9 +22,6 @@ export function loadCountries(): Promise<Countries> {
   return cache;
 }
 
-const W = 600;
-const H = 360;
-
 /** SVG map of the region around country `id` (ISO 3166-1 numeric), with that country highlighted. */
 export function CountryMap({ id }: { id: string }) {
   const [countries, setCountries] = useState<Countries | null>(null);
@@ -39,25 +37,7 @@ export function CountryMap({ id }: { id: string }) {
   const target = countries.features.find((f) => String(f.id) === id) as Feature | undefined;
   if (!target) return null;
 
-  // Frame the country with plenty of surroundings so it can be recognised by its neighbours.
-  const [[x0, y0], [x1, y1]] = geoBounds(target);
-  const cx = (x0 + x1) / 2;
-  const cy = (y0 + y1) / 2;
-  const dx = Math.max((x1 - x0) * 2.4, 26);
-  const dy = Math.max((y1 - y0) * 2.4, 16);
-  const projection = geoMercator().fitExtent(
-    [
-      [4, 4],
-      [W - 4, H - 4],
-    ],
-    {
-      type: 'MultiPoint',
-      coordinates: [
-        [cx - dx / 2, Math.max(cy - dy / 2, -80)],
-        [cx + dx / 2, Math.min(cy + dy / 2, 80)],
-      ],
-    },
-  );
+  const projection = mapProjection(target);
   const path = geoPath(projection);
   const area = path.area(target);
   const [mx, my] = projection(geoCentroid(target)) ?? [W / 2, H / 2];

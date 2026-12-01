@@ -19,6 +19,7 @@ export interface GameView {
 
 export const DigitsContext = createContext<DigitStyle>('arabic');
 export const CategoriesContext = createContext<Category[]>([]);
+export const SoundContext = createContext<boolean>(true);
 
 export function useDigits() {
   const style = useContext(DigitsContext);

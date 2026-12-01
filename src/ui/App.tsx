@@ -9,6 +9,7 @@ import type { RoomBackend } from '../net/types';
 import { Join } from './screens/Join';
 import { Lobby } from './screens/Lobby';
 import { t } from './strings';
+import { failureMessage } from './failures';
 import { markSeen } from '../content/seen';
 import { shouldShowIosGuide, useApplyUpdateWhenIdle } from '../pwa';
 import { IosGuide } from './screens/IosGuide';
@@ -18,7 +19,7 @@ import { Home } from './screens/Home';
 import { LocalSetup } from './screens/LocalSetup';
 import { SettingsScreen } from './screens/Settings';
 import { loadSettings, saveSettings, type Settings } from './settings';
-import { CategoriesContext, DigitsContext, type GameView } from './view';
+import { CategoriesContext, DigitsContext, SoundContext, type GameView } from './view';
 
 type Screen =
   | { name: 'home'; notice?: string }
@@ -73,7 +74,7 @@ function OnlineMatch({
     return (
       <div class="screen center">
         <div class="banner error" role="alert">
-          {navigator.onLine ? t.genericError : t.needInternet}
+          {failureMessage(snap.error)}
         </div>
         <button class="btn secondary" onClick={onLeave}>
           {t.home}
@@ -124,7 +125,6 @@ export function App() {
     if (!backend) return t.onlineUnavailable;
     return null;
   };
-  const failure = () => (navigator.onLine ? t.genericError : t.needInternet);
 
   const createRoom = async () => {
     const blocked = onlineBlocker();
@@ -137,8 +137,8 @@ export function App() {
       );
       const code = await createWithUniqueCode((c) => backend!.createRoom(c, state));
       setScreen({ name: 'online', room: { code, seat: 0, state, version: 1 } });
-    } catch {
-      setScreen({ name: 'home', notice: failure() });
+    } catch (err) {
+      setScreen({ name: 'home', notice: failureMessage(err) });
     } finally {
       setBusy(false);
     }
@@ -170,9 +170,11 @@ export function App() {
         setRejoin(null);
       }
       setScreen(from === 'join' ? { name: 'join', error } : { name: 'home', notice: error });
-    } catch {
+    } catch (err) {
       setScreen(
-        from === 'join' ? { name: 'join', error: failure() } : { name: 'home', notice: failure() },
+        from === 'join'
+          ? { name: 'join', error: failureMessage(err) }
+          : { name: 'home', notice: failureMessage(err) },
       );
     } finally {
       setBusy(false);
@@ -191,6 +193,8 @@ export function App() {
         <SettingsScreen
           digits={settings.digits}
           onDigits={(digits) => update({ digits })}
+          sound={settings.sound}
+          onSound={(sound) => update({ sound })}
           onBack={home}
         />
       );
@@ -248,18 +252,20 @@ export function App() {
   }
 
   return (
-    <DigitsContext.Provider value={settings.digits}>
-      <CategoriesContext.Provider value={categories}>
-        {body}
-        {iosGuide && (
-          <IosGuide
-            onDismiss={() => {
-              setIosGuide(false);
-              update({ iosGuideDismissed: true });
-            }}
-          />
-        )}
-      </CategoriesContext.Provider>
-    </DigitsContext.Provider>
+    <SoundContext.Provider value={settings.sound}>
+      <DigitsContext.Provider value={settings.digits}>
+        <CategoriesContext.Provider value={categories}>
+          {body}
+          {iosGuide && (
+            <IosGuide
+              onDismiss={() => {
+                setIosGuide(false);
+                update({ iosGuideDismissed: true });
+              }}
+            />
+          )}
+        </CategoriesContext.Provider>
+      </DigitsContext.Provider>
+    </SoundContext.Provider>
   );
 }

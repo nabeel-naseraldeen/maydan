@@ -307,7 +307,7 @@
     "options": ["باريس", "ليون", "مرسيليا", "بروكسل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Paris",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-12",
@@ -317,7 +317,7 @@
     "options": ["روسيا", "كندا", "الصين", "الولايات المتحدة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Russia",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-13",
@@ -327,7 +327,7 @@
     "options": ["القاهرة", "الإسكندرية", "الأقصر", "أسوان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cairo",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-14",
@@ -337,7 +337,7 @@
     "options": ["أمريكا الجنوبية", "أمريكا الشمالية", "أفريقيا", "أوروبا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Brazil",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-200-15",
@@ -347,7 +347,7 @@
     "options": ["البحر الأحمر", "البحر المتوسط", "بحر العرب", "البحر الأسود"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Red_Sea",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-11",
@@ -357,7 +357,7 @@
     "options": ["أبوجا", "لاغوس", "كانو", "إبادان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Abuja",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-12",
@@ -367,7 +367,7 @@
     "options": ["الفولغا", "الدانوب", "الراين", "السين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Volga",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-13",
@@ -377,7 +377,7 @@
     "options": ["برن", "زيورخ", "جنيف", "بازل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Bern",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-14",
@@ -387,7 +387,7 @@
     "options": ["المحيط الهندي", "المحيط الأطلسي", "المحيط الهادئ", "المحيط الجنوبي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Indian_Ocean",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-400-15",
@@ -397,7 +397,7 @@
     "options": ["برازيليا", "ريو دي جانيرو", "ساو باولو", "سلفادور"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-11",
@@ -407,7 +407,7 @@
     "options": ["أسمرة", "مصوع", "عصب", "كرن"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Asmara",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-12",
@@ -417,7 +417,7 @@
     "options": ["أكونكاغوا", "تشيمبورازو", "هواسكاران", "إيليماني"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Aconcagua",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-13",
@@ -427,7 +427,7 @@
     "options": ["بحر قزوين", "بحيرة سوبيريور", "بحيرة فيكتوريا", "بحيرة بايكال"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Caspian_Sea",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-14",
@@ -437,7 +437,7 @@
     "options": ["تيمفو", "كاتماندو", "دكا", "بارو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Thimphu",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-600-15",
@@ -447,6 +447,6 @@
     "options": ["مضيق ميسينا", "مضيق البوسفور", "مضيق جبل طارق", "مضيق أوترانتو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Strait_of_Messina",
-    "verified": false
+    "verified": true
   }
 ]

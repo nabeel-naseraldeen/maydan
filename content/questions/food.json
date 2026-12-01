@@ -307,7 +307,7 @@
     "options": ["الباذنجان", "الكوسا", "الحمص", "الطماطم"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Baba_ghanoush",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-200-12",
@@ -317,7 +317,7 @@
     "options": ["الجاموس", "الماعز", "الغنم", "الإبل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mozzarella",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-200-13",
@@ -327,7 +327,7 @@
     "options": ["القهوة", "الشاي", "الكاكاو", "العرقسوس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Coffee",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-200-14",
@@ -337,7 +337,7 @@
     "options": ["الفتوش", "التبولة", "البابا غنوج", "المتبل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Fattoush",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-200-15",
@@ -347,7 +347,7 @@
     "options": ["المقلوبة", "الكبسة", "المنسف", "المندي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Maqluba",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-400-11",
@@ -357,7 +357,7 @@
     "options": ["البرياني", "الكاري", "التندوري", "السمبوسة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Biryani",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-400-12",
@@ -367,7 +367,7 @@
     "options": ["المكسيك", "إسبانيا", "البرازيل", "الأرجنتين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Taco",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-400-13",
@@ -377,7 +377,7 @@
     "options": ["البسبوسة", "الكنافة", "البقلاوة", "الغريبة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Basbousa",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-400-14",
@@ -387,7 +387,7 @@
     "options": ["الباغيت", "الكرواسون", "البريوش", "الفوكاتشا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Baguette",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-400-15",
@@ -397,7 +397,7 @@
     "options": ["القرفة", "الهيل", "القرنفل", "الكمون"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cinnamon",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-600-11",
@@ -407,7 +407,7 @@
     "options": ["الباييلا", "الريزوتو", "التاباس", "الغازباتشو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Paella",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-600-12",
@@ -417,7 +417,7 @@
     "options": ["المسكوف", "الصيادية", "القوزي", "التشريب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Masgouf",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-600-13",
@@ -427,7 +427,7 @@
     "options": ["فيتنام", "تايلاند", "اليابان", "كوريا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Pho",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-600-14",
@@ -437,7 +437,7 @@
     "options": ["الفيتا", "الهالومي", "الريكوتا", "البارميزان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Feta",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-600-15",
@@ -447,6 +447,6 @@
     "options": ["الكيمتشي", "البيبيمباب", "البولغوغي", "السوشي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Kimchi",
-    "verified": false
+    "verified": true
   }
 ]

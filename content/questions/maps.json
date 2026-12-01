@@ -7,7 +7,7 @@
     "options": ["مصر", "ليبيا", "السودان", "الأردن"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Egypt",
-    "verified": false,
+    "verified": true,
     "map": "818"
   },
   {
@@ -18,7 +18,7 @@
     "options": ["السعودية", "اليمن", "عُمان", "العراق"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Saudi_Arabia",
-    "verified": false,
+    "verified": true,
     "map": "682"
   },
   {
@@ -29,7 +29,7 @@
     "options": ["إيطاليا", "اليونان", "إسبانيا", "كرواتيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Italy",
-    "verified": false,
+    "verified": true,
     "map": "380"
   },
   {
@@ -40,7 +40,7 @@
     "options": ["اليابان", "كوريا الجنوبية", "الفلبين", "نيوزيلندا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Japan",
-    "verified": false,
+    "verified": true,
     "map": "392"
   },
   {
@@ -51,7 +51,7 @@
     "options": ["البرازيل", "الأرجنتين", "بيرو", "كولومبيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Brazil",
-    "verified": false,
+    "verified": true,
     "map": "076"
   },
   {
@@ -62,7 +62,7 @@
     "options": ["أستراليا", "نيوزيلندا", "إندونيسيا", "بابوا غينيا الجديدة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Australia",
-    "verified": false,
+    "verified": true,
     "map": "036"
   },
   {
@@ -73,7 +73,7 @@
     "options": ["الهند", "باكستان", "بنغلاديش", "الصين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/India",
-    "verified": false,
+    "verified": true,
     "map": "356"
   },
   {
@@ -84,7 +84,7 @@
     "options": ["تشيلي", "الأرجنتين", "بيرو", "بوليفيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Chile",
-    "verified": false,
+    "verified": true,
     "map": "152"
   },
   {
@@ -95,7 +95,7 @@
     "options": ["كندا", "الولايات المتحدة", "روسيا", "النرويج"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Canada",
-    "verified": false,
+    "verified": true,
     "map": "124"
   },
   {
@@ -106,7 +106,7 @@
     "options": ["الصين", "منغوليا", "روسيا", "كازاخستان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/China",
-    "verified": false,
+    "verified": true,
     "map": "156"
   },
   {
@@ -117,7 +117,7 @@
     "options": ["العراق", "سوريا", "إيران", "الأردن"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Iraq",
-    "verified": false,
+    "verified": true,
     "map": "368"
   },
   {
@@ -128,7 +128,7 @@
     "options": ["الأردن", "سوريا", "العراق", "لبنان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Jordan",
-    "verified": false,
+    "verified": true,
     "map": "400"
   },
   {
@@ -139,7 +139,7 @@
     "options": ["تونس", "الجزائر", "ليبيا", "المغرب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Tunisia",
-    "verified": false,
+    "verified": true,
     "map": "788"
   },
   {
@@ -150,7 +150,7 @@
     "options": ["اليمن", "عُمان", "السعودية", "الصومال"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Yemen",
-    "verified": false,
+    "verified": true,
     "map": "887"
   },
   {
@@ -161,7 +161,7 @@
     "options": ["تركيا", "اليونان", "إيران", "سوريا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Turkey",
-    "verified": false,
+    "verified": true,
     "map": "792"
   },
   {
@@ -172,7 +172,7 @@
     "options": ["إسبانيا", "البرتغال", "فرنسا", "إيطاليا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Spain",
-    "verified": false,
+    "verified": true,
     "map": "724"
   },
   {
@@ -183,7 +183,7 @@
     "options": ["المكسيك", "غواتيمالا", "كوبا", "كولومبيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mexico",
-    "verified": false,
+    "verified": true,
     "map": "484"
   },
   {
@@ -194,7 +194,7 @@
     "options": ["مدغشقر", "موزمبيق", "سريلانكا", "تنزانيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Madagascar",
-    "verified": false,
+    "verified": true,
     "map": "450"
   },
   {
@@ -205,7 +205,7 @@
     "options": ["إيران", "العراق", "أفغانستان", "باكستان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Iran",
-    "verified": false,
+    "verified": true,
     "map": "364"
   },
   {
@@ -216,7 +216,7 @@
     "options": ["النرويج", "السويد", "فنلندا", "الدنمارك"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Norway",
-    "verified": false,
+    "verified": true,
     "map": "578"
   },
   {
@@ -227,7 +227,7 @@
     "options": ["عُمان", "اليمن", "الإمارات", "السعودية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Oman",
-    "verified": false,
+    "verified": true,
     "map": "512"
   },
   {
@@ -238,7 +238,7 @@
     "options": ["السودان", "تشاد", "إثيوبيا", "جنوب السودان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sudan",
-    "verified": false,
+    "verified": true,
     "map": "729"
   },
   {
@@ -249,7 +249,7 @@
     "options": ["موريتانيا", "مالي", "السنغال", "الجزائر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mauritania",
-    "verified": false,
+    "verified": true,
     "map": "478"
   },
   {
@@ -260,7 +260,7 @@
     "options": ["كازاخستان", "أوزبكستان", "منغوليا", "تركمانستان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Kazakhstan",
-    "verified": false,
+    "verified": true,
     "map": "398"
   },
   {
@@ -271,7 +271,7 @@
     "options": ["منغوليا", "كازاخستان", "الصين", "قيرغيزستان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mongolia",
-    "verified": false,
+    "verified": true,
     "map": "496"
   },
   {
@@ -282,7 +282,7 @@
     "options": ["إثيوبيا", "الصومال", "كينيا", "إريتريا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ethiopia",
-    "verified": false,
+    "verified": true,
     "map": "231"
   },
   {
@@ -293,7 +293,7 @@
     "options": ["لاوس", "كمبوديا", "ميانمار", "تايلاند"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Laos",
-    "verified": false,
+    "verified": true,
     "map": "418"
   },
   {
@@ -304,7 +304,7 @@
     "options": ["الأوروغواي", "باراغواي", "الأرجنتين", "تشيلي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Uruguay",
-    "verified": false,
+    "verified": true,
     "map": "858"
   },
   {
@@ -315,7 +315,7 @@
     "options": ["أفغانستان", "باكستان", "إيران", "طاجيكستان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Afghanistan",
-    "verified": false,
+    "verified": true,
     "map": "004"
   },
   {
@@ -326,7 +326,7 @@
     "options": ["أنغولا", "ناميبيا", "زامبيا", "الكونغو الديمقراطية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Angola",
-    "verified": false,
+    "verified": true,
     "map": "024"
   }
 ]

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createGame, type GameState, type Seat } from '../src/game';
 import { buildBank } from '../src/content/bank';
 import type { RawQuestion } from '../src/content/validate';
-import { OnlineController, HOST_GRACE_MS } from '../src/session/online';
+import { OnlineController, HOST_GRACE_MS, RESEND_MS } from '../src/session/online';
 import type {
   ChannelHandlers,
   JoinResult,
@@ -32,6 +32,8 @@ const bank = buildBank(
 
 /** In-memory room server shared by both devices; messages are delivered asynchronously. */
 class Bus {
+  /** Number of upcoming guest->host intent messages to drop (simulates a flaky connection). */
+  dropIntents = 0;
   room: { state: GameState | null; version: number } = { state: null, version: 0 };
   members = new Map<Seat, ChannelHandlers>();
   backend(): RoomBackend {
@@ -46,6 +48,10 @@ class Bus {
         this.presence();
         return {
           send: (m: NetMessage) => {
+            if (seat === 1 && m.t === 'intent' && this.dropIntents > 0) {
+              this.dropIntents--;
+              return;
+            }
             for (const [s, other] of this.members) {
               if (s !== seat) queueMicrotask(() => other.onMessage(structuredClone(m)));
             }
@@ -167,5 +173,46 @@ describe('online rooms', () => {
     await flush();
     expect(again.snap.state).toEqual(host.snap.state);
     expect(host.snap.opponentConnected).toBe(true);
+  });
+
+  it('re-sends a guest move that was lost, and applies it once', async () => {
+    const { bus, host, guest } = await pair();
+    host.send(0, { type: 'pickCategory', categoryId: 'a' });
+    await flush();
+    bus.dropIntents = 2;
+    guest.send(1, { type: 'pickCategory', categoryId: 'b' });
+    await flush();
+    expect(host.snap.state!.picks).toEqual(['a']);
+    await vi.advanceTimersByTimeAsync(RESEND_MS * 3 + 10);
+    expect(host.snap.state!.picks).toEqual(['a', 'b']);
+    expect(guest.snap.state).toEqual(host.snap.state);
+    // no further re-sends once acknowledged
+    const v = host.snap.version;
+    await vi.advanceTimersByTimeAsync(RESEND_MS * 6);
+    expect(host.snap.version).toBe(v);
+  });
+
+  it('a duplicate move has no extra effect', async () => {
+    const { host, guest } = await pair();
+    host.send(0, { type: 'pickCategory', categoryId: 'a' });
+    await flush();
+    guest.send(1, { type: 'pickCategory', categoryId: 'b' });
+    guest.send(1, { type: 'pickCategory', categoryId: 'b' });
+    await flush();
+    expect(host.snap.state!.picks).toEqual(['a', 'b']);
+  });
+
+  it('a guest resuming from the background re-syncs to the host state', async () => {
+    const { bus, host, guest } = await pair();
+    // host moves on while the guest misses the broadcast
+    const members = bus.members.get(1)!;
+    bus.members.delete(1);
+    host.send(0, { type: 'pickCategory', categoryId: 'a' });
+    await flush();
+    bus.members.set(1, members);
+    expect(guest.snap.state!.picks).toEqual([]);
+    guest.resync();
+    await flush();
+    expect(guest.snap.state).toEqual(host.snap.state);
   });
 });

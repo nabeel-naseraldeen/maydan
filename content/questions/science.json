@@ -317,7 +317,7 @@
     "options": ["الأكسجين", "النيتروجين", "ثاني أكسيد الكربون", "الهيليوم"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Oxygen",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-200-12",
@@ -327,7 +327,7 @@
     "options": ["206", "186", "226", "300"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Human_skeleton",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-200-13",
@@ -337,7 +337,7 @@
     "options": ["القمر", "الشمس", "المريخ", "الزهرة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Moon",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-200-14",
@@ -347,7 +347,7 @@
     "options": ["الدماغ", "القلب", "الكبد", "المعدة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Brain",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-200-15",
@@ -357,7 +357,7 @@
     "options": ["الجليد", "البخار", "الندى", "الضباب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ice",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-400-11",
@@ -367,7 +367,7 @@
     "options": ["الخلية", "الذرة", "النسيج", "العضو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cell_(biology)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-400-12",
@@ -377,7 +377,7 @@
     "options": ["365", "30", "100", "730"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-400-13",
@@ -387,7 +387,7 @@
     "options": ["ألبرت أينشتاين", "إسحاق نيوتن", "نيلز بور", "ماكس بلانك"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Theory_of_relativity",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-400-14",
@@ -397,7 +397,7 @@
     "options": ["الهيدروجين", "الهيليوم", "الأكسجين", "الحديد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sun",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-400-15",
@@ -407,7 +407,7 @@
     "options": ["الكلوروفيل", "الكاروتين", "الميلانين", "الهيموغلوبين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Chlorophyll",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-600-11",
@@ -417,7 +417,7 @@
     "options": ["النيوترون", "البروتون", "الإلكترون", "الفوتون"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Neutron",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-600-12",
@@ -427,7 +427,7 @@
     "options": ["النيوتن", "الجول", "الباسكال", "الواط"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Newton_(unit)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-600-13",
@@ -437,7 +437,7 @@
     "options": ["ابن النفيس", "ابن سينا", "الرازي", "الزهراوي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ibn_al-Nafis",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-600-14",
@@ -447,7 +447,7 @@
     "options": ["الفضة", "النحاس", "الذهب", "الألمنيوم"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Silver",
-    "verified": false
+    "verified": true
   },
   {
     "id": "science-600-15",
@@ -457,6 +457,6 @@
     "options": ["غانيميد", "تيتان", "كاليستو", "القمر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ganymede_(moon)",
-    "verified": false
+    "verified": true
   }
 ]

@@ -1,13 +1,18 @@
 import { t } from '../strings';
 import type { DigitStyle } from '../settings';
+import { playSound } from '../sound';
 
 export function SettingsScreen({
   digits,
   onDigits,
+  sound,
+  onSound,
   onBack,
 }: {
   digits: DigitStyle;
   onDigits: (d: DigitStyle) => void;
+  sound: boolean;
+  onSound: (on: boolean) => void;
   onBack: () => void;
 }) {
   return (
@@ -25,6 +30,22 @@ export function SettingsScreen({
             onClick={() => onDigits('western')}
           >
             {t.digitsWestern}
+          </button>
+        </div>
+        <h2 style={{ fontSize: '18px' }}>{t.sounds}</h2>
+        <div class="toggle" role="group" aria-label={t.sounds}>
+          <button
+            class="btn"
+            aria-pressed={sound}
+            onClick={() => {
+              onSound(true);
+              playSound('correct');
+            }}
+          >
+            {t.soundOn}
+          </button>
+          <button class="btn" aria-pressed={!sound} onClick={() => onSound(false)}>
+            {t.soundOff}
           </button>
         </div>
         <p>

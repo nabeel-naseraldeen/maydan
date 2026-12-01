@@ -7,7 +7,7 @@
     "options": ["الفهد الصياد", "الأسد", "الحصان", "الغزال"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cheetah",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-200-02",
@@ -17,7 +17,7 @@
     "options": ["الحوت الأزرق", "الفيل الأفريقي", "القرش الحوتي", "الزرافة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Blue_whale",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-200-03",
@@ -27,7 +27,7 @@
     "options": ["الزرافة", "الفيل", "الجمل", "النعامة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Giraffe",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-200-04",
@@ -37,7 +37,7 @@
     "options": ["النعامة", "البطريق الإمبراطور", "الإيمو", "الكيوي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Common_ostrich",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-200-05",
@@ -47,7 +47,7 @@
     "options": ["8", "6", "10", "12"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Spider",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-200-06",
@@ -57,7 +57,7 @@
     "options": ["الحرباء", "الضفدع", "الثعبان", "السلحفاة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Chameleon",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-200-07",
@@ -67,7 +67,7 @@
     "options": ["الدلفين", "القرش", "التونة", "السلمون"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Dolphin",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-200-08",
@@ -77,7 +77,7 @@
     "options": ["الخيزران (البامبو)", "الأسماك", "الحشرات", "الفاكهة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Giant_panda",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-200-09",
@@ -87,7 +87,7 @@
     "options": ["واحد", "اثنان", "ثلاثة", "لا سنام له"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Dromedary",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-200-10",
@@ -97,7 +97,7 @@
     "options": ["النمر البنغالي (التايغر)", "الأسد", "اليغور", "الفهد الصياد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Tiger",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-400-01",
@@ -107,7 +107,7 @@
     "options": ["الخفاش", "السنجاب الطائر", "الليمور الطائر", "الكوالا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Bat",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-400-02",
@@ -117,7 +117,7 @@
     "options": ["3", "1", "2", "4"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Octopus",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-400-03",
@@ -127,7 +127,7 @@
     "options": ["الشاهين", "النسر الذهبي", "البومة", "الغراب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Peregrine_falcon",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-400-04",
@@ -137,7 +137,7 @@
     "options": ["أستراليا", "أفريقيا", "أمريكا الجنوبية", "آسيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Kangaroo",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-400-05",
@@ -147,7 +147,7 @@
     "options": ["الدلافين المحيطية", "القروش", "الحيتان البالينية", "الفقمات"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Orca",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-400-06",
@@ -157,7 +157,7 @@
     "options": ["التمساح", "الضفدع", "السلمندر", "الدلفين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Reptile",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-400-07",
@@ -167,7 +167,7 @@
     "options": ["النعامة", "النسر", "البطريق", "البجعة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Common_ostrich",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-400-08",
@@ -177,7 +177,7 @@
     "options": ["خلد الماء (البلاتيبوس)", "الكوالا", "الكنغر", "الوومبات"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Platypus",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-400-09",
@@ -187,7 +187,7 @@
     "options": ["الضفدع", "السحلية", "السلحفاة", "التمساح"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Amphibian",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-400-10",
@@ -197,7 +197,7 @@
     "options": ["الخفاش", "البومة", "القط", "الثعلب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Animal_echolocation",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-600-01",
@@ -207,7 +207,7 @@
     "options": ["قرش غرينلاند", "السلحفاة العملاقة", "الحوت مقوس الرأس", "الفيل الأفريقي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Greenland_shark",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-600-02",
@@ -217,7 +217,7 @@
     "options": ["الطنان", "السنونو", "العصفور الدوري", "الهدهد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hummingbird",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-600-03",
@@ -227,7 +227,7 @@
     "options": ["القرش الحوتي", "القرش الأبيض الكبير", "سمك الشمس", "التونة الزرقاء"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Whale_shark",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-600-04",
@@ -237,7 +237,7 @@
     "options": ["الكوالا", "الكنغر", "الوومبات", "الباندا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Koala",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-600-05",
@@ -247,7 +247,7 @@
     "options": ["5", "4", "6", "8"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Starfish",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-600-06",
@@ -257,7 +257,7 @@
     "options": ["الكنغر", "الكوالا", "الوومبات", "خلد الماء"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Australia",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-600-07",
@@ -267,7 +267,7 @@
     "options": ["فيل السافانا الأفريقي", "وحيد القرن الأبيض", "فرس النهر", "الزرافة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/African_bush_elephant",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-600-08",
@@ -277,7 +277,7 @@
     "options": ["العنكبيات", "الحشرات", "القشريات", "الرخويات"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Arachnid",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-600-09",
@@ -287,7 +287,7 @@
     "options": ["القطرس الجوال", "النسر الأصلع", "الكندور", "البجع"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Wandering_albatross",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-600-10",
@@ -297,6 +297,6 @@
     "options": ["البطريق الإمبراطور", "البطريق الملك", "بطريق أديلي", "البطريق الصغير"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Emperor_penguin",
-    "verified": false
+    "verified": true
   }
 ]

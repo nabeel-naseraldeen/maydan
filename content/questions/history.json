@@ -307,7 +307,7 @@
     "options": ["المصرية القديمة", "الرومانية", "الفينيقية", "الإغريقية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Thebes,_Egypt",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-12",
@@ -317,7 +317,7 @@
     "options": ["أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Abu_Bakr",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-13",
@@ -327,7 +327,7 @@
     "options": ["1492", "1453", "1517", "1607"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Christopher_Columbus",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-14",
@@ -337,7 +337,7 @@
     "options": ["الصين", "اليابان", "الهند", "منغوليا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-200-15",
@@ -347,7 +347,7 @@
     "options": ["الرومانية", "الإغريقية", "الفارسية", "الفرعونية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Julius_Caesar",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-11",
@@ -357,7 +357,7 @@
     "options": ["عثمان الأول", "محمد الفاتح", "سليمان القانوني", "أورخان غازي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Osman_I",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-12",
@@ -367,7 +367,7 @@
     "options": ["1789", "1815", "1848", "1776"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/French_Revolution",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-13",
@@ -377,7 +377,7 @@
     "options": ["هانيبال", "يوليوس قيصر", "الإسكندر الأكبر", "داريوس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hannibal",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-14",
@@ -387,7 +387,7 @@
     "options": ["دمشق", "بغداد", "الكوفة", "المدينة المنورة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Umayyad_Caliphate",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-400-15",
@@ -397,7 +397,7 @@
     "options": ["حجر رشيد", "الحجر الأسود", "مسلة حمورابي", "حجر ميشع"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Rosetta_Stone",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-11",
@@ -407,7 +407,7 @@
     "options": ["جان فرانسوا شامبليون", "هوارد كارتر", "توماس يونغ", "أوغست مارييت"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Jean-Fran%C3%A7ois_Champollion",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-12",
@@ -417,7 +417,7 @@
     "options": ["636م", "711م", "1071م", "624م"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Battle_of_the_Yarmuk",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-13",
@@ -427,7 +427,7 @@
     "options": ["حتشبسوت", "نفرتيتي", "كليوباترا السابعة", "نفرتاري"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hatshepsut",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-14",
@@ -437,7 +437,7 @@
     "options": ["معاهدة فرساي", "معاهدة لوزان", "معاهدة سيفر", "معاهدة وستفاليا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Treaty_of_Versailles",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-600-15",
@@ -447,6 +447,6 @@
     "options": ["القاهرة", "بيروت", "بغداد", "دمشق"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Arab_League",
-    "verified": false
+    "verified": true
   }
 ]
