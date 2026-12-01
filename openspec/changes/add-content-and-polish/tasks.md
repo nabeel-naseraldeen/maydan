@@ -20,4 +20,4 @@
 - [x] 4.2 Re-send unacknowledged guest moves and re-sync on resume/reconnect; verify unit tests with a lossy channel
 
 ## 5. Release
-- [ ] 5.1 Lint, typecheck, tests, build and CI green; verify a full local match in the browser
+- [x] 5.1 Lint, typecheck, tests, build and CI green; verify a full local match in the browser
