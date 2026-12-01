@@ -65,6 +65,9 @@ jobs:
           cache: gradle
 
       - uses: android-actions/setup-android@v3
+        with:
+          # the default also asks for the removed 'tools' package; Gradle fetches the rest
+          packages: platform-tools
 
       - name: Build signed release APK
         working-directory: android

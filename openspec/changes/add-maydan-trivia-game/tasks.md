@@ -52,7 +52,7 @@ Tasks marked **(owner)** need the repository owner to act in a web browser (GitH
 - [x] 6.1 Configure the web manifest (name ميدان, rtl, ar, standalone, portrait) and maskable icons, and a service worker that precaches the shell, fonts and questions; verify Lighthouse reports the app as installable
 - [x] 6.2 Add update handling that applies a new version after a match ends or on next launch; verify by deploying twice and checking the new version appears without interrupting a match
 - [ ] 6.3 Add the one-time iOS Safari install guide (hidden when running standalone); verify on an iPhone or iOS Safari simulator via a preview build
-- [ ] 6.4 **(owner)** Enable GitHub Pages with "GitHub Actions" as the source in repo settings; verify the Pages settings show the Actions source
+- [x] 6.4 **(owner)** Enable GitHub Pages with "GitHub Actions" as the source in repo settings; verify the Pages settings show the Actions source
 - [ ] 6.5 Add `.github/workflows/pages.yml` building with the Supabase secrets and deploying `dist/`; verify `https://nabeel-naseraldeen.github.io/maydan/` loads and a match works between two devices
 
 ## 7. Android APK via GitHub Releases
