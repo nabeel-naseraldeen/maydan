@@ -457,7 +457,7 @@
     "options": ["1204", "1099", "1187", "1453"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sack_of_Constantinople",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-800-02",
@@ -467,7 +467,7 @@
     "options": ["صلح وستفاليا", "معاهدة أوترخت", "مؤتمر فيينا", "معاهدة باريس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Peace_of_Westphalia",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-800-03",
@@ -477,7 +477,7 @@
     "options": ["إسماعيل الأول", "عباس الأول", "نادر شاه", "طهماسب الأول"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ismail_I",
-    "verified": false
+    "verified": true
   },
   {
     "id": "history-800-04",
@@ -492,6 +492,6 @@
     ],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Muhammad_XII_of_Granada",
-    "verified": false
+    "verified": true
   }
 ]

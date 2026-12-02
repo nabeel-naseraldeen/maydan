@@ -307,7 +307,7 @@
     "options": ["الفيل الأفريقي", "الزرافة", "الكركدن", "الحوت الأزرق"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Elephant",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-800-02",
@@ -317,7 +317,7 @@
     "options": ["الكيوي", "الطوقان", "البجع", "الطنان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Kiwi_(bird)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-800-03",
@@ -327,7 +327,7 @@
     "options": ["4", "2", "3", "1"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ruminant",
-    "verified": false
+    "verified": true
   },
   {
     "id": "animals-800-04",
@@ -337,6 +337,6 @@
     "options": ["الشمبانزي", "الغوريلا", "إنسان الغاب", "البابون"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Chimpanzee",
-    "verified": false
+    "verified": true
   }
 ]

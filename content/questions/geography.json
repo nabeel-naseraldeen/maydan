@@ -457,7 +457,7 @@
     "options": ["خندق ماريانا", "خندق بورتوريكو", "خندق تونغا", "خندق جاوة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mariana_Trench",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-800-02",
@@ -467,7 +467,7 @@
     "options": ["الجزائر", "الكونغو الديمقراطية", "السودان", "ليبيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Algeria",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-800-03",
@@ -477,7 +477,7 @@
     "options": ["شلال أنجل", "شلالات نياغارا", "شلالات فيكتوريا", "شلالات إيغواسو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Angel_Falls",
-    "verified": false
+    "verified": true
   },
   {
     "id": "geography-800-04",
@@ -487,6 +487,6 @@
     "options": ["الأمازون", "بارانا", "أورينوكو", "ماغدالينا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Amazon_River",
-    "verified": false
+    "verified": true
   }
 ]

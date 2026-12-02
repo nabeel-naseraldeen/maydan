@@ -462,7 +462,7 @@
     "options": ["أبو العلاء المعري", "المتنبي", "أبو تمام", "ابن الرومي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Al-Ma'arri",
-    "verified": false
+    "verified": true
   },
   {
     "id": "literature-800-02",
@@ -472,7 +472,7 @@
     "options": ["الجاحظ", "ابن قتيبة", "المبرّد", "ابن المقفع"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Al-Jahiz",
-    "verified": false
+    "verified": true
   },
   {
     "id": "literature-800-03",
@@ -482,7 +482,7 @@
     "options": ["غوستاف فلوبير", "إميل زولا", "ستندال", "أونوريه دي بلزاك"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Madame_Bovary",
-    "verified": false
+    "verified": true
   },
   {
     "id": "literature-800-04",
@@ -492,6 +492,6 @@
     "options": ["الجاحظ", "الدميري", "القزويني", "ابن سينا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Kitab_al-Hayawan",
-    "verified": false
+    "verified": true
   }
 ]

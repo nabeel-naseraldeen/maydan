@@ -7,7 +7,7 @@
     "options": ["اليابان", "كوريا الجنوبية", "الصين", "بنغلاديش"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Japan",
-    "verified": false,
+    "verified": true,
     "flag": "jp"
   },
   {
@@ -18,7 +18,7 @@
     "options": ["السعودية", "باكستان", "الجزائر", "موريتانيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Saudi_Arabia",
-    "verified": false,
+    "verified": true,
     "flag": "sa"
   },
   {
@@ -29,7 +29,7 @@
     "options": ["كندا", "الولايات المتحدة", "سويسرا", "النمسا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Canada",
-    "verified": false,
+    "verified": true,
     "flag": "ca"
   },
   {
@@ -40,7 +40,7 @@
     "options": ["البرازيل", "البرتغال", "الأرجنتين", "كولومبيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Brazil",
-    "verified": false,
+    "verified": true,
     "flag": "br"
   },
   {
@@ -51,7 +51,7 @@
     "options": ["إيطاليا", "أيرلندا", "المكسيك", "المجر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Italy",
-    "verified": false,
+    "verified": true,
     "flag": "it"
   },
   {
@@ -62,7 +62,7 @@
     "options": ["الولايات المتحدة", "ليبيريا", "ماليزيا", "بريطانيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_the_United_States",
-    "verified": false,
+    "verified": true,
     "flag": "us"
   },
   {
@@ -73,7 +73,7 @@
     "options": ["لبنان", "قبرص", "البيرو", "النمسا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Lebanon",
-    "verified": false,
+    "verified": true,
     "flag": "lb"
   },
   {
@@ -84,7 +84,7 @@
     "options": ["تركيا", "تونس", "باكستان", "الجزائر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Turkey",
-    "verified": false,
+    "verified": true,
     "flag": "tr"
   },
   {
@@ -95,7 +95,7 @@
     "options": ["الهند", "النيجر", "أيرلندا", "ساحل العاج"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_India",
-    "verified": false,
+    "verified": true,
     "flag": "in"
   },
   {
@@ -106,7 +106,7 @@
     "options": ["كوريا الجنوبية", "اليابان", "كوريا الشمالية", "منغوليا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_South_Korea",
-    "verified": false,
+    "verified": true,
     "flag": "kr"
   },
   {
@@ -117,7 +117,7 @@
     "options": ["الجزائر", "باكستان", "تركمانستان", "موريتانيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Algeria",
-    "verified": false,
+    "verified": true,
     "flag": "dz"
   },
   {
@@ -128,7 +128,7 @@
     "options": ["المغرب", "فيتنام", "تونس", "الصين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Morocco",
-    "verified": false,
+    "verified": true,
     "flag": "ma"
   },
   {
@@ -139,7 +139,7 @@
     "options": ["الكويت", "الإمارات", "الأردن", "السودان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Kuwait",
-    "verified": false,
+    "verified": true,
     "flag": "kw"
   },
   {
@@ -150,7 +150,7 @@
     "options": ["قطر", "البحرين", "اليمن", "بولندا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Qatar",
-    "verified": false,
+    "verified": true,
     "flag": "qa"
   },
   {
@@ -161,7 +161,7 @@
     "options": ["نيبال", "بوتان", "سريلانكا", "ميانمار"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Nepal",
-    "verified": false,
+    "verified": true,
     "flag": "np"
   },
   {
@@ -172,7 +172,7 @@
     "options": ["الأرجنتين", "الأوروغواي", "نيكاراغوا", "هندوراس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Argentina",
-    "verified": false,
+    "verified": true,
     "flag": "ar"
   },
   {
@@ -183,7 +183,7 @@
     "options": ["المكسيك", "إيطاليا", "بوليفيا", "غواتيمالا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Mexico",
-    "verified": false,
+    "verified": true,
     "flag": "mx"
   },
   {
@@ -194,7 +194,7 @@
     "options": ["عُمان", "الإمارات", "اليمن", "الكويت"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Oman",
-    "verified": false,
+    "verified": true,
     "flag": "om"
   },
   {
@@ -205,7 +205,7 @@
     "options": ["بوتان", "نيبال", "سريلانكا", "لاوس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Bhutan",
-    "verified": false,
+    "verified": true,
     "flag": "bt"
   },
   {
@@ -216,7 +216,7 @@
     "options": ["سيشل", "موريشيوس", "جزر القمر", "مدغشقر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Seychelles",
-    "verified": false,
+    "verified": true,
     "flag": "sc"
   },
   {
@@ -227,7 +227,7 @@
     "options": ["كازاخستان", "أوزبكستان", "قيرغيزستان", "تركمانستان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Kazakhstan",
-    "verified": false,
+    "verified": true,
     "flag": "kz"
   },
   {
@@ -238,7 +238,7 @@
     "options": ["منغوليا", "قيرغيزستان", "كازاخستان", "بوتان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Mongolia",
-    "verified": false,
+    "verified": true,
     "flag": "mn"
   }
 ]

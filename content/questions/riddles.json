@@ -7,7 +7,7 @@
     "options": ["المشط", "الكرسي", "الكتاب", "الباب"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-200-02",
@@ -17,7 +17,7 @@
     "options": ["القلم", "الكرسي", "المصباح", "الحذاء"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-200-03",
@@ -27,7 +27,7 @@
     "options": ["الحفرة", "الكعكة", "الماء", "الحبل"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-200-04",
@@ -37,7 +37,7 @@
     "options": ["الإبرة", "المصباح", "الساعة", "الهاتف"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-200-05",
@@ -47,7 +47,7 @@
     "options": ["السحاب", "النهر", "الريح", "الظل"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-200-06",
@@ -57,7 +57,7 @@
     "options": ["حرف اللام", "القمر", "النجوم", "حرف النون"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-400-01",
@@ -67,7 +67,7 @@
     "options": ["الصدى", "الصمت", "الحجر", "الظل"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-400-02",
@@ -77,7 +77,7 @@
     "options": ["الظل", "الإسفنج", "الملح", "الورق"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-400-03",
@@ -87,7 +87,7 @@
     "options": ["الصمت", "الزجاج", "البيض", "القلب"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-400-04",
@@ -97,7 +97,7 @@
     "options": ["المسمار", "الكتاب", "الكرسي", "الماء"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-400-05",
@@ -107,7 +107,7 @@
     "options": ["أمك", "عمتك", "جدتك", "ابنة خالك"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-400-06",
@@ -117,7 +117,7 @@
     "options": ["الحذاء", "الجدار", "الحقيبة", "السرير"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-600-01",
@@ -127,7 +127,7 @@
     "options": ["أنت", "عمك", "ابن عمك", "خالك"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-600-02",
@@ -137,7 +137,7 @@
     "options": ["ابنه", "نفسه", "أبيه", "حفيده"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-600-03",
@@ -147,7 +147,7 @@
     "options": ["العمر", "المال", "الماء", "القمر"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-600-04",
@@ -157,7 +157,7 @@
     "options": ["مرة واحدة", "5 مرات", "4 مرات", "25 مرة"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-600-05",
@@ -167,7 +167,7 @@
     "options": ["حرف القاف", "حرف النون", "حرف الدال", "حرف الياء"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-600-06",
@@ -177,7 +177,7 @@
     "options": ["اثنتان", "واحدة", "ثلاث", "لا شيء"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-800-01",
@@ -187,7 +187,7 @@
     "options": ["15", "20", "10", "25"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-800-02",
@@ -197,7 +197,7 @@
     "options": ["3", "6", "5", "33"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-800-03",
@@ -207,7 +207,7 @@
     "options": ["اليوم الثامن", "اليوم السابع", "اليوم التاسع", "اليوم العاشر"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-800-04",
@@ -217,6 +217,6 @@
     "options": ["باب", "دار", "نور", "قلم"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   }
 ]

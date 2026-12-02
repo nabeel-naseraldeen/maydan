@@ -7,7 +7,7 @@
     "options": ["أم كلثوم", "فيروز", "وردة", "صباح"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Umm_Kulthum",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-200-02",
@@ -17,7 +17,7 @@
     "options": ["فيروز", "صباح", "ماجدة الرومي", "نجاة الصغيرة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Fairuz",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-200-03",
@@ -27,7 +27,7 @@
     "options": ["عبد الحليم حافظ", "فريد الأطرش", "محمد عبد الوهاب", "وديع الصافي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Abdel_Halim_Hafez",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-200-04",
@@ -37,7 +37,7 @@
     "options": ["دريد لحام", "نهاد قلعي", "ياسر العظمة", "عبد الرحمن آل رشي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Duraid_Lahham",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-200-05",
@@ -47,7 +47,7 @@
     "options": ["عادل إمام", "أحمد زكي", "نور الشريف", "محمود عبد العزيز"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Adel_Emam",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-200-06",
@@ -57,7 +57,7 @@
     "options": ["مصطفى العقاد", "يوسف شاهين", "صلاح أبو سيف", "حسن الإمام"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/The_Message_(1976_film)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-400-01",
@@ -67,7 +67,7 @@
     "options": ["محمد عبد الوهاب", "رياض السنباطي", "بليغ حمدي", "زكريا أحمد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Enta_Omri",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-400-02",
@@ -77,7 +77,7 @@
     "options": ["أنتوني كوين", "عمر الشريف", "أوليفر ريد", "رود ستايغر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lion_of_the_Desert",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-400-03",
@@ -87,7 +87,7 @@
     "options": ["درب الزلق", "على الدنيا السلام", "خالتي قماشة", "الأقدار"],
     "answer": 0,
     "source": "https://ar.wikipedia.org/wiki/%D8%AF%D8%B1%D8%A8_%D8%A7%D9%84%D8%B2%D9%84%D9%82",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-400-04",
@@ -97,7 +97,7 @@
     "options": ["يوسف شاهين", "صلاح أبو سيف", "هنري بركات", "كمال الشيخ"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cairo_Station",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-400-05",
@@ -107,7 +107,7 @@
     "options": ["الأخوان رحباني", "الأخوان فليفل", "الأخوان الأطرش", "الأخوان صباغ"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Rahbani_brothers",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-400-06",
@@ -117,7 +117,7 @@
     "options": ["كاظم الساهر", "ناظم الغزالي", "حسين نعمة", "ياس خضر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Kadim_Al_Sahir",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-600-01",
@@ -127,7 +127,7 @@
     "options": ["أسامة أنور عكاشة", "وحيد حامد", "محفوظ عبد الرحمن", "يسري الجندي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Osama_Anwar_Okasha",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-600-02",
@@ -137,7 +137,7 @@
     "options": ["إبراهيم ناجي", "أحمد رامي", "بيرم التونسي", "أحمد شوقي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ibrahim_Nagi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-600-03",
@@ -147,7 +147,7 @@
     "options": ["المومياء", "الأرض", "الكرنك", "البوسطجي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/The_Night_of_Counting_the_Years",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-600-04",
@@ -157,7 +157,7 @@
     "options": ["فاتن حمامة", "سعاد حسني", "هند رستم", "شادية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Faten_Hamama",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-600-05",
@@ -167,7 +167,7 @@
     "options": ["لورنس العرب", "دكتور زيفاغو", "فتاة مرحة", "الرسالة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lawrence_of_Arabia_(film)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-600-06",
@@ -177,7 +177,7 @@
     "options": ["الشاب خالد", "الشاب مامي", "رشيد طه", "الشاب حسني"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Khaled_(musician)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-800-01",
@@ -187,7 +187,7 @@
     "options": ["1975", "1970", "1981", "1965"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Umm_Kulthum",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-800-02",
@@ -197,7 +197,7 @@
     "options": ["رياض السنباطي", "محمد عبد الوهاب", "بليغ حمدي", "محمد القصبجي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Riad_Al_Sunbati",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-800-03",
@@ -207,7 +207,7 @@
     "options": ["سيد درويش", "زكريا أحمد", "داود حسني", "كامل الخلعي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sayed_Darwish",
-    "verified": false
+    "verified": true
   },
   {
     "id": "classics-800-04",
@@ -217,6 +217,6 @@
     "options": ["يوسف شاهين", "خيري بشارة", "داود عبد السيد", "محمد خان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Destiny_(1997_film)",
-    "verified": false
+    "verified": true
   }
 ]

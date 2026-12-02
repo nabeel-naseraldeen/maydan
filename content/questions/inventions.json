@@ -312,7 +312,7 @@
     "options": ["أليساندرو فولتا", "لويجي غالفاني", "مايكل فاراداي", "بنجامين فرانكلين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Alessandro_Volta",
-    "verified": false
+    "verified": true
   },
   {
     "id": "inventions-800-02",
@@ -322,7 +322,7 @@
     "options": ["موزاييك", "نتسكيب", "إنترنت إكسبلورر", "أوبرا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mosaic_(web_browser)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "inventions-800-03",
@@ -332,7 +332,7 @@
     "options": ["توماس إديسون", "ألكسندر غراهام بيل", "إميل برلينر", "نيكولا تسلا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Phonograph",
-    "verified": false
+    "verified": true
   },
   {
     "id": "inventions-800-04",
@@ -342,6 +342,6 @@
     "options": ["إنيغما", "لورنز", "بومب", "كولوسس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Enigma_machine",
-    "verified": false
+    "verified": true
   }
 ]

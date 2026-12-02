@@ -7,7 +7,7 @@
     "options": ["28", "26", "29", "30"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Arabic_alphabet",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-200-02",
@@ -17,7 +17,7 @@
     "options": ["كُتُب", "كتابات", "أكتاب", "كواتب"],
     "answer": 0,
     "source": "https://ar.wiktionary.org/wiki/%D9%83%D8%AA%D8%A7%D8%A8",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-200-03",
@@ -27,7 +27,7 @@
     "options": ["قصير", "عريض", "ضخم", "بعيد"],
     "answer": 0,
     "source": "https://ar.wiktionary.org/wiki/%D8%B7%D9%88%D9%8A%D9%84",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-200-04",
@@ -37,7 +37,7 @@
     "options": ["قلم", "قلامة", "قليم", "أقلم"],
     "answer": 0,
     "source": "https://ar.wiktionary.org/wiki/%D9%82%D9%84%D9%85",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-200-05",
@@ -47,7 +47,7 @@
     "options": ["لغة الضاد", "لغة الظاء", "لغة القاف", "لغة العين"],
     "answer": 0,
     "source": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%84%D8%BA%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-200-06",
@@ -57,7 +57,7 @@
     "options": ["أميرة", "أمارة", "مأمورة", "أميرية"],
     "answer": 0,
     "source": "https://ar.wiktionary.org/wiki/%D8%A3%D9%85%D9%8A%D8%B1",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-400-01",
@@ -67,7 +67,7 @@
     "options": ["القلم", "السيف", "الحصان", "الكتاب"],
     "answer": 0,
     "source": "https://ar.wiktionary.org/wiki/%D9%8A%D8%B1%D8%A7%D8%B9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-400-02",
@@ -77,7 +77,7 @@
     "options": ["الأسد", "النمر", "الذئب", "الصقر"],
     "answer": 0,
     "source": "https://ar.wiktionary.org/wiki/%D9%87%D8%B2%D8%A8%D8%B1",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-400-03",
@@ -87,7 +87,7 @@
     "options": ["بحار", "بحرات", "بحاري", "بحرون"],
     "answer": 0,
     "source": "https://ar.wiktionary.org/wiki/%D8%A8%D8%AD%D8%B1",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-400-04",
@@ -97,7 +97,7 @@
     "options": ["البخل", "الشجاعة", "الصدق", "الحلم"],
     "answer": 0,
     "source": "https://ar.wiktionary.org/wiki/%D9%83%D8%B1%D9%85",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-400-05",
@@ -107,7 +107,7 @@
     "options": ["طالبان", "طالبين", "طلاب", "طالبون"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Arabic_grammar",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-400-06",
@@ -117,7 +117,7 @@
     "options": ["المطر", "الريح", "الثلج", "البرق"],
     "answer": 0,
     "source": "https://ar.wiktionary.org/wiki/%D8%BA%D9%8A%D8%AB",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-600-01",
@@ -127,7 +127,7 @@
     "options": ["السكون", "الشدة", "التنوين", "المدّة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Arabic_diacritics",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-600-02",
@@ -137,7 +137,7 @@
     "options": ["14", "12", "16", "28"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sun_and_moon_letters",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-600-03",
@@ -147,7 +147,7 @@
     "options": ["نساء", "مرآت", "أمارئ", "مرائر"],
     "answer": 0,
     "source": "https://ar.wiktionary.org/wiki/%D8%A7%D9%85%D8%B1%D8%A3%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-600-04",
@@ -157,7 +157,7 @@
     "options": ["الظلام", "النهار", "البحر", "الصحراء"],
     "answer": 0,
     "source": "https://ar.wiktionary.org/wiki/%D8%AF%D9%8A%D8%AC%D9%88%D8%B1",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-600-05",
@@ -167,7 +167,7 @@
     "options": ["العروض", "النحو", "البلاغة", "الصرف"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Arabic_prosody",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-600-06",
@@ -177,7 +177,7 @@
     "options": ["الخليل بن أحمد الفراهيدي", "سيبويه", "الأصمعي", "ابن جني"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Al-Khalil_ibn_Ahmad_al-Farahidi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-800-01",
@@ -187,7 +187,7 @@
     "options": ["16", "12", "15", "20"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Arabic_prosody",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-800-02",
@@ -197,7 +197,7 @@
     "options": ["كتاب العين", "لسان العرب", "القاموس المحيط", "الصحاح"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Kitab_al-Ayn",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-800-03",
@@ -207,7 +207,7 @@
     "options": ["الكتاب", "الألفية", "المقتضب", "الخصائص"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sibawayh",
-    "verified": false
+    "verified": true
   },
   {
     "id": "arabic-800-04",
@@ -217,6 +217,6 @@
     "options": ["ابن منظور", "الفيروزآبادي", "الجوهري", "الزبيدي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lisan_al-Arab",
-    "verified": false
+    "verified": true
   }
 ]

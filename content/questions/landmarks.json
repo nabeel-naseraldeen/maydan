@@ -7,7 +7,7 @@
     "options": ["باريس", "لندن", "روما", "مدريد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-200-02",
@@ -17,7 +17,7 @@
     "options": ["دبي", "أبوظبي", "الدوحة", "الرياض"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-200-03",
@@ -27,7 +27,7 @@
     "options": ["الهند", "باكستان", "إيران", "بنغلاديش"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Taj_Mahal",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-200-04",
@@ -37,7 +37,7 @@
     "options": ["روما", "أثينا", "إسطنبول", "نابولي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Colosseum",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-200-05",
@@ -47,7 +47,7 @@
     "options": ["نيويورك", "واشنطن", "باريس", "بوسطن"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-200-06",
@@ -57,7 +57,7 @@
     "options": ["لندن", "باريس", "برلين", "دبلن"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Big_Ben",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-400-01",
@@ -67,7 +67,7 @@
     "options": ["غرناطة", "قرطبة", "إشبيلية", "طليطلة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Alhambra",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-400-02",
@@ -77,7 +77,7 @@
     "options": ["البيرو", "المكسيك", "بوليفيا", "تشيلي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Machu_Picchu",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-400-03",
@@ -87,7 +87,7 @@
     "options": ["كمبوديا", "تايلاند", "فيتنام", "لاوس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Angkor_Wat",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-400-04",
@@ -97,7 +97,7 @@
     "options": ["إسطنبول", "أنقرة", "أثينا", "القاهرة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hagia_Sophia",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-400-05",
@@ -107,7 +107,7 @@
     "options": ["برشلونة", "مدريد", "لشبونة", "روما"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-400-06",
@@ -117,7 +117,7 @@
     "options": ["ريو دي جانيرو", "بوينس آيرس", "ليما", "ساو باولو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-600-01",
@@ -127,7 +127,7 @@
     "options": ["المكسيك", "غواتيمالا", "البيرو", "كولومبيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Chichen_Itza",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-600-02",
@@ -137,7 +137,7 @@
     "options": ["ألمانيا", "النمسا", "سويسرا", "فرنسا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-600-03",
@@ -147,7 +147,7 @@
     "options": ["مصر", "السودان", "الأردن", "ليبيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Abu_Simbel",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-600-04",
@@ -157,7 +157,7 @@
     "options": ["إيران", "العراق", "تركيا", "أفغانستان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Persepolis",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-600-05",
@@ -167,7 +167,7 @@
     "options": ["فرنسا", "إيطاليا", "إسبانيا", "بلجيكا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mont-Saint-Michel",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-600-06",
@@ -177,7 +177,7 @@
     "options": ["مالي", "النيجر", "السنغال", "تشاد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Great_Mosque_of_Djenn%C3%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-800-01",
@@ -187,7 +187,7 @@
     "options": ["إندونيسيا", "ماليزيا", "تايلاند", "ميانمار"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Borobudur",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-800-02",
@@ -197,7 +197,7 @@
     "options": ["تشيلي", "البيرو", "نيوزيلندا", "الإكوادور"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Moai",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-800-03",
@@ -207,7 +207,7 @@
     "options": ["تركيا", "سوريا", "العراق", "إيران"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-800-04",
@@ -217,6 +217,6 @@
     "options": ["إثيوبيا", "إريتريا", "مصر", "السودان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lalibela",
-    "verified": false
+    "verified": true
   }
 ]

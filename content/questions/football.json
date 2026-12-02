@@ -7,7 +7,7 @@
     "options": ["بيليه", "غارينشا", "زيكو", "رونالدو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Pel%C3%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-200-02",
@@ -17,7 +17,7 @@
     "options": ["1930", "1950", "1904", "1924"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-200-03",
@@ -27,7 +27,7 @@
     "options": ["دييغو مارادونا", "بيليه", "ليونيل ميسي", "غاري لينيكر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hand_of_God_goal",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-200-04",
@@ -37,7 +37,7 @@
     "options": ["الأرجنتين", "فرنسا", "كرواتيا", "المغرب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-200-05",
@@ -47,7 +47,7 @@
     "options": ["زين الدين زيدان", "ماركو ماتيراتزي", "تييري هنري", "فابيو كانافارو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Zinedine_Zidane",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-200-06",
@@ -57,7 +57,7 @@
     "options": ["جنوب أفريقيا", "مصر", "المغرب", "نيجيريا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-400-01",
@@ -67,7 +67,7 @@
     "options": ["السعودية", "المغرب", "تونس", "قطر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-400-02",
@@ -77,7 +77,7 @@
     "options": ["مصر", "السودان", "إثيوبيا", "غانا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1957_African_Cup_of_Nations",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-400-03",
@@ -87,7 +87,7 @@
     "options": ["جوست فونتين", "بيليه", "فيرنك بوشكاش", "غيرد مولر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Just_Fontaine",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-400-04",
@@ -97,7 +97,7 @@
     "options": ["فرنسا", "البرازيل", "إيطاليا", "ألمانيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-400-05",
@@ -107,7 +107,7 @@
     "options": ["المغرب", "الجزائر", "العراق", "تونس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Morocco_national_football_team",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-400-06",
@@ -117,7 +117,7 @@
     "options": ["لوسيل", "الدوحة", "الريان", "الخور"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-600-01",
@@ -127,7 +127,7 @@
     "options": ["كوريا الجنوبية", "إيران", "اليابان", "إسرائيل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1956_AFC_Asian_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-600-02",
@@ -137,7 +137,7 @@
     "options": ["الجزائر", "تونس", "قطر", "مصر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2021_FIFA_Arab_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-600-03",
@@ -147,7 +147,7 @@
     "options": ["ليف ياشين", "دينو زوف", "غوردون بانكس", "سيب ماير"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lev_Yashin",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-600-04",
@@ -157,7 +157,7 @@
     "options": ["ريال مدريد", "ستاد ريمس", "ميلان", "بنفيكا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1956_European_Cup_final",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-600-05",
@@ -167,7 +167,7 @@
     "options": ["البرازيل", "الأرجنتين", "إيطاليا", "السويد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Maracanazo",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-600-06",
@@ -177,7 +177,7 @@
     "options": ["لخضر بلومي", "رابح ماجر", "صالح عصاد", "مصطفى دحلب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lakhdar_Belloumi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-800-01",
@@ -187,7 +187,7 @@
     "options": ["اليونان", "البرتغال", "التشيك", "الدنمارك"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/UEFA_Euro_2004",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-800-02",
@@ -197,7 +197,7 @@
     "options": ["1990", "1994", "1982", "1998"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1990_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-800-03",
@@ -207,7 +207,7 @@
     "options": ["هيلموت شون", "سيب هيربرغر", "فرانز بكنباور", "يوب ديرفال"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Helmut_Sch%C3%B6n",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-800-04",
@@ -217,6 +217,6 @@
     "options": ["ماراكانا", "سنتيناريو", "ويمبلي", "أزتيكا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium",
-    "verified": false
+    "verified": true
   }
 ]

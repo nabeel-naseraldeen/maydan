@@ -457,7 +457,7 @@
     "options": ["سمك الحفش", "السلمون", "التونة", "القد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Caviar",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-800-02",
@@ -467,7 +467,7 @@
     "options": ["أربوريو", "بسمتي", "الياسمين", "أرز المصري"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Arborio_rice",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-800-03",
@@ -477,7 +477,7 @@
     "options": ["الكابسيسين", "الكافيين", "الكيرسيتين", "الليكوبين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Capsaicin",
-    "verified": false
+    "verified": true
   },
   {
     "id": "food-800-04",
@@ -487,6 +487,6 @@
     "options": ["التركية", "الفارسية", "اليونانية", "الكردية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Shawarma",
-    "verified": false
+    "verified": true
   }
 ]

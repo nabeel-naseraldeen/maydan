@@ -7,7 +7,7 @@
     "options": ["المتنبي", "أبو تمام", "البحتري", "أبو فراس الحمداني"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Al-Mutanabbi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-200-02",
@@ -17,7 +17,7 @@
     "options": ["رينيه ديكارت", "أفلاطون", "إيمانويل كانط", "سقراط"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cogito,_ergo_sum",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-200-03",
@@ -27,7 +27,7 @@
     "options": ["وليم شكسبير", "موليير", "غوته", "فيكتور هوغو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/To_be,_or_not_to_be",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-200-04",
@@ -37,7 +37,7 @@
     "options": ["مارتن لوثر كينغ", "نيلسون مانديلا", "مالكوم إكس", "أبراهام لينكولن"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/I_Have_a_Dream",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-200-05",
@@ -47,7 +47,7 @@
     "options": ["أرخميدس", "فيثاغورس", "إسحاق نيوتن", "غاليليو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Eureka_(word)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-200-06",
@@ -57,7 +57,7 @@
     "options": ["نيل أرمسترونغ", "يوري غاغارين", "باز ألدرين", "جون كينيدي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Neil_Armstrong",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-400-01",
@@ -67,7 +67,7 @@
     "options": ["المتنبي", "عنترة بن شداد", "امرؤ القيس", "الفرزدق"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Al-Mutanabbi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-400-02",
@@ -77,7 +77,7 @@
     "options": ["أبو القاسم الشابي", "أحمد شوقي", "إيليا أبو ماضي", "حافظ إبراهيم"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Aboul-Qacem_Echebbi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-400-03",
@@ -87,7 +87,7 @@
     "options": ["يوليوس قيصر", "الإسكندر الأكبر", "نابليون", "هانيبال"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Veni,_vidi,_vici",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-400-04",
@@ -97,7 +97,7 @@
     "options": ["أرخميدس", "إقليدس", "أرسطو", "نيوتن"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Archimedes",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-400-05",
@@ -107,7 +107,7 @@
     "options": ["أحمد شوقي", "نزار قباني", "حافظ إبراهيم", "بدوي الجبل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ahmed_Shawqi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-400-06",
@@ -117,7 +117,7 @@
     "options": ["أحمد شوقي", "حافظ إبراهيم", "معروف الرصافي", "خليل مطران"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ahmed_Shawqi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-600-01",
@@ -127,7 +127,7 @@
     "options": ["أبو البقاء الرندي", "ابن زيدون", "ابن خفاجة", "المعتمد بن عباد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Abu_al-Baqa_ar-Rundi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-600-02",
@@ -137,7 +137,7 @@
     "options": ["أبو العتاهية", "أبو نواس", "بشار بن برد", "المتنبي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Abu_al-Atahiya",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-600-03",
@@ -147,7 +147,7 @@
     "options": ["أرسطو", "أفلاطون", "سقراط", "ابن رشد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Politics_(Aristotle)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-600-04",
@@ -157,7 +157,7 @@
     "options": ["طرفة بن العبد", "زهير بن أبي سلمى", "لبيد بن ربيعة", "عمرو بن كلثوم"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Tarafa",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-600-05",
@@ -167,7 +167,7 @@
     "options": ["أبو فراس الحمداني", "المتنبي", "أبو تمام", "البحتري"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Abu_Firas_al-Hamdani",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-600-06",
@@ -177,7 +177,7 @@
     "options": ["المتنبي", "أبو العلاء المعري", "ابن الرومي", "الشريف الرضي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Al-Mutanabbi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-800-01",
@@ -187,7 +187,7 @@
     "options": ["لبيد بن ربيعة", "حسان بن ثابت", "كعب بن زهير", "النابغة الذبياني"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Labid",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-800-02",
@@ -197,7 +197,7 @@
     "options": ["أرسطو", "ديكارت", "أفلاطون", "باسكال"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Horror_vacui_(physics)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-800-03",
@@ -207,7 +207,7 @@
     "options": ["سقراط", "أفلاطون", "أرسطو", "ديوجين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/I_know_that_I_know_nothing",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-800-04",
@@ -217,6 +217,6 @@
     "options": ["طرفة بن العبد", "امرؤ القيس", "عنترة بن شداد", "الحارث بن حلزة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Tarafa",
-    "verified": false
+    "verified": true
   }
 ]

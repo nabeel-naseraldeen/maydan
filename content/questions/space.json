@@ -7,7 +7,7 @@
     "options": ["درب التبانة", "أندروميدا", "المثلث", "ماجلان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Milky_Way",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-200-02",
@@ -17,7 +17,7 @@
     "options": ["الزهرة", "عطارد", "المريخ", "المشتري"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Venus",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-200-03",
@@ -27,7 +27,7 @@
     "options": ["8", "9", "7", "10"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Solar_System",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-200-04",
@@ -37,7 +37,7 @@
     "options": ["نبتون", "أورانوس", "زحل", "بلوتو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Neptune",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-200-05",
@@ -47,7 +47,7 @@
     "options": ["السنة الضوئية", "الكيلومتر", "الميل البحري", "الوحدة الفلكية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Light-year",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-200-06",
@@ -57,7 +57,7 @@
     "options": ["الأرض", "نبتون", "أورانوس", "الزهرة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Earth",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-400-01",
@@ -67,7 +67,7 @@
     "options": ["سلطان بن سلمان", "محمد فارس", "هزاع المنصوري", "فاروق الباز"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sultan_bin_Salman_Al_Saud",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-400-02",
@@ -77,7 +77,7 @@
     "options": ["المريخ", "الزهرة", "الأرض", "عطارد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Olympus_Mons",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-400-03",
@@ -87,7 +87,7 @@
     "options": ["2", "1", "0", "4"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Moons_of_Mars",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-400-04",
@@ -97,7 +97,7 @@
     "options": ["تيتان", "إنسيلادوس", "ميماس", "ريا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Titan_(moon)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-400-05",
@@ -107,7 +107,7 @@
     "options": ["1990", "1980", "2000", "1969"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-400-06",
@@ -117,7 +117,7 @@
     "options": ["مذنب هالي", "مذنب هيل-بوب", "مذنب شوميكر-ليفي", "مذنب إنكي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Halley's_Comet",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-600-01",
@@ -127,7 +127,7 @@
     "options": ["بلوتو", "سيريس", "إيريس", "تيتان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Pluto",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-600-02",
@@ -137,7 +137,7 @@
     "options": ["فوييجر 1", "فوييجر 2", "نيو هورايزنز", "بايونير 10"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Voyager_1",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-600-03",
@@ -147,7 +147,7 @@
     "options": ["الإكليل (الهالة)", "الغلاف الضوئي", "اللب", "المنطقة الإشعاعية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Stellar_corona",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-600-04",
@@ -157,7 +157,7 @@
     "options": ["الزهرة", "المريخ", "المشتري", "عطارد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Venus",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-600-05",
@@ -167,7 +167,7 @@
     "options": ["مسبار الأمل", "خليفة سات", "راشد", "نور"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Emirates_Mars_Mission",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-600-06",
@@ -177,7 +177,7 @@
     "options": ["بروكسيما قنطورس", "الشعرى اليمانية", "منكب الجوزاء", "نجم القطب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Proxima_Centauri",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-800-01",
@@ -187,7 +187,7 @@
     "options": ["حزام الكويكبات", "حزام كايبر", "سحابة أورط", "حزام فان ألن"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Asteroid_belt",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-800-02",
@@ -197,7 +197,7 @@
     "options": ["أفق الحدث", "نصف قطر هابل", "حد روش", "الغلاف الشمسي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Event_horizon",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-800-03",
@@ -207,7 +207,7 @@
     "options": ["إدوين هابل", "كارل ساغان", "غاليليو غاليلي", "يوهانس كبلر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hubble's_law",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-800-04",
@@ -217,6 +217,6 @@
     "options": ["المشتري", "زحل", "الأرض", "نبتون"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Jupiter",
-    "verified": false
+    "verified": true
   }
 ]

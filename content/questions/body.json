@@ -7,7 +7,7 @@
     "options": ["4", "2", "3", "6"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Heart",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-200-02",
@@ -17,7 +17,7 @@
     "options": ["عظم الفخذ", "عظم الساق", "عظم العضد", "العمود الفقري"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Femur",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-200-03",
@@ -27,7 +27,7 @@
     "options": ["32", "28", "30", "36"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Human_tooth",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-200-04",
@@ -37,7 +37,7 @@
     "options": ["الكلية", "الكبد", "القلب", "الطحال"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Kidney",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-200-05",
@@ -47,7 +47,7 @@
     "options": ["الشم", "الذوق", "السمع", "اللمس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Olfaction",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-200-06",
@@ -57,7 +57,7 @@
     "options": ["الرئتان", "القلب", "المعدة", "الكبد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lung",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-400-01",
@@ -67,7 +67,7 @@
     "options": ["الركاب (في الأذن)", "عظمة الأنف", "الفقرة العنقية", "عظمة الإصبع الصغير"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Stapes",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-400-02",
@@ -77,7 +77,7 @@
     "options": ["الكبد", "الرئة", "الدماغ", "المعدة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Liver",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-400-03",
@@ -87,7 +87,7 @@
     "options": ["الهيموغلوبين", "الإنسولين", "الكيراتين", "الكولاجين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hemoglobin",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-400-04",
@@ -97,7 +97,7 @@
     "options": ["37 درجة مئوية", "35 درجة مئوية", "39 درجة مئوية", "40 درجة مئوية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Human_body_temperature",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-400-05",
@@ -107,7 +107,7 @@
     "options": ["الأمعاء الدقيقة", "الأمعاء الغليظة", "المريء", "المعدة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Small_intestine",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-400-06",
@@ -117,7 +117,7 @@
     "options": ["الإسقربوط", "الكساح", "فقر الدم", "العشى الليلي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Scurvy",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-600-01",
@@ -127,7 +127,7 @@
     "options": ["كارل لاندشتاينر", "لويس باستور", "روبرت كوخ", "ويليام هارفي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Karl_Landsteiner",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-600-02",
@@ -137,7 +137,7 @@
     "options": ["الغدة النخامية", "الغدة الدرقية", "الغدة الكظرية", "الغدة الصنوبرية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Pituitary_gland",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-600-03",
@@ -147,7 +147,7 @@
     "options": ["القرنية", "الشبكية", "القزحية", "العدسة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cornea",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-600-04",
@@ -157,7 +157,7 @@
     "options": ["العضلة الألوية الكبرى", "عضلة الفخذ الرباعية", "العضلة الصدرية", "عضلة الساق"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Gluteus_maximus",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-600-05",
@@ -167,7 +167,7 @@
     "options": ["الكبد", "المرارة", "البنكرياس", "المعدة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Bile",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-600-06",
@@ -177,7 +177,7 @@
     "options": ["الصفائح الدموية", "الكريات الحمراء", "الكريات البيضاء", "البلازما"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Platelet",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-800-01",
@@ -187,7 +187,7 @@
     "options": ["الصمام التاجي", "الصمام الأبهري", "الصمام الرئوي", "الصمام ثلاثي الشرف"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mitral_valve",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-800-02",
@@ -197,7 +197,7 @@
     "options": ["المخيخ", "المهاد", "الحُصين", "جذع الدماغ"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cerebellum",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-800-03",
@@ -207,7 +207,7 @@
     "options": ["12", "10", "31", "8"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cranial_nerves",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-800-04",
@@ -217,6 +217,6 @@
     "options": ["الميلاتونين", "الأدرينالين", "الكورتيزول", "الثيروكسين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Melatonin",
-    "verified": false
+    "verified": true
   }
 ]

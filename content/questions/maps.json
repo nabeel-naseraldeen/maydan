@@ -337,7 +337,7 @@
     "options": ["إريتريا", "جيبوتي", "إثيوبيا", "اليمن"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Eritrea",
-    "verified": false,
+    "verified": true,
     "map": "232"
   },
   {
@@ -348,7 +348,7 @@
     "options": ["قيرغيزستان", "طاجيكستان", "أوزبكستان", "كازاخستان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Kyrgyzstan",
-    "verified": false,
+    "verified": true,
     "map": "417"
   },
   {
@@ -359,7 +359,7 @@
     "options": ["باراغواي", "الأوروغواي", "بوليفيا", "البيرو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Paraguay",
-    "verified": false,
+    "verified": true,
     "map": "600"
   },
   {
@@ -370,7 +370,7 @@
     "options": ["زيمبابوي", "زامبيا", "بوتسوانا", "موزمبيق"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Zimbabwe",
-    "verified": false,
+    "verified": true,
     "map": "716"
   }
 ]
