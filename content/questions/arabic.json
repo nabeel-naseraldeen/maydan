@@ -123,20 +123,20 @@
     "id": "arabic-600-01",
     "category": "arabic",
     "points": 600,
-    "question": "ما معنى كلمة «السَّغَب»؟",
-    "options": ["الجوع", "العطش", "التعب", "الخوف"],
+    "question": "ما اسم العلامة التي توضع فوق الحرف الساكن؟",
+    "options": ["السكون", "الشدة", "التنوين", "المدّة"],
     "answer": 0,
-    "source": "https://ar.wiktionary.org/wiki/%D8%B3%D8%BA%D8%A8",
+    "source": "https://en.wikipedia.org/wiki/Arabic_diacritics",
     "verified": false
   },
   {
     "id": "arabic-600-02",
     "category": "arabic",
     "points": 600,
-    "question": "ما معنى كلمة «الوَصَب»؟",
-    "options": ["المرض والتعب", "الفرح", "السفر", "الغضب"],
+    "question": "كم عدد الحروف الشمسية في اللغة العربية؟",
+    "options": ["14", "12", "16", "28"],
     "answer": 0,
-    "source": "https://ar.wiktionary.org/wiki/%D9%88%D8%B5%D8%A8",
+    "source": "https://en.wikipedia.org/wiki/Sun_and_moon_letters",
     "verified": false
   },
   {
@@ -193,20 +193,20 @@
     "id": "arabic-800-02",
     "category": "arabic",
     "points": 800,
-    "question": "ما معنى كلمة «العَسْجَد»؟",
-    "options": ["الذهب", "الفضة", "الياقوت", "النحاس"],
+    "question": "ما اسم أقدم معجم عربي معروف، وقد ألّفه الخليل بن أحمد الفراهيدي؟",
+    "options": ["كتاب العين", "لسان العرب", "القاموس المحيط", "الصحاح"],
     "answer": 0,
-    "source": "https://ar.wiktionary.org/wiki/%D8%B9%D8%B3%D8%AC%D8%AF",
+    "source": "https://en.wikipedia.org/wiki/Kitab_al-Ayn",
     "verified": false
   },
   {
     "id": "arabic-800-03",
     "category": "arabic",
     "points": 800,
-    "question": "ما معنى كلمة «الصِّمْصام»؟",
-    "options": ["السيف القاطع", "الرمح", "الدرع", "الفارس"],
+    "question": "ما اسم الكتاب الشهير في النحو الذي ألّفه سيبويه؟",
+    "options": ["الكتاب", "الألفية", "المقتضب", "الخصائص"],
     "answer": 0,
-    "source": "https://ar.wiktionary.org/wiki/%D8%B5%D9%85%D8%B5%D8%A7%D9%85",
+    "source": "https://en.wikipedia.org/wiki/Sibawayh",
     "verified": false
   },
   {
