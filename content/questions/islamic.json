@@ -1,0 +1,222 @@
+[
+  {
+    "id": "islamic-200-01",
+    "category": "islamic",
+    "points": 200,
+    "question": "كم عدد سور القرآن الكريم؟",
+    "options": ["114", "110", "120", "99"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Surah",
+    "verified": false
+  },
+  {
+    "id": "islamic-200-02",
+    "category": "islamic",
+    "points": 200,
+    "question": "ما أول كلمة نزلت من القرآن الكريم؟",
+    "options": ["اقرأ", "بسم الله", "الحمد", "قل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Alaq",
+    "verified": false
+  },
+  {
+    "id": "islamic-200-03",
+    "category": "islamic",
+    "points": 200,
+    "question": "في أي شهر يصوم المسلمون؟",
+    "options": ["رمضان", "شعبان", "محرم", "ذو الحجة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ramadan",
+    "verified": false
+  },
+  {
+    "id": "islamic-200-04",
+    "category": "islamic",
+    "points": 200,
+    "question": "في أي مدينة تقع الكعبة المشرفة؟",
+    "options": ["مكة المكرمة", "المدينة المنورة", "القدس", "الطائف"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Kaaba",
+    "verified": false
+  },
+  {
+    "id": "islamic-200-05",
+    "category": "islamic",
+    "points": 200,
+    "question": "كم عدد أركان الإسلام؟",
+    "options": ["5", "4", "6", "7"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Five_Pillars_of_Islam",
+    "verified": false
+  },
+  {
+    "id": "islamic-200-06",
+    "category": "islamic",
+    "points": 200,
+    "question": "ما أطول سورة في القرآن الكريم؟",
+    "options": ["البقرة", "آل عمران", "النساء", "الأعراف"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Baqarah",
+    "verified": false
+  },
+  {
+    "id": "islamic-400-01",
+    "category": "islamic",
+    "points": 400,
+    "question": "ما أقصر سورة في القرآن الكريم؟",
+    "options": ["الكوثر", "العصر", "الإخلاص", "النصر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Kawthar",
+    "verified": false
+  },
+  {
+    "id": "islamic-400-02",
+    "category": "islamic",
+    "points": 400,
+    "question": "في أي عام ميلادي كانت الهجرة النبوية؟",
+    "options": ["622", "610", "630", "632"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hijrah",
+    "verified": false
+  },
+  {
+    "id": "islamic-400-03",
+    "category": "islamic",
+    "points": 400,
+    "question": "ما اسم المسجد في القدس الذي هو أولى القبلتين؟",
+    "options": ["المسجد الأقصى", "مسجد قباء", "المسجد النبوي", "المسجد الأموي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Aqsa_Mosque",
+    "verified": false
+  },
+  {
+    "id": "islamic-400-04",
+    "category": "islamic",
+    "points": 400,
+    "question": "كم عدد أجزاء القرآن الكريم؟",
+    "options": ["30", "60", "20", "114"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Juz'",
+    "verified": false
+  },
+  {
+    "id": "islamic-400-05",
+    "category": "islamic",
+    "points": 400,
+    "question": "ما أول مسجد بُني في الإسلام؟",
+    "options": ["مسجد قباء", "المسجد النبوي", "المسجد الحرام", "المسجد الأقصى"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Quba_Mosque",
+    "verified": false
+  },
+  {
+    "id": "islamic-400-06",
+    "category": "islamic",
+    "points": 400,
+    "question": "ما السورة التي تُسمى «أم الكتاب»؟",
+    "options": ["الفاتحة", "البقرة", "يس", "الإخلاص"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Fatiha",
+    "verified": false
+  },
+  {
+    "id": "islamic-600-01",
+    "category": "islamic",
+    "points": 600,
+    "question": "ما السورة التي لا تبدأ بالبسملة؟",
+    "options": ["التوبة", "الأنفال", "الفاتحة", "الكهف"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/At-Tawbah",
+    "verified": false
+  },
+  {
+    "id": "islamic-600-02",
+    "category": "islamic",
+    "points": 600,
+    "question": "ما أول معركة كبرى للمسلمين في السنة الثانية للهجرة؟",
+    "options": ["بدر", "أحد", "الخندق", "حنين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Badr",
+    "verified": false
+  },
+  {
+    "id": "islamic-600-03",
+    "category": "islamic",
+    "points": 600,
+    "question": "من أول مؤذن في الإسلام؟",
+    "options": ["بلال بن رباح", "عمار بن ياسر", "سلمان الفارسي", "زيد بن حارثة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Bilal_ibn_Rabah",
+    "verified": false
+  },
+  {
+    "id": "islamic-600-04",
+    "category": "islamic",
+    "points": 600,
+    "question": "في عهد أي خليفة نُسخ المصحف الموحد وأُرسل إلى الأمصار؟",
+    "options": ["عثمان بن عفان", "أبو بكر الصديق", "عمر بن الخطاب", "علي بن أبي طالب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Uthman",
+    "verified": false
+  },
+  {
+    "id": "islamic-600-05",
+    "category": "islamic",
+    "points": 600,
+    "question": "ما السورة التي تحمل اسم امرأة؟",
+    "options": ["مريم", "النساء", "المجادلة", "الممتحنة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Maryam_(surah)",
+    "verified": false
+  },
+  {
+    "id": "islamic-600-06",
+    "category": "islamic",
+    "points": 600,
+    "question": "في أي غار نزل الوحي أول مرة؟",
+    "options": ["غار حراء", "غار ثور", "غار أصحاب الكهف", "غار جبل أحد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hira",
+    "verified": false
+  },
+  {
+    "id": "islamic-800-01",
+    "category": "islamic",
+    "points": 800,
+    "question": "كم عدد آيات سورة الفاتحة؟",
+    "options": ["7", "5", "6", "8"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Fatiha",
+    "verified": false
+  },
+  {
+    "id": "islamic-800-02",
+    "category": "islamic",
+    "points": 800,
+    "question": "ما المعركة التي حفر فيها المسلمون خندقاً حول المدينة سنة 5 هـ؟",
+    "options": ["غزوة الأحزاب", "غزوة أحد", "غزوة تبوك", "غزوة خيبر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Battle_of_the_Trench",
+    "verified": false
+  },
+  {
+    "id": "islamic-800-03",
+    "category": "islamic",
+    "points": 800,
+    "question": "ما اسم الصلح الذي عُقد بين المسلمين وقريش سنة 6 هـ؟",
+    "options": ["صلح الحديبية", "بيعة العقبة", "وثيقة المدينة", "حلف الفضول"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Treaty_of_Hudaybiyyah",
+    "verified": false
+  },
+  {
+    "id": "islamic-800-04",
+    "category": "islamic",
+    "points": 800,
+    "question": "ما السورة التي يتكرر فيها قوله تعالى «فبأي آلاء ربكما تكذبان»؟",
+    "options": ["الرحمن", "الواقعة", "الملك", "القمر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ar-Rahman",
+    "verified": false
+  }
+]

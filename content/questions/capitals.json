@@ -1,0 +1,222 @@
+[
+  {
+    "id": "capitals-200-01",
+    "category": "capitals",
+    "points": 200,
+    "question": "ما عاصمة السعودية؟",
+    "options": ["الرياض", "جدة", "مكة المكرمة", "الدمام"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Riyadh",
+    "verified": false
+  },
+  {
+    "id": "capitals-200-02",
+    "category": "capitals",
+    "points": 200,
+    "question": "ما عاصمة الأردن؟",
+    "options": ["عمّان", "إربد", "الزرقاء", "العقبة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Amman",
+    "verified": false
+  },
+  {
+    "id": "capitals-200-03",
+    "category": "capitals",
+    "points": 200,
+    "question": "ما عاصمة لبنان؟",
+    "options": ["بيروت", "طرابلس", "صيدا", "صور"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Beirut",
+    "verified": false
+  },
+  {
+    "id": "capitals-200-04",
+    "category": "capitals",
+    "points": 200,
+    "question": "ما عاصمة العراق؟",
+    "options": ["بغداد", "البصرة", "الموصل", "أربيل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Baghdad",
+    "verified": false
+  },
+  {
+    "id": "capitals-200-05",
+    "category": "capitals",
+    "points": 200,
+    "question": "ما عاصمة المملكة المتحدة؟",
+    "options": ["لندن", "مانشستر", "إدنبرة", "ليفربول"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/London",
+    "verified": false
+  },
+  {
+    "id": "capitals-200-06",
+    "category": "capitals",
+    "points": 200,
+    "question": "ما عاصمة إسبانيا؟",
+    "options": ["مدريد", "برشلونة", "إشبيلية", "فالنسيا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Madrid",
+    "verified": false
+  },
+  {
+    "id": "capitals-400-01",
+    "category": "capitals",
+    "points": 400,
+    "question": "ما عاصمة سلطنة عُمان؟",
+    "options": ["مسقط", "صلالة", "صحار", "نزوى"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Muscat",
+    "verified": false
+  },
+  {
+    "id": "capitals-400-02",
+    "category": "capitals",
+    "points": 400,
+    "question": "ما عاصمة السودان؟",
+    "options": ["الخرطوم", "أم درمان", "بورتسودان", "كسلا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Khartoum",
+    "verified": false
+  },
+  {
+    "id": "capitals-400-03",
+    "category": "capitals",
+    "points": 400,
+    "question": "ما عاصمة ليبيا؟",
+    "options": ["طرابلس", "بنغازي", "مصراتة", "سبها"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tripoli,_Libya",
+    "verified": false
+  },
+  {
+    "id": "capitals-400-04",
+    "category": "capitals",
+    "points": 400,
+    "question": "ما عاصمة الأرجنتين؟",
+    "options": ["بوينس آيرس", "قرطبة", "روساريو", "مندوزا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Buenos_Aires",
+    "verified": false
+  },
+  {
+    "id": "capitals-400-05",
+    "category": "capitals",
+    "points": 400,
+    "question": "ما عاصمة كوريا الجنوبية؟",
+    "options": ["سول", "بوسان", "إنتشون", "بيونغ يانغ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Seoul",
+    "verified": false
+  },
+  {
+    "id": "capitals-400-06",
+    "category": "capitals",
+    "points": 400,
+    "question": "ما عاصمة اليونان؟",
+    "options": ["أثينا", "سالونيك", "إسبرطة", "كريت"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Athens",
+    "verified": false
+  },
+  {
+    "id": "capitals-600-01",
+    "category": "capitals",
+    "points": 600,
+    "question": "ما عاصمة نيوزيلندا؟",
+    "options": ["ولينغتون", "أوكلاند", "كرايستشرش", "هاملتون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Wellington",
+    "verified": false
+  },
+  {
+    "id": "capitals-600-02",
+    "category": "capitals",
+    "points": 600,
+    "question": "ما عاصمة باكستان؟",
+    "options": ["إسلام آباد", "كراتشي", "لاهور", "بيشاور"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Islamabad",
+    "verified": false
+  },
+  {
+    "id": "capitals-600-03",
+    "category": "capitals",
+    "points": 600,
+    "question": "ما عاصمة فيتنام؟",
+    "options": ["هانوي", "هو تشي منه", "هوي", "دا نانغ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hanoi",
+    "verified": false
+  },
+  {
+    "id": "capitals-600-04",
+    "category": "capitals",
+    "points": 600,
+    "question": "ما عاصمة الصومال؟",
+    "options": ["مقديشو", "هرجيسا", "كيسمايو", "بوصاصو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mogadishu",
+    "verified": false
+  },
+  {
+    "id": "capitals-600-05",
+    "category": "capitals",
+    "points": 600,
+    "question": "ما العاصمة الرسمية لتنزانيا؟",
+    "options": ["دودوما", "دار السلام", "زنجبار", "أروشا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Dodoma",
+    "verified": false
+  },
+  {
+    "id": "capitals-600-06",
+    "category": "capitals",
+    "points": 600,
+    "question": "ما عاصمة البيرو؟",
+    "options": ["ليما", "كوزكو", "أريكيبا", "تروخيو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Lima",
+    "verified": false
+  },
+  {
+    "id": "capitals-800-01",
+    "category": "capitals",
+    "points": 800,
+    "question": "ما عاصمة بوركينا فاسو؟",
+    "options": ["واغادوغو", "بوبو ديولاسو", "نيامي", "باماكو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ouagadougou",
+    "verified": false
+  },
+  {
+    "id": "capitals-800-02",
+    "category": "capitals",
+    "points": 800,
+    "question": "ما عاصمة سورينام؟",
+    "options": ["باراماريبو", "جورج تاون", "كايين", "كاراكاس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Paramaribo",
+    "verified": false
+  },
+  {
+    "id": "capitals-800-03",
+    "category": "capitals",
+    "points": 800,
+    "question": "ما عاصمة منغوليا؟",
+    "options": ["أولان باتور", "أستانا", "بيشكيك", "دوشانبه"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ulaanbaatar",
+    "verified": false
+  },
+  {
+    "id": "capitals-800-04",
+    "category": "capitals",
+    "points": 800,
+    "question": "ما العاصمة التشريعية الرسمية لسريلانكا؟",
+    "options": ["سري جاياواردنابورا كوتي", "كولومبو", "كاندي", "غال"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sri_Jayawardenepura_Kotte",
+    "verified": false
+  }
+]

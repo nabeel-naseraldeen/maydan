@@ -328,5 +328,49 @@
     "source": "https://en.wikipedia.org/wiki/Angola",
     "verified": true,
     "map": "024"
+  },
+  {
+    "id": "maps-800-01",
+    "category": "maps",
+    "points": 800,
+    "question": "ما الدولة المظلَّلة على الخريطة؟",
+    "options": ["إريتريا", "جيبوتي", "إثيوبيا", "اليمن"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Eritrea",
+    "verified": false,
+    "map": "232"
+  },
+  {
+    "id": "maps-800-02",
+    "category": "maps",
+    "points": 800,
+    "question": "ما الدولة المظلَّلة على الخريطة؟",
+    "options": ["قيرغيزستان", "طاجيكستان", "أوزبكستان", "كازاخستان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Kyrgyzstan",
+    "verified": false,
+    "map": "417"
+  },
+  {
+    "id": "maps-800-03",
+    "category": "maps",
+    "points": 800,
+    "question": "ما الدولة المظلَّلة على الخريطة؟",
+    "options": ["باراغواي", "الأوروغواي", "بوليفيا", "البيرو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Paraguay",
+    "verified": false,
+    "map": "600"
+  },
+  {
+    "id": "maps-800-04",
+    "category": "maps",
+    "points": 800,
+    "question": "ما الدولة المظلَّلة على الخريطة؟",
+    "options": ["زيمبابوي", "زامبيا", "بوتسوانا", "موزمبيق"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Zimbabwe",
+    "verified": false,
+    "map": "716"
   }
 ]

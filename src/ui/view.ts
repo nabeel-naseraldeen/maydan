@@ -15,6 +15,11 @@ export interface GameView {
   hostNow: () => number;
   mode: 'local' | 'online';
   online?: { code: string; opponentConnected: boolean; paused: boolean };
+  /** Online only: send a quick reaction, and the reaction currently shown per seat. */
+  reactions?: {
+    send: (emoji: string) => void;
+    shown: [{ emoji: string; id: number } | null, { emoji: string; id: number } | null];
+  };
 }
 
 export const DigitsContext = createContext<DigitStyle>('arabic');

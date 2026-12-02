@@ -1,12 +1,16 @@
 import {
+  ALL_TIERS,
   ANSWER_MS,
-  CATEGORIES_PER_PLAYER,
   CUT_ANSWER_MS,
+  DEFAULT_CONFIG,
   STEAL_MS,
   type Action,
+  type ActiveTile,
   type Column,
+  type GameConfig,
   type GameState,
   type Lifelines,
+  type Points,
   type Seat,
 } from './types';
 
@@ -14,9 +18,20 @@ const freshLifelines = (): Lifelines => ({ removeTwo: false, double: false, time
 
 export const other = (seat: Seat): Seat => (seat === 0 ? 1 : 0);
 
-export function createGame(available: string[], names: [string, string] = ['', '']): GameState {
+/** Match settings of a state (older saved rooms have none). */
+export const configOf = (state: GameState): GameConfig => state.config ?? DEFAULT_CONFIG;
+
+/** Point levels used by a match, easiest first. */
+export const tiersOf = (config: GameConfig): Points[] => ALL_TIERS.slice(0, config.tiers);
+
+export function createGame(
+  available: string[],
+  names: [string, string] = ['', ''],
+  config: GameConfig = DEFAULT_CONFIG,
+): GameState {
   return {
     phase: 'categories',
+    config: { ...config },
     names,
     available: [...available],
     picks: [],
@@ -35,11 +50,14 @@ export function createGame(available: string[], names: [string, string] = ['', '
 /** Seat whose turn it is to pick a category (picks alternate, room creator first). */
 export const pickingSeat = (state: GameState): Seat => (state.picks.length % 2 === 0 ? 0 : 1);
 
-export const totalPicks = () => CATEGORIES_PER_PLAYER * 2;
+/** Total category picks in a match. */
+export const totalPicks = (state?: GameState) =>
+  (state ? configOf(state) : DEFAULT_CONFIG).perPlayer * 2;
 
 /** Which lifelines `seat` may use right now. */
 export function canUseLifeline(state: GameState, seat: Seat): Lifelines {
   const used = state.used[seat];
+  const buzzer = configOf(state).mode === 'buzzer';
   const onTurn = state.turn === seat;
   const inBoard = state.phase === 'board' && onTurn;
   const answering =
@@ -47,9 +65,9 @@ export function canUseLifeline(state: GameState, seat: Seat): Lifelines {
     state.active?.stage === 'answer' &&
     state.active.answerer === seat;
   return {
-    removeTwo: !used.removeTwo && answering,
+    removeTwo: !buzzer && !used.removeTwo && answering,
     double: !used.double && inBoard && !state.doublePending,
-    timeCut: !used.timeCut && (inBoard || answering),
+    timeCut: !buzzer && !used.timeCut && (inBoard || answering),
   };
 }
 
@@ -65,24 +83,35 @@ function hash(text: string): number {
 
 function validColumns(state: GameState, columns: Column[]): boolean {
   if (columns.length !== state.picks.length) return false;
-  return columns.every(
-    (c, i) =>
-      c.categoryId === state.picks[i] &&
-      c.tiles.length === 3 &&
-      c.tiles.every((t, r) => t.points === [200, 400, 600][r] && !t.closed),
+  const tiers = tiersOf(configOf(state));
+  const golden = columns.flatMap((c) => c.tiles).filter((t) => t.golden).length;
+  return (
+    golden <= 1 &&
+    columns.every(
+      (c, i) =>
+        c.categoryId === state.picks[i] &&
+        c.tiles.length === tiers.length &&
+        c.tiles.every((t, r) => t.points === tiers[r] && !t.closed),
+    )
   );
+}
+
+/** Points earned on the active tile by `seat`. */
+function pointsFor(state: GameState, a: ActiveTile, seat: Seat): number {
+  const tile = state.columns[a.col].tiles[a.row];
+  const base = tile.points * (tile.golden ? 2 : 1);
+  return base * (a.double && seat === state.turn ? 2 : 1);
 }
 
 /** Close the active tile and move to the reveal phase. */
 function resolve(
   state: GameState,
   scoredBy: Seat | null,
-  lastPick: { seat: Seat; option: number | null },
+  attempts: ActiveTile['attempts'],
 ): GameState {
   const a = state.active!;
   const tile = state.columns[a.col].tiles[a.row];
-  const gained =
-    scoredBy === null ? 0 : tile.points * (a.double && scoredBy === state.turn ? 2 : 1);
+  const gained = scoredBy === null ? 0 : pointsFor(state, a, scoredBy);
   const scores: [number, number] = [...state.scores];
   if (scoredBy !== null) scores[scoredBy] += gained;
 
@@ -93,11 +122,9 @@ function resolve(
           ...c,
           tiles: c.tiles.map((t, ri) =>
             ri === a.row ? { ...t, closed: true, wonBy: scoredBy } : t,
-          ) as Column['tiles'],
+          ),
         },
   );
-  const picks =
-    a.stage === 'steal' ? [{ seat: state.turn, option: a.wrongPick }, lastPick] : [lastPick];
 
   return {
     ...state,
@@ -107,11 +134,19 @@ function resolve(
     active: null,
     doublePending: false,
     turn: other(state.turn),
-    reveal: { col: a.col, row: a.row, correct: tile.question.answer, scoredBy, gained, picks },
+    reveal: {
+      col: a.col,
+      row: a.row,
+      correct: tile.question.answer,
+      scoredBy,
+      gained,
+      golden: !!tile.golden,
+      picks: attempts,
+    },
   };
 }
 
-/** Wrong answer or timeout by the turn player: hand the tile to the opponent. */
+/** Wrong answer or timeout by the turn player in classic mode: hand the tile to the opponent. */
 function startSteal(state: GameState, wrongPick: number | null, now: number): GameState {
   const a = state.active!;
   return {
@@ -124,14 +159,25 @@ function startSteal(state: GameState, wrongPick: number | null, now: number): Ga
       limit: STEAL_MS,
       hidden: wrongPick === null ? [] : [wrongPick],
       wrongPick,
+      attempts: [...a.attempts, { seat: state.turn, option: wrongPick }],
     },
   };
 }
 
-function wrongOrTimeout(state: GameState, option: number | null, now: number): GameState {
+/** A wrong answer (or a late one, `option` null) from `seat` on the active tile. */
+function wrong(state: GameState, seat: Seat, option: number | null, now: number): GameState {
   const a = state.active!;
   if (a.stage === 'answer') return startSteal(state, option, now);
-  return resolve(state, null, { seat: a.answerer, option });
+  const attempts = [...a.attempts, { seat, option }];
+  if (a.stage === 'steal') return resolve(state, null, attempts);
+  // buzz: lock this player out; the tile ends when both are locked out
+  const locked = [...a.locked, seat];
+  if (locked.length === 2) return resolve(state, null, attempts);
+  return { ...state, active: { ...a, locked, attempts } };
+}
+
+function mayAnswer(a: ActiveTile, seat: Seat): boolean {
+  return a.stage === 'buzz' ? !a.locked.includes(seat) : a.answerer === seat;
 }
 
 /**
@@ -152,7 +198,11 @@ export function reduce(state: GameState, action: Action): GameState {
       if (!state.available.includes(action.categoryId)) return state;
       if (state.picks.includes(action.categoryId)) return state;
       const picks = [...state.picks, action.categoryId];
-      return { ...state, picks, phase: picks.length === totalPicks() ? 'building' : 'categories' };
+      return {
+        ...state,
+        picks,
+        phase: picks.length === totalPicks(state) ? 'building' : 'categories',
+      };
     }
 
     case 'setBoard': {
@@ -164,7 +214,8 @@ export function reduce(state: GameState, action: Action): GameState {
       if (state.phase !== 'board' || action.seat !== state.turn) return state;
       const tile = state.columns[action.col]?.tiles[action.row];
       if (!tile || tile.closed) return state;
-      const cut = state.timeCutOn === action.seat;
+      const buzzer = configOf(state).mode === 'buzzer';
+      const cut = !buzzer && state.timeCutOn === action.seat;
       const limit = cut ? CUT_ANSWER_MS : ANSWER_MS;
       return {
         ...state,
@@ -175,33 +226,40 @@ export function reduce(state: GameState, action: Action): GameState {
         active: {
           col: action.col,
           row: action.row,
-          stage: 'answer',
-          answerer: action.seat,
+          stage: buzzer ? 'buzz' : 'answer',
+          answerer: buzzer ? null : action.seat,
+          locked: [],
           deadline: action.now + limit,
           limit,
           hidden: [],
           wrongPick: null,
           double: state.doublePending,
+          attempts: [],
         },
       };
     }
 
     case 'answer': {
       const a = state.active;
-      if (state.phase !== 'question' || !a || action.seat !== a.answerer) return state;
-      if (action.option < 0 || action.option > 3 || a.hidden.includes(action.option)) return state;
-      if (action.now > a.deadline) return wrongOrTimeout(state, null, action.now);
+      if (state.phase !== 'question' || !a || !mayAnswer(a, action.seat)) return state;
+      if (action.option < 0 || action.option > 3) return state;
+      if (a.stage !== 'buzz' && a.hidden.includes(action.option)) return state;
+      if (action.now > a.deadline) return wrong(state, action.seat, null, action.now);
       const correct = state.columns[a.col].tiles[a.row].question.answer;
       if (action.option === correct) {
-        return resolve(state, action.seat, { seat: action.seat, option: action.option });
+        return resolve(state, action.seat, [
+          ...a.attempts,
+          { seat: action.seat, option: action.option },
+        ]);
       }
-      return wrongOrTimeout(state, action.option, action.now);
+      return wrong(state, action.seat, action.option, action.now);
     }
 
     case 'timeout': {
       const a = state.active;
       if (state.phase !== 'question' || !a || action.now < a.deadline) return state;
-      return wrongOrTimeout(state, null, action.now);
+      if (a.stage === 'buzz') return resolve(state, null, a.attempts);
+      return wrong(state, a.answerer!, null, action.now);
     }
 
     case 'useLifeline': {
@@ -213,12 +271,12 @@ export function reduce(state: GameState, action: Action): GameState {
       // removeTwo: hide two wrong options, keeping one wrong option chosen deterministically.
       const a = state.active!;
       const q = state.columns[a.col].tiles[a.row].question;
-      const wrong = [0, 1, 2, 3].filter((i) => i !== q.answer);
-      const keep = wrong[hash(`${q.id}:${action.now}`) % wrong.length];
+      const wrongOptions = [0, 1, 2, 3].filter((i) => i !== q.answer);
+      const keep = wrongOptions[hash(`${q.id}:${action.now}`) % wrongOptions.length];
       return {
         ...state,
         used,
-        active: { ...a, hidden: wrong.filter((i) => i !== keep) },
+        active: { ...a, hidden: wrongOptions.filter((i) => i !== keep) },
       };
     }
 
@@ -234,7 +292,10 @@ export function reduce(state: GameState, action: Action): GameState {
 
     case 'rematch': {
       if (state.phase !== 'ended') return state;
-      return { ...createGame(state.available, state.names), round: state.round + 1 };
+      return {
+        ...createGame(state.available, state.names, configOf(state)),
+        round: state.round + 1,
+      };
     }
   }
 }

@@ -453,5 +453,45 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Abu_Nuwas",
     "verified": true
+  },
+  {
+    "id": "literature-800-01",
+    "category": "literature",
+    "points": 800,
+    "question": "من مؤلف ديوان «سقط الزند»؟",
+    "options": ["أبو العلاء المعري", "المتنبي", "أبو تمام", "ابن الرومي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Ma'arri",
+    "verified": false
+  },
+  {
+    "id": "literature-800-02",
+    "category": "literature",
+    "points": 800,
+    "question": "من مؤلف كتاب «البيان والتبيين»؟",
+    "options": ["الجاحظ", "ابن قتيبة", "المبرّد", "ابن المقفع"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Jahiz",
+    "verified": false
+  },
+  {
+    "id": "literature-800-03",
+    "category": "literature",
+    "points": 800,
+    "question": "من مؤلف رواية «مدام بوفاري»؟",
+    "options": ["غوستاف فلوبير", "إميل زولا", "ستندال", "أونوريه دي بلزاك"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Madame_Bovary",
+    "verified": false
+  },
+  {
+    "id": "literature-800-04",
+    "category": "literature",
+    "points": 800,
+    "question": "من مؤلف «كتاب الحيوان»؟",
+    "options": ["الجاحظ", "الدميري", "القزويني", "ابن سينا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Kitab_al-Hayawan",
+    "verified": false
   }
 ]

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createGame } from '../src/game';
 import { buildBank } from '../src/content/bank';
 import { seededRandom } from '../src/content/rng';
-import { HostEngine, REVEAL_MS } from '../src/session/host';
+import { BUZZ_WINDOW_MS, HostEngine, REVEAL_MS } from '../src/session/host';
 import type { RawQuestion } from '../src/content/validate';
 
 const cats = ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => ({ id, name: id, icon: '' }));
@@ -60,5 +60,67 @@ describe('host engine', () => {
   it('ignores intents from the wrong seat', () => {
     const host = started();
     expect(host.intent(1, { type: 'openTile', col: 0, row: 0 })).toBe(false);
+  });
+});
+
+describe('buzzer timing on the host', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  it('orders answers by tap time, not arrival time', () => {
+    const bank = buildBank(cats, questions);
+    const host = new HostEngine(
+      createGame(
+        bank.categories.map((c) => c.id),
+        ['A', 'B'],
+        { perPlayer: 3, tiers: 3, mode: 'buzzer' },
+      ),
+      { bank, seen: () => new Set(), now: () => Date.now(), random: seededRandom(3) },
+    );
+    ['a', 'b', 'c', 'd', 'e', 'f'].forEach((id, i) =>
+      host.intent((i % 2) as 0 | 1, { type: 'pickCategory', categoryId: id }),
+    );
+    host.intent(0, { type: 'openTile', col: 0, row: 0 });
+    const correct = host.state.columns[0].tiles[0].question.answer;
+    const t0 = Date.now();
+    // host taps at t0+200 and its answer arrives at once
+    vi.setSystemTime(t0 + 200);
+    host.intent(0, { type: 'answer', option: correct, at: t0 + 200 });
+    // guest tapped earlier (t0+50) but its message arrives 150 ms after the host's tap
+    vi.setSystemTime(t0 + 350);
+    host.intent(1, { type: 'answer', option: correct, at: t0 + 50 });
+    expect(host.state.phase).toBe('question'); // still collecting
+    vi.advanceTimersByTime(BUZZ_WINDOW_MS + 10);
+    expect(host.state.reveal?.scoredBy).toBe(1);
+  });
+
+  it('does not let a tap claim a time after its arrival', () => {
+    const bank = buildBank(cats, questions);
+    const host = new HostEngine(
+      createGame(
+        bank.categories.map((c) => c.id),
+        ['A', 'B'],
+        { perPlayer: 3, tiers: 3, mode: 'buzzer' },
+      ),
+      { bank, seen: () => new Set(), now: () => Date.now(), random: seededRandom(3) },
+    );
+    ['a', 'b', 'c', 'd', 'e', 'f'].forEach((id, i) =>
+      host.intent((i % 2) as 0 | 1, { type: 'pickCategory', categoryId: id }),
+    );
+    host.intent(0, { type: 'openTile', col: 0, row: 0 });
+    const correct = host.state.columns[0].tiles[0].question.answer;
+    const t0 = Date.now();
+    vi.setSystemTime(t0 + 300);
+    // guest arrives first but claims a tap in the future: counted as its arrival time
+    host.intent(1, { type: 'answer', option: (correct + 1) % 4, at: t0 + 9000 });
+    vi.setSystemTime(t0 + 350);
+    host.intent(0, { type: 'answer', option: correct, at: t0 + 350 });
+    vi.advanceTimersByTime(BUZZ_WINDOW_MS + 10);
+    // guest's wrong answer (t0+300) is applied first, then the host's correct one
+    expect(host.state.reveal?.picks).toEqual([
+      { seat: 1, option: (correct + 1) % 4 },
+      { seat: 0, option: correct },
+    ]);
+    expect(host.state.reveal?.scoredBy).toBe(0);
   });
 });

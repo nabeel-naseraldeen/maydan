@@ -215,4 +215,20 @@ describe('online rooms', () => {
     await flush();
     expect(guest.snap.state).toEqual(host.snap.state);
   });
+
+  it('delivers quick reactions to both players, at most one per second', async () => {
+    const { host, guest } = await pair();
+    const seenByHost: string[] = [];
+    const seenByGuest: string[] = [];
+    host.subscribeReactions((r) => seenByHost.push(`${r.seat}${r.emoji}`));
+    guest.subscribeReactions((r) => seenByGuest.push(`${r.seat}${r.emoji}`));
+    expect(guest.react('😂')).toBe(true);
+    expect(guest.react('🔥')).toBe(false); // too soon
+    await flush();
+    expect(seenByGuest).toEqual(['1😂']);
+    expect(seenByHost).toEqual(['1😂']);
+    await vi.advanceTimersByTimeAsync(1001);
+    expect(guest.react('🔥')).toBe(true);
+    expect(guest.react('🍕')).toBe(false); // not one of the six
+  });
 });

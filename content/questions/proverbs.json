@@ -1,0 +1,222 @@
+[
+  {
+    "id": "proverbs-200-01",
+    "category": "proverbs",
+    "points": 200,
+    "question": "أكمل المثل: «الصبر مفتاح ...»",
+    "options": ["الفرج", "النجاح", "الأمل", "الخير"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-200-02",
+    "category": "proverbs",
+    "points": 200,
+    "question": "أكمل المثل: «من جدّ ...»",
+    "options": ["وجد", "نجح", "فاز", "ربح"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-200-03",
+    "category": "proverbs",
+    "points": 200,
+    "question": "أكمل المثل: «الوقت كالسيف إن لم تقطعه ...»",
+    "options": ["قطعك", "سبقك", "تركك", "هزمك"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-200-04",
+    "category": "proverbs",
+    "points": 200,
+    "question": "أكمل المثل: «القرد في عين أمه ...»",
+    "options": ["غزال", "جميل", "قمر", "أسد"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-200-05",
+    "category": "proverbs",
+    "points": 200,
+    "question": "أكمل المثل: «الجار قبل ...»",
+    "options": ["الدار", "الطريق", "الأهل", "الصديق"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-200-06",
+    "category": "proverbs",
+    "points": 200,
+    "question": "أكمل المثل: «عصفور في اليد ولا ...»",
+    "options": ["عشرة على الشجرة", "عشرة في السماء", "عشرة في القفص", "عشرة في البيت"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-400-01",
+    "category": "proverbs",
+    "points": 400,
+    "question": "أكمل المثل: «اتقِ شرّ من ...»",
+    "options": ["أحسنت إليه", "أسأت إليه", "عرفته", "صاحبته"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-400-02",
+    "category": "proverbs",
+    "points": 400,
+    "question": "أكمل المثل: «إن كان الكلام من فضة فالسكوت من ...»",
+    "options": ["ذهب", "ماس", "حرير", "لؤلؤ"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-400-03",
+    "category": "proverbs",
+    "points": 400,
+    "question": "أكمل المثل: «يداك أوكتا وفوك ...»",
+    "options": ["نفخ", "صمت", "تكلم", "أكل"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-400-04",
+    "category": "proverbs",
+    "points": 400,
+    "question": "أكمل المثل: «لكل جواد ...»",
+    "options": ["كبوة", "فارس", "سرج", "ميدان"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-400-05",
+    "category": "proverbs",
+    "points": 400,
+    "question": "أكمل المثل: «رُبّ أخ لك لم ...»",
+    "options": ["تلده أمك", "تعرفه", "تره", "تسمع به"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-400-06",
+    "category": "proverbs",
+    "points": 400,
+    "question": "أكمل المثل: «أعطِ الخبز ...»",
+    "options": ["لخبّازه ولو أكل نصفه", "لجائعه", "لمن يستحقه", "للفقير"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-600-01",
+    "category": "proverbs",
+    "points": 600,
+    "question": "أكمل المثل: «عادت حليمة ...»",
+    "options": ["لعادتها القديمة", "إلى بيتها", "من سفرها", "إلى أهلها"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-600-02",
+    "category": "proverbs",
+    "points": 600,
+    "question": "أكمل المثل: «سبق السيف ...»",
+    "options": ["العذل", "الكلام", "الفارس", "الرمح"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-600-03",
+    "category": "proverbs",
+    "points": 600,
+    "question": "أكمل المثل: «جزاء ...»",
+    "options": ["سنمار", "الإحسان", "المعروف", "الصابرين"],
+    "answer": 0,
+    "source": "https://ar.wikipedia.org/wiki/%D8%AC%D8%B2%D8%A7%D8%A1_%D8%B3%D9%86%D9%85%D8%A7%D8%B1",
+    "verified": false
+  },
+  {
+    "id": "proverbs-600-04",
+    "category": "proverbs",
+    "points": 600,
+    "question": "أكمل المثل: «عند جهينة ...»",
+    "options": ["الخبر اليقين", "الحق المبين", "القول الفصل", "السر الدفين"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-600-05",
+    "category": "proverbs",
+    "points": 600,
+    "question": "أكمل المثل: «رجع بخفّي ...»",
+    "options": ["حنين", "الأمير", "التاجر", "الراعي"],
+    "answer": 0,
+    "source": "https://ar.wikipedia.org/wiki/%D8%B1%D8%AC%D8%B9_%D8%A8%D8%AE%D9%81%D9%8A_%D8%AD%D9%86%D9%8A%D9%86",
+    "verified": false
+  },
+  {
+    "id": "proverbs-600-06",
+    "category": "proverbs",
+    "points": 600,
+    "question": "أكمل المثل: «وافق شنٌّ ...»",
+    "options": ["طبقة", "ليلى", "صاحبه", "قومه"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-800-01",
+    "category": "proverbs",
+    "points": 800,
+    "question": "أكمل المثل: «قطعت جهيزةُ قولَ ...»",
+    "options": ["كل خطيب", "كل شاعر", "كل حكيم", "كل قاضٍ"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-800-02",
+    "category": "proverbs",
+    "points": 800,
+    "question": "أكمل المثل: «إن البُغاث بأرضنا ...»",
+    "options": ["يستنسر", "يطير", "يصيد", "يغرد"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-800-03",
+    "category": "proverbs",
+    "points": 800,
+    "question": "أكمل المثل: «الحديث ذو ...»",
+    "options": ["شجون", "فنون", "عيون", "سنون"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-800-04",
+    "category": "proverbs",
+    "points": 800,
+    "question": "أكمل المثل: «أوردها سعدٌ وسعدٌ ...»",
+    "options": ["مشتمل", "نائم", "غائب", "راكب"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  }
+]

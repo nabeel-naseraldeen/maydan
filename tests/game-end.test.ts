@@ -11,7 +11,7 @@ function playAll(correct: (i: number) => boolean): GameState {
       s = reduce(s, { type: 'openTile', seat: s.turn, col, row, now: T0 });
       s = reduce(s, { type: 'answer', seat: s.turn, option: correct(i) ? 1 : 0, now: T0 });
       if (s.phase === 'question') {
-        s = reduce(s, { type: 'answer', seat: s.active!.answerer, option: 2, now: T0 });
+        s = reduce(s, { type: 'answer', seat: s.active!.answerer!, option: 2, now: T0 });
       }
       s = reduce(s, { type: 'continue' });
       i++;

@@ -1,0 +1,222 @@
+[
+  {
+    "id": "arabic-200-01",
+    "category": "arabic",
+    "points": 200,
+    "question": "كم عدد حروف الهجاء العربية؟",
+    "options": ["28", "26", "29", "30"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Arabic_alphabet",
+    "verified": false
+  },
+  {
+    "id": "arabic-200-02",
+    "category": "arabic",
+    "points": 200,
+    "question": "ما جمع كلمة «كتاب»؟",
+    "options": ["كُتُب", "كتابات", "أكتاب", "كواتب"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D9%83%D8%AA%D8%A7%D8%A8",
+    "verified": false
+  },
+  {
+    "id": "arabic-200-03",
+    "category": "arabic",
+    "points": 200,
+    "question": "ما ضد كلمة «طويل»؟",
+    "options": ["قصير", "عريض", "ضخم", "بعيد"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D8%B7%D9%88%D9%8A%D9%84",
+    "verified": false
+  },
+  {
+    "id": "arabic-200-04",
+    "category": "arabic",
+    "points": 200,
+    "question": "ما مفرد كلمة «أقلام»؟",
+    "options": ["قلم", "قلامة", "قليم", "أقلم"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D9%82%D9%84%D9%85",
+    "verified": false
+  },
+  {
+    "id": "arabic-200-05",
+    "category": "arabic",
+    "points": 200,
+    "question": "بأي لقب تُعرف اللغة العربية؟",
+    "options": ["لغة الضاد", "لغة الظاء", "لغة القاف", "لغة العين"],
+    "answer": 0,
+    "source": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%84%D8%BA%D8%A9_%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "arabic-200-06",
+    "category": "arabic",
+    "points": 200,
+    "question": "ما مؤنث كلمة «أمير»؟",
+    "options": ["أميرة", "أمارة", "مأمورة", "أميرية"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D8%A3%D9%85%D9%8A%D8%B1",
+    "verified": false
+  },
+  {
+    "id": "arabic-400-01",
+    "category": "arabic",
+    "points": 400,
+    "question": "ما معنى كلمة «اليَراع»؟",
+    "options": ["القلم", "السيف", "الحصان", "الكتاب"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D9%8A%D8%B1%D8%A7%D8%B9",
+    "verified": false
+  },
+  {
+    "id": "arabic-400-02",
+    "category": "arabic",
+    "points": 400,
+    "question": "ما معنى كلمة «الهِزَبْر»؟",
+    "options": ["الأسد", "النمر", "الذئب", "الصقر"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D9%87%D8%B2%D8%A8%D8%B1",
+    "verified": false
+  },
+  {
+    "id": "arabic-400-03",
+    "category": "arabic",
+    "points": 400,
+    "question": "أي هذه جمعٌ صحيح لكلمة «بحر»؟",
+    "options": ["بحار", "بحرات", "بحاري", "بحرون"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D8%A8%D8%AD%D8%B1",
+    "verified": false
+  },
+  {
+    "id": "arabic-400-04",
+    "category": "arabic",
+    "points": 400,
+    "question": "ما ضد كلمة «الكرم»؟",
+    "options": ["البخل", "الشجاعة", "الصدق", "الحلم"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D9%83%D8%B1%D9%85",
+    "verified": false
+  },
+  {
+    "id": "arabic-400-05",
+    "category": "arabic",
+    "points": 400,
+    "question": "ما مثنى كلمة «طالب» في حالة الرفع؟",
+    "options": ["طالبان", "طالبين", "طلاب", "طالبون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Arabic_grammar",
+    "verified": false
+  },
+  {
+    "id": "arabic-400-06",
+    "category": "arabic",
+    "points": 400,
+    "question": "ما معنى كلمة «الغيث»؟",
+    "options": ["المطر", "الريح", "الثلج", "البرق"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D8%BA%D9%8A%D8%AB",
+    "verified": false
+  },
+  {
+    "id": "arabic-600-01",
+    "category": "arabic",
+    "points": 600,
+    "question": "ما معنى كلمة «السَّغَب»؟",
+    "options": ["الجوع", "العطش", "التعب", "الخوف"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D8%B3%D8%BA%D8%A8",
+    "verified": false
+  },
+  {
+    "id": "arabic-600-02",
+    "category": "arabic",
+    "points": 600,
+    "question": "ما معنى كلمة «الوَصَب»؟",
+    "options": ["المرض والتعب", "الفرح", "السفر", "الغضب"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D9%88%D8%B5%D8%A8",
+    "verified": false
+  },
+  {
+    "id": "arabic-600-03",
+    "category": "arabic",
+    "points": 600,
+    "question": "ما جمع كلمة «امرأة» من غير لفظها؟",
+    "options": ["نساء", "مرآت", "أمارئ", "مرائر"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D8%A7%D9%85%D8%B1%D8%A3%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "arabic-600-04",
+    "category": "arabic",
+    "points": 600,
+    "question": "ما معنى كلمة «الدَّيْجور»؟",
+    "options": ["الظلام", "النهار", "البحر", "الصحراء"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D8%AF%D9%8A%D8%AC%D9%88%D8%B1",
+    "verified": false
+  },
+  {
+    "id": "arabic-600-05",
+    "category": "arabic",
+    "points": 600,
+    "question": "ما اسم العلم الذي يدرس أوزان الشعر العربي؟",
+    "options": ["العروض", "النحو", "البلاغة", "الصرف"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Arabic_prosody",
+    "verified": false
+  },
+  {
+    "id": "arabic-600-06",
+    "category": "arabic",
+    "points": 600,
+    "question": "من واضع علم العروض؟",
+    "options": ["الخليل بن أحمد الفراهيدي", "سيبويه", "الأصمعي", "ابن جني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Khalil_ibn_Ahmad_al-Farahidi",
+    "verified": false
+  },
+  {
+    "id": "arabic-800-01",
+    "category": "arabic",
+    "points": 800,
+    "question": "كم عدد بحور الشعر العربي المعروفة؟",
+    "options": ["16", "12", "15", "20"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Arabic_prosody",
+    "verified": false
+  },
+  {
+    "id": "arabic-800-02",
+    "category": "arabic",
+    "points": 800,
+    "question": "ما معنى كلمة «العَسْجَد»؟",
+    "options": ["الذهب", "الفضة", "الياقوت", "النحاس"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D8%B9%D8%B3%D8%AC%D8%AF",
+    "verified": false
+  },
+  {
+    "id": "arabic-800-03",
+    "category": "arabic",
+    "points": 800,
+    "question": "ما معنى كلمة «الصِّمْصام»؟",
+    "options": ["السيف القاطع", "الرمح", "الدرع", "الفارس"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D8%B5%D9%85%D8%B5%D8%A7%D9%85",
+    "verified": false
+  },
+  {
+    "id": "arabic-800-04",
+    "category": "arabic",
+    "points": 800,
+    "question": "من صاحب معجم «لسان العرب»؟",
+    "options": ["ابن منظور", "الفيروزآبادي", "الجوهري", "الزبيدي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Lisan_al-Arab",
+    "verified": false
+  }
+]

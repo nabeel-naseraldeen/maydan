@@ -448,5 +448,50 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Arab_League",
     "verified": true
+  },
+  {
+    "id": "history-800-01",
+    "category": "history",
+    "points": 800,
+    "question": "في أي عام نهب الصليبيون القسطنطينية في الحملة الصليبية الرابعة؟",
+    "options": ["1204", "1099", "1187", "1453"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sack_of_Constantinople",
+    "verified": false
+  },
+  {
+    "id": "history-800-02",
+    "category": "history",
+    "points": 800,
+    "question": "ما الاتفاقيات التي أنهت حرب الثلاثين عاماً في أوروبا عام 1648؟",
+    "options": ["صلح وستفاليا", "معاهدة أوترخت", "مؤتمر فيينا", "معاهدة باريس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Peace_of_Westphalia",
+    "verified": false
+  },
+  {
+    "id": "history-800-03",
+    "category": "history",
+    "points": 800,
+    "question": "من مؤسس الدولة الصفوية في إيران عام 1501؟",
+    "options": ["إسماعيل الأول", "عباس الأول", "نادر شاه", "طهماسب الأول"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ismail_I",
+    "verified": false
+  },
+  {
+    "id": "history-800-04",
+    "category": "history",
+    "points": 800,
+    "question": "من آخر حكام غرناطة المسلمين؟",
+    "options": [
+      "أبو عبد الله محمد الثاني عشر",
+      "عبد الرحمن الثالث",
+      "يوسف بن تاشفين",
+      "المعتمد بن عباد"
+    ],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Muhammad_XII_of_Granada",
+    "verified": false
   }
 ]

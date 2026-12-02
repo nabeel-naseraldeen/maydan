@@ -1,0 +1,222 @@
+[
+  {
+    "id": "football-200-01",
+    "category": "football",
+    "points": 200,
+    "question": "من اللاعب البرازيلي الفائز بثلاث كؤوس عالم والملقب بـ«الجوهرة السوداء»؟",
+    "options": ["بيليه", "غارينشا", "زيكو", "رونالدو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Pel%C3%A9",
+    "verified": false
+  },
+  {
+    "id": "football-200-02",
+    "category": "football",
+    "points": 200,
+    "question": "في أي عام أقيمت أول كأس عالم لكرة القدم؟",
+    "options": ["1930", "1950", "1904", "1924"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-200-03",
+    "category": "football",
+    "points": 200,
+    "question": "من سجّل هدف «يد الله» الشهير عام 1986؟",
+    "options": ["دييغو مارادونا", "بيليه", "ليونيل ميسي", "غاري لينيكر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hand_of_God_goal",
+    "verified": false
+  },
+  {
+    "id": "football-200-04",
+    "category": "football",
+    "points": 200,
+    "question": "أي منتخب فاز بكأس العالم 2022 في قطر؟",
+    "options": ["الأرجنتين", "فرنسا", "كرواتيا", "المغرب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
+    "verified": false
+  },
+  {
+    "id": "football-200-05",
+    "category": "football",
+    "points": 200,
+    "question": "من صاحب النطحة الشهيرة في نهائي كأس العالم 2006؟",
+    "options": ["زين الدين زيدان", "ماركو ماتيراتزي", "تييري هنري", "فابيو كانافارو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Zinedine_Zidane",
+    "verified": false
+  },
+  {
+    "id": "football-200-06",
+    "category": "football",
+    "points": 200,
+    "question": "أي دولة استضافت أول كأس عالم في أفريقيا عام 2010؟",
+    "options": ["جنوب أفريقيا", "مصر", "المغرب", "نيجيريا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-400-01",
+    "category": "football",
+    "points": 400,
+    "question": "أي منتخب عربي فاز على الأرجنتين في كأس العالم 2022؟",
+    "options": ["السعودية", "المغرب", "تونس", "قطر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-400-02",
+    "category": "football",
+    "points": 400,
+    "question": "أي منتخب فاز بأول بطولة لكأس أمم أفريقيا عام 1957؟",
+    "options": ["مصر", "السودان", "إثيوبيا", "غانا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1957_African_Cup_of_Nations",
+    "verified": false
+  },
+  {
+    "id": "football-400-03",
+    "category": "football",
+    "points": 400,
+    "question": "من اللاعب الذي سجّل 13 هدفاً في كأس العالم 1958؟",
+    "options": ["جوست فونتين", "بيليه", "فيرنك بوشكاش", "غيرد مولر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Just_Fontaine",
+    "verified": false
+  },
+  {
+    "id": "football-400-04",
+    "category": "football",
+    "points": 400,
+    "question": "أي منتخب فاز بكأس العالم 1998 على أرضه؟",
+    "options": ["فرنسا", "البرازيل", "إيطاليا", "ألمانيا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-400-05",
+    "category": "football",
+    "points": 400,
+    "question": "أي منتخب عربي كان أول من تصدّر مجموعته وبلغ دور الـ16 في كأس العالم عام 1986؟",
+    "options": ["المغرب", "الجزائر", "العراق", "تونس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Morocco_national_football_team",
+    "verified": false
+  },
+  {
+    "id": "football-400-06",
+    "category": "football",
+    "points": 400,
+    "question": "في أي مدينة أُقيم نهائي كأس العالم 2022؟",
+    "options": ["لوسيل", "الدوحة", "الريان", "الخور"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
+    "verified": false
+  },
+  {
+    "id": "football-600-01",
+    "category": "football",
+    "points": 600,
+    "question": "أي منتخب فاز بأول كأس أمم آسيا عام 1956؟",
+    "options": ["كوريا الجنوبية", "إيران", "اليابان", "إسرائيل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1956_AFC_Asian_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-600-02",
+    "category": "football",
+    "points": 600,
+    "question": "أي منتخب فاز بكأس العرب 2021 في قطر؟",
+    "options": ["الجزائر", "تونس", "قطر", "مصر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2021_FIFA_Arab_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-600-03",
+    "category": "football",
+    "points": 600,
+    "question": "من حارس المرمى الوحيد الفائز بالكرة الذهبية (عام 1963)؟",
+    "options": ["ليف ياشين", "دينو زوف", "غوردون بانكس", "سيب ماير"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Lev_Yashin",
+    "verified": false
+  },
+  {
+    "id": "football-600-04",
+    "category": "football",
+    "points": 600,
+    "question": "أي نادٍ فاز بأول نسخة من كأس أوروبا للأندية البطلة عام 1956؟",
+    "options": ["ريال مدريد", "ستاد ريمس", "ميلان", "بنفيكا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1956_European_Cup_final",
+    "verified": false
+  },
+  {
+    "id": "football-600-05",
+    "category": "football",
+    "points": 600,
+    "question": "أي منتخب خسر المباراة الحاسمة لكأس العالم 1950 أمام الأوروغواي فيما عُرف بـ«ماراكانازو»؟",
+    "options": ["البرازيل", "الأرجنتين", "إيطاليا", "السويد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Maracanazo",
+    "verified": false
+  },
+  {
+    "id": "football-600-06",
+    "category": "football",
+    "points": 600,
+    "question": "من اللاعب الجزائري الذي سجل هدف الفوز على ألمانيا الغربية في كأس العالم 1982؟",
+    "options": ["لخضر بلومي", "رابح ماجر", "صالح عصاد", "مصطفى دحلب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Lakhdar_Belloumi",
+    "verified": false
+  },
+  {
+    "id": "football-800-01",
+    "category": "football",
+    "points": 800,
+    "question": "أي منتخب فاز ببطولة أمم أوروبا 2004 مفاجأةً؟",
+    "options": ["اليونان", "البرتغال", "التشيك", "الدنمارك"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/UEFA_Euro_2004",
+    "verified": false
+  },
+  {
+    "id": "football-800-02",
+    "category": "football",
+    "points": 800,
+    "question": "في أي كأس عالم فازت الكاميرون على الأرجنتين في مباراة الافتتاح؟",
+    "options": ["1990", "1994", "1982", "1998"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1990_FIFA_World_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-800-03",
+    "category": "football",
+    "points": 800,
+    "question": "من مدرب منتخب ألمانيا الغربية الفائز بكأس العالم 1974؟",
+    "options": ["هيلموت شون", "سيب هيربرغر", "فرانز بكنباور", "يوب ديرفال"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Helmut_Sch%C3%B6n",
+    "verified": false
+  },
+  {
+    "id": "football-800-04",
+    "category": "football",
+    "points": 800,
+    "question": "على أي ملعب أُقيمت المباراة الحاسمة لكأس العالم 1950؟",
+    "options": ["ماراكانا", "سنتيناريو", "ويمبلي", "أزتيكا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium",
+    "verified": false
+  }
+]

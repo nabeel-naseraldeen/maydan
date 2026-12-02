@@ -4,11 +4,11 @@
  */
 import { checkContent, type RawQuestion } from '../src/content/validate';
 import { readContentDir } from './content-files';
-import { mapIds } from './map-ids';
+import { flagIds, mapIds } from './map-ids';
 
 const dir = process.argv[2] ?? 'content';
 const { categories, files } = readContentDir(dir);
-const errors = checkContent(categories, files, mapIds());
+const errors = checkContent(categories, files, mapIds(), flagIds());
 
 if (errors.length > 0) {
   console.error(`Content check failed (${errors.length} problem(s)):`);
@@ -19,7 +19,7 @@ if (errors.length > 0) {
 const all = files.flatMap((f) => f.data as RawQuestion[]);
 console.log(`Content OK: ${all.length} questions in ${files.length} file(s).`);
 for (const c of categories) {
-  const tiers = [200, 400, 600].map((p) => {
+  const tiers = [200, 400, 600, 800].map((p) => {
     const qs = all.filter((q) => q.category === c.id && q.points === p);
     return `${p}: ${qs.filter((q) => q.verified).length}/${qs.length}`;
   });

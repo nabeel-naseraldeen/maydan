@@ -1,4 +1,4 @@
-import { reduce, type Action, type GameState, type Seat } from '../game';
+import { configOf, reduce, type Action, type GameState, type Seat } from '../game';
 import type { Bank } from '../content/bank';
 import { fillBoard } from '../content/select';
 import { seededRandom } from '../content/rng';
@@ -7,12 +7,17 @@ import { seededRandom } from '../content/rng';
 export type Intent =
   | { type: 'pickCategory'; categoryId: string }
   | { type: 'openTile'; col: number; row: number }
-  | { type: 'answer'; option: number }
+  /** `at`: when the player tapped, on the host's clock (used to order buzzer answers). */
+  | { type: 'answer'; option: number; at?: number }
   | { type: 'useLifeline'; kind: 'removeTwo' | 'double' | 'timeCut' }
   | { type: 'rematch' }
   | { type: 'setName'; name: string };
 
 export const REVEAL_MS = 3500;
+/** Buzzer mode: answers arriving within this window of the first are ordered by tap time. */
+export const BUZZ_WINDOW_MS = 400;
+/** A tap time may not claim to be earlier than this before its arrival. */
+export const MAX_TAP_LEAD_MS = 2000;
 
 export interface HostOptions {
   bank: Bank;
@@ -31,6 +36,8 @@ export class HostEngine {
   private listeners = new Set<(s: GameState) => void>();
   private readonly now: () => number;
   private readonly random: () => number;
+  private buzz: { seat: Seat; option: number; at: number; now: number }[] = [];
+  private buzzTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
     public state: GameState,
@@ -57,6 +64,10 @@ export class HostEngine {
         action = { type: 'openTile', seat, col: intent.col, row: intent.row, now };
         break;
       case 'answer':
+        if (this.state.active?.stage === 'buzz') {
+          this.queueBuzz(seat, intent.option, intent.at ?? now, now);
+          return true;
+        }
         action = { type: 'answer', seat, option: intent.option, now };
         break;
       case 'useLifeline':
@@ -72,6 +83,23 @@ export class HostEngine {
         return false;
     }
     return this.apply(action);
+  }
+
+  /**
+   * Buzzer answers are held briefly and applied in the order they were tapped, so a guest's
+   * network delay does not decide who was first.
+   */
+  private queueBuzz(seat: Seat, option: number, at: number, now: number) {
+    const tapped = Math.min(now, Math.max(at, now - MAX_TAP_LEAD_MS));
+    this.buzz.push({ seat, option, at: tapped, now });
+    if (this.buzzTimer) return;
+    this.buzzTimer = setTimeout(() => {
+      this.buzzTimer = null;
+      const answers = this.buzz.sort((x, y) => x.at - y.at);
+      this.buzz = [];
+      for (const a of answers)
+        this.apply({ type: 'answer', seat: a.seat, option: a.option, now: a.now });
+    }, BUZZ_WINDOW_MS);
   }
 
   /** Replace the state wholesale (e.g. resuming from a snapshot). */
@@ -90,6 +118,7 @@ export class HostEngine {
 
   dispose(): void {
     if (this.timer) clearTimeout(this.timer);
+    if (this.buzzTimer) clearTimeout(this.buzzTimer);
     this.timer = null;
     this.listeners.clear();
   }
@@ -106,7 +135,13 @@ export class HostEngine {
     for (const fn of this.listeners) fn(s);
 
     if (s.phase === 'building') {
-      const columns = fillBoard(this.opts.bank, s.picks, this.opts.seen(), this.random);
+      const columns = fillBoard(
+        this.opts.bank,
+        s.picks,
+        this.opts.seen(),
+        this.random,
+        configOf(s).tiers,
+      );
       this.apply({ type: 'setBoard', columns });
     } else if (s.phase === 'question' && s.active) {
       const deadline = s.active.deadline;

@@ -448,5 +448,45 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Kimchi",
     "verified": true
+  },
+  {
+    "id": "food-800-01",
+    "category": "food",
+    "points": 800,
+    "question": "من أي سمك يُستخرج الكافيار الأصلي؟",
+    "options": ["سمك الحفش", "السلمون", "التونة", "القد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Caviar",
+    "verified": false
+  },
+  {
+    "id": "food-800-02",
+    "category": "food",
+    "points": 800,
+    "question": "ما نوع الأرز الإيطالي الشهير المستخدم في الريزوتو؟",
+    "options": ["أربوريو", "بسمتي", "الياسمين", "أرز المصري"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Arborio_rice",
+    "verified": false
+  },
+  {
+    "id": "food-800-03",
+    "category": "food",
+    "points": 800,
+    "question": "ما المادة التي تمنح الفلفل الحار حرارته؟",
+    "options": ["الكابسيسين", "الكافيين", "الكيرسيتين", "الليكوبين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Capsaicin",
+    "verified": false
+  },
+  {
+    "id": "food-800-04",
+    "category": "food",
+    "points": 800,
+    "question": "من أي لغة جاءت كلمة «شاورما»؟",
+    "options": ["التركية", "الفارسية", "اليونانية", "الكردية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Shawarma",
+    "verified": false
   }
 ]

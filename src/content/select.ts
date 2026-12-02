@@ -15,6 +15,7 @@ export function shuffleOptions(q: RawQuestion, rand: () => number): Question {
     options: order.map((i) => q.options[i]) as Question['options'],
     answer: order.indexOf(q.answer),
     ...(q.map ? { map: q.map } : {}),
+    ...(q.flag ? { flag: q.flag } : {}),
   };
 }
 
@@ -39,9 +40,17 @@ export function fillBoard(
   picks: string[],
   seen: ReadonlySet<string>,
   rand: () => number,
+  tiers = 3,
 ): Column[] {
-  return buildBoard(picks, (categoryId: string, points: Points) => {
-    const pool = bank.questions.filter((q) => q.category === categoryId && q.points === points);
-    return shuffleOptions(chooseQuestion(pool, seen, rand), rand);
-  });
+  // one hidden golden tile per board
+  const golden = { col: Math.floor(rand() * picks.length), row: Math.floor(rand() * tiers) };
+  return buildBoard(
+    picks,
+    (categoryId: string, points: Points) => {
+      const pool = bank.questions.filter((q) => q.category === categoryId && q.points === points);
+      return shuffleOptions(chooseQuestion(pool, seen, rand), rand);
+    },
+    tiers,
+    golden,
+  );
 }

@@ -448,5 +448,45 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Strait_of_Messina",
     "verified": true
+  },
+  {
+    "id": "geography-800-01",
+    "category": "geography",
+    "points": 800,
+    "question": "ما أعمق نقطة معروفة في محيطات العالم؟",
+    "options": ["خندق ماريانا", "خندق بورتوريكو", "خندق تونغا", "خندق جاوة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mariana_Trench",
+    "verified": false
+  },
+  {
+    "id": "geography-800-02",
+    "category": "geography",
+    "points": 800,
+    "question": "ما أكبر دولة في أفريقيا مساحةً؟",
+    "options": ["الجزائر", "الكونغو الديمقراطية", "السودان", "ليبيا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Algeria",
+    "verified": false
+  },
+  {
+    "id": "geography-800-03",
+    "category": "geography",
+    "points": 800,
+    "question": "ما أعلى شلال في العالم؟",
+    "options": ["شلال أنجل", "شلالات نياغارا", "شلالات فيكتوريا", "شلالات إيغواسو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Angel_Falls",
+    "verified": false
+  },
+  {
+    "id": "geography-800-04",
+    "category": "geography",
+    "points": 800,
+    "question": "ما أطول نهر في أمريكا الجنوبية؟",
+    "options": ["الأمازون", "بارانا", "أورينوكو", "ماغدالينا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Amazon_River",
+    "verified": false
   }
 ]

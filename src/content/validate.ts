@@ -5,14 +5,18 @@ import type { Category } from '../game/types';
 export interface RawQuestion {
   id: string;
   category: string;
-  points: 200 | 400 | 600;
+  points: 200 | 400 | 600 | 800;
   question: string;
   options: string[];
   answer: number;
-  source: string;
+  /** Required unless `reasoning` is true. */
+  source?: string;
   verified: boolean;
   note?: string;
   map?: string;
+  flag?: string;
+  /** Riddles and maths/logic: the answer follows from reasoning alone, no source needed. */
+  reasoning?: boolean;
 }
 
 export interface ContentFile {
@@ -41,6 +45,7 @@ export function checkContent(
   categories: Category[],
   files: ContentFile[],
   mapIds?: ReadonlySet<string>,
+  flagIds?: ReadonlySet<string>,
 ): string[] {
   const errors: string[] = [];
   const catIds = new Set(categories.map((c) => c.id));
@@ -70,6 +75,9 @@ export function checkContent(
       }
       if (typeof q.map === 'string' && mapIds && !mapIds.has(q.map)) {
         errors.push(`${where}: map id "${q.map}" is not a country in the map data`);
+      }
+      if (typeof q.flag === 'string' && flagIds && !flagIds.has(q.flag)) {
+        errors.push(`${where}: flag "${q.flag}" has no flag artwork`);
       }
       if (Array.isArray(q.options)) {
         const normalized = q.options.map((o) => (typeof o === 'string' ? norm(o) : o));

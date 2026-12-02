@@ -1,13 +1,29 @@
 /** Seat 0 is the room creator (host), seat 1 the guest. */
 export type Seat = 0 | 1;
 
-export type Points = 200 | 400 | 600;
+export type Points = 200 | 400 | 600 | 800;
+/** All point levels, easiest first. A match uses the first `config.tiers` of them. */
+export const ALL_TIERS: readonly Points[] = [200, 400, 600, 800];
+/** Levels of a standard match (200-600). */
 export const TIERS: readonly Points[] = [200, 400, 600];
 
 export const ANSWER_MS = 30_000;
 export const CUT_ANSWER_MS = 15_000;
 export const STEAL_MS = 15_000;
+/** Default number of categories each player picks. */
 export const CATEGORIES_PER_PLAYER = 3;
+
+export type GameMode = 'classic' | 'buzzer';
+
+export interface GameConfig {
+  /** Categories each player picks: 2 (short), 3 (normal) or 4 (long). */
+  perPlayer: 2 | 3 | 4;
+  /** Number of levels: 3 (200-600) or 4 (200-800). */
+  tiers: 3 | 4;
+  mode: GameMode;
+}
+
+export const DEFAULT_CONFIG: GameConfig = { perPlayer: 3, tiers: 3, mode: 'classic' };
 
 /** A question as it is placed on a board (options already in display order). */
 export interface Question {
@@ -20,6 +36,8 @@ export interface Question {
   answer: number;
   /** ISO 3166-1 numeric id of a country to highlight on a map, for map questions. */
   map?: string;
+  /** ISO 3166-1 alpha-2 code of a flag to show, for flag questions. */
+  flag?: string;
 }
 
 export interface Category {
@@ -34,11 +52,14 @@ export interface Tile {
   closed: boolean;
   /** Who scored this tile once closed (null = nobody). */
   wonBy: Seat | null;
+  /** Hidden bonus tile worth double; shown once opened. */
+  golden?: boolean;
 }
 
 export interface Column {
   categoryId: string;
-  tiles: [Tile, Tile, Tile];
+  /** One tile per level in use, easiest first. */
+  tiles: Tile[];
 }
 
 export interface Lifelines {
@@ -51,9 +72,12 @@ export type LifelineKind = keyof Lifelines;
 export interface ActiveTile {
   col: number;
   row: number;
-  stage: 'answer' | 'steal';
-  /** Seat allowed to answer in the current stage. */
-  answerer: Seat;
+  /** answer/steal: classic mode. buzz: buzzer mode, either unlocked player may answer. */
+  stage: 'answer' | 'steal' | 'buzz';
+  /** Seat allowed to answer in the current stage (null during a buzz). */
+  answerer: Seat | null;
+  /** Buzzer mode: seats that answered wrongly and may not answer again. */
+  locked: Seat[];
   /** Host-clock epoch ms after which the current stage times out. */
   deadline: number;
   /** Time limit of the current stage in ms (for the countdown bar). */
@@ -64,6 +88,8 @@ export interface ActiveTile {
   wrongPick: number | null;
   /** Double points declared for this tile. */
   double: boolean;
+  /** Answers given so far on this tile, in order. */
+  attempts: { seat: Seat; option: number | null }[];
 }
 
 export interface Reveal {
@@ -73,7 +99,9 @@ export interface Reveal {
   /** Seat that scored, or null. */
   scoredBy: Seat | null;
   gained: number;
-  /** Picks made: by the turn player and, if any, the stealer. */
+  /** The tile was the golden tile. */
+  golden: boolean;
+  /** Answers given on the tile, in order. */
   picks: { seat: Seat; option: number | null }[];
 }
 
@@ -81,6 +109,8 @@ export type Phase = 'categories' | 'building' | 'board' | 'question' | 'reveal' 
 
 export interface GameState {
   phase: Phase;
+  /** Match settings; missing in rooms saved by older versions (treated as DEFAULT_CONFIG). */
+  config?: GameConfig;
   names: [string, string];
   /** Categories offered for selection (ids). */
   available: string[];

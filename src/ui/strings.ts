@@ -14,7 +14,21 @@ export const t = {
   start: 'ابدأ',
   noCategories:
     'لا توجد فئات كافية من الأسئلة المراجَعة بعد. يجب أن تحتوي كل فئة على ثلاثة أسئلة مراجَعة على الأقل في كل مستوى.',
-  needCategories: (n: string) => `نحتاج إلى ${n} فئات على الأقل لبدء المباراة.`,
+  needCategories: (n: string) =>
+    `لا تكفي الفئات المتاحة لهذه الإعدادات: نحتاج إلى ${n} فئات. اختر مباراة أقصر أو مستويات أقل.`,
+  matchLength: 'طول المباراة',
+  lengthShort: 'قصيرة',
+  lengthNormal: 'عادية',
+  lengthLong: 'طويلة',
+  lengthHint: (per: string, tiles: string) => `${per} فئات لكل لاعب، ${tiles} سؤالاً`,
+  levels: 'المستويات',
+  levelsTo: (max: string) => `حتى ${max}`,
+  mode: 'نمط اللعب',
+  modeClassic: 'كلاسيكي',
+  modeBuzzer: 'سرعة',
+  modeClassicHint: 'يجيب صاحب الدور، ولخصمه فرصة سرقة إن أخطأ.',
+  modeBuzzerHint: 'يجيب اللاعبان معاً، وأول إجابة صحيحة تفوز. الخطأ يُقصي صاحبه من السؤال.',
+  reactions: 'تفاعلات سريعة',
 
   // categories
   pickTitle: 'اختيار الفئات',
@@ -37,6 +51,9 @@ export const t = {
   nobody: 'لم يحصل أحد على النقاط',
   correctWas: 'الإجابة الصحيحة',
   doubleActive: 'النقاط مضاعفة لهذا السؤال',
+  goldenTile: '✨ سؤال ذهبي! نقاطه مضاعفة',
+  buzzOpen: 'سؤال سرعة: أول إجابة صحيحة تفوز',
+  buzzLocked: (name: string) => `أخطأ ${name}، الفرصة للآخر`,
   timeCutActive: 'الوقت مقلَّص لهذا السؤال',
 
   // lifelines

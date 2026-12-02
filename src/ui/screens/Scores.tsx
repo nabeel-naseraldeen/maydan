@@ -17,6 +17,11 @@ function ScoreCard({ state, seat, view }: { state: GameState; seat: Seat; view: 
       class={`score p${seat} ${onTurn ? 'on-turn' : ''}`}
       aria-current={onTurn ? 'true' : undefined}
     >
+      {view.reactions?.shown[seat] && (
+        <span key={view.reactions.shown[seat]!.id} class="reaction-bubble" aria-live="polite">
+          {view.reactions.shown[seat]!.emoji}
+        </span>
+      )}
       <div class="name">
         <span class="dot" />
         {seatName(state, seat)}

@@ -1,6 +1,7 @@
 /**
- * Confirms every question's Wikipedia source page exists (follows redirects).
- * Needs internet access to en.wikipedia.org; runs in GitHub Actions (sources.yml).
+ * Confirms every question's source page exists (follows redirects). Supports pages on any
+ * Wikimedia wiki (Wikipedia, Wiktionary, Wikiquote) in any language.
+ * Needs internet access; runs in GitHub Actions (sources.yml).
  * Usage: npm run check:sources
  */
 import type { RawQuestion } from '../src/content/validate';
@@ -8,50 +9,66 @@ import { readContentDir } from './content-files';
 
 const { files } = readContentDir(process.argv[2] ?? 'content');
 const questions = files.flatMap((f) => f.data as RawQuestion[]);
-const byTitle = new Map<string, string[]>();
+const WIKI = /^https:\/\/([a-z-]+\.(?:wikipedia|wiktionary|wikiquote)\.org)\/wiki\/(.+)$/;
+
+/** host -> title -> question ids */
+const byHost = new Map<string, Map<string, string[]>>();
 const other: string[] = [];
+let reasoning = 0;
 for (const q of questions) {
-  const m = /^https:\/\/en\.wikipedia\.org\/wiki\/(.+)$/.exec(q.source);
+  if (!q.source) {
+    if (q.reasoning) reasoning++;
+    continue;
+  }
+  const m = WIKI.exec(q.source);
   if (!m) {
     other.push(`${q.id}: ${q.source}`);
     continue;
   }
-  const title = decodeURIComponent(m[1]).replace(/_/g, ' ');
-  byTitle.set(title, [...(byTitle.get(title) ?? []), q.id]);
+  const title = decodeURIComponent(m[2]).replace(/_/g, ' ');
+  const titles = byHost.get(m[1]) ?? new Map<string, string[]>();
+  titles.set(title, [...(titles.get(title) ?? []), q.id]);
+  byHost.set(m[1], titles);
 }
 
-const titles = [...byTitle.keys()];
 const missing: string[] = [];
-for (let i = 0; i < titles.length; i += 50) {
-  const batch = titles.slice(i, i + 50);
-  const url =
-    'https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&titles=' +
-    encodeURIComponent(batch.join('|'));
-  const res = await fetch(url, { headers: { 'User-Agent': 'maydan-content-check/1.0' } });
-  if (!res.ok) throw new Error(`Wikipedia API returned ${res.status}`);
-  const data = (await res.json()) as {
-    query: {
-      pages: { title: string; missing?: boolean; invalid?: boolean }[];
-      normalized?: { from: string; to: string }[];
-      redirects?: { from: string; to: string }[];
+let checked = 0;
+for (const [host, titles] of byHost) {
+  const list = [...titles.keys()];
+  for (let i = 0; i < list.length; i += 50) {
+    const batch = list.slice(i, i + 50);
+    const url =
+      `https://${host}/w/api.php?action=query&format=json&formatversion=2&redirects=1&titles=` +
+      encodeURIComponent(batch.join('|'));
+    const res = await fetch(url, { headers: { 'User-Agent': 'maydan-content-check/1.0' } });
+    if (!res.ok) throw new Error(`${host} API returned ${res.status}`);
+    const data = (await res.json()) as {
+      query: {
+        pages: { title: string; missing?: boolean; invalid?: boolean }[];
+        normalized?: { from: string; to: string }[];
+        redirects?: { from: string; to: string }[];
+      };
     };
-  };
-  for (const r of data.query.redirects ?? []) console.log(`redirect: ${r.from} -> ${r.to}`);
-  const back = new Map<string, string>();
-  for (const r of [...(data.query.normalized ?? []), ...(data.query.redirects ?? [])]) {
-    back.set(r.to, back.get(r.from) ?? r.from);
-  }
-  for (const p of data.query.pages) {
-    if (p.missing || p.invalid) {
-      const original = back.get(p.title) ?? p.title;
-      missing.push(`${original} (used by ${(byTitle.get(original) ?? ['?']).join(', ')})`);
+    const back = new Map<string, string>();
+    for (const r of [...(data.query.normalized ?? []), ...(data.query.redirects ?? [])]) {
+      back.set(r.to, back.get(r.from) ?? r.from);
     }
+    for (const p of data.query.pages) {
+      if (p.missing || p.invalid) {
+        const original = back.get(p.title) ?? p.title;
+        missing.push(
+          `${host}: ${original} (used by ${(titles.get(original) ?? ['?']).join(', ')})`,
+        );
+      }
+    }
+    checked += batch.length;
   }
 }
 
-if (other.length) console.log(`Non-Wikipedia sources (not checked):\n  ${other.join('\n  ')}`);
+if (other.length) console.log(`Non-wiki sources (not checked):\n  ${other.join('\n  ')}`);
+console.log(`Reasoning questions without a source: ${reasoning}`);
 if (missing.length) {
   console.error(`Missing source pages (${missing.length}):\n  ${missing.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`All ${titles.length} Wikipedia source pages exist.`);
+console.log(`All ${checked} source pages exist (${[...byHost.keys()].join(', ')}).`);

@@ -1,0 +1,222 @@
+[
+  {
+    "id": "space-200-01",
+    "category": "space",
+    "points": 200,
+    "question": "ما اسم المجرة التي تقع فيها الأرض؟",
+    "options": ["درب التبانة", "أندروميدا", "المثلث", "ماجلان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Milky_Way",
+    "verified": false
+  },
+  {
+    "id": "space-200-02",
+    "category": "space",
+    "points": 200,
+    "question": "ما أشد كواكب المجموعة الشمسية حرارة على سطحه؟",
+    "options": ["الزهرة", "عطارد", "المريخ", "المشتري"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Venus",
+    "verified": false
+  },
+  {
+    "id": "space-200-03",
+    "category": "space",
+    "points": 200,
+    "question": "كم كوكباً في المجموعة الشمسية؟",
+    "options": ["8", "9", "7", "10"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Solar_System",
+    "verified": false
+  },
+  {
+    "id": "space-200-04",
+    "category": "space",
+    "points": 200,
+    "question": "ما أبعد كواكب المجموعة الشمسية عن الشمس؟",
+    "options": ["نبتون", "أورانوس", "زحل", "بلوتو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Neptune",
+    "verified": false
+  },
+  {
+    "id": "space-200-05",
+    "category": "space",
+    "points": 200,
+    "question": "ما الوحدة المستخدمة لقياس المسافات بين النجوم وتعادل ما يقطعه الضوء في سنة؟",
+    "options": ["السنة الضوئية", "الكيلومتر", "الميل البحري", "الوحدة الفلكية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Light-year",
+    "verified": false
+  },
+  {
+    "id": "space-200-06",
+    "category": "space",
+    "points": 200,
+    "question": "ما الكوكب الذي يُسمى «الكوكب الأزرق»؟",
+    "options": ["الأرض", "نبتون", "أورانوس", "الزهرة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Earth",
+    "verified": false
+  },
+  {
+    "id": "space-400-01",
+    "category": "space",
+    "points": 400,
+    "question": "من أول رائد فضاء عربي (1985)؟",
+    "options": ["سلطان بن سلمان", "محمد فارس", "هزاع المنصوري", "فاروق الباز"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sultan_bin_Salman_Al_Saud",
+    "verified": false
+  },
+  {
+    "id": "space-400-02",
+    "category": "space",
+    "points": 400,
+    "question": "على أي كوكب يقع «أوليمبوس مونس» أكبر بركان معروف في المجموعة الشمسية؟",
+    "options": ["المريخ", "الزهرة", "الأرض", "عطارد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Olympus_Mons",
+    "verified": false
+  },
+  {
+    "id": "space-400-03",
+    "category": "space",
+    "points": 400,
+    "question": "كم قمراً للمريخ؟",
+    "options": ["2", "1", "0", "4"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Moons_of_Mars",
+    "verified": false
+  },
+  {
+    "id": "space-400-04",
+    "category": "space",
+    "points": 400,
+    "question": "ما أكبر أقمار زحل؟",
+    "options": ["تيتان", "إنسيلادوس", "ميماس", "ريا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Titan_(moon)",
+    "verified": false
+  },
+  {
+    "id": "space-400-05",
+    "category": "space",
+    "points": 400,
+    "question": "في أي عام أُطلق تلسكوب هابل الفضائي؟",
+    "options": ["1990", "1980", "2000", "1969"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+    "verified": false
+  },
+  {
+    "id": "space-400-06",
+    "category": "space",
+    "points": 400,
+    "question": "ما المذنب الشهير الذي يُرى من الأرض كل 75 إلى 79 سنة تقريباً؟",
+    "options": ["مذنب هالي", "مذنب هيل-بوب", "مذنب شوميكر-ليفي", "مذنب إنكي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Halley's_Comet",
+    "verified": false
+  },
+  {
+    "id": "space-600-01",
+    "category": "space",
+    "points": 600,
+    "question": "ما الجرم الذي أُعيد تصنيفه كوكباً قزماً عام 2006؟",
+    "options": ["بلوتو", "سيريس", "إيريس", "تيتان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Pluto",
+    "verified": false
+  },
+  {
+    "id": "space-600-02",
+    "category": "space",
+    "points": 600,
+    "question": "ما المركبة التي تُعد أبعد جسم صنعه الإنسان عن الأرض؟",
+    "options": ["فوييجر 1", "فوييجر 2", "نيو هورايزنز", "بايونير 10"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Voyager_1",
+    "verified": false
+  },
+  {
+    "id": "space-600-03",
+    "category": "space",
+    "points": 600,
+    "question": "ما الطبقة الخارجية من جو الشمس التي تظهر أثناء الكسوف الكلي؟",
+    "options": ["الإكليل (الهالة)", "الغلاف الضوئي", "اللب", "المنطقة الإشعاعية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Stellar_corona",
+    "verified": false
+  },
+  {
+    "id": "space-600-04",
+    "category": "space",
+    "points": 600,
+    "question": "أي كوكب يدور حول نفسه بعكس اتجاه دوران الأرض؟",
+    "options": ["الزهرة", "المريخ", "المشتري", "عطارد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Venus",
+    "verified": false
+  },
+  {
+    "id": "space-600-05",
+    "category": "space",
+    "points": 600,
+    "question": "ما اسم المسبار الإماراتي الذي دخل مدار المريخ عام 2021؟",
+    "options": ["مسبار الأمل", "خليفة سات", "راشد", "نور"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Emirates_Mars_Mission",
+    "verified": false
+  },
+  {
+    "id": "space-600-06",
+    "category": "space",
+    "points": 600,
+    "question": "ما أقرب نجم إلى الشمس؟",
+    "options": ["بروكسيما قنطورس", "الشعرى اليمانية", "منكب الجوزاء", "نجم القطب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+    "verified": false
+  },
+  {
+    "id": "space-800-01",
+    "category": "space",
+    "points": 800,
+    "question": "ما اسم الحزام الذي يقع بين مداري المريخ والمشتري؟",
+    "options": ["حزام الكويكبات", "حزام كايبر", "سحابة أورط", "حزام فان ألن"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Asteroid_belt",
+    "verified": false
+  },
+  {
+    "id": "space-800-02",
+    "category": "space",
+    "points": 800,
+    "question": "ما اسم الحد حول الثقب الأسود الذي لا يفلت منه حتى الضوء؟",
+    "options": ["أفق الحدث", "نصف قطر هابل", "حد روش", "الغلاف الشمسي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Event_horizon",
+    "verified": false
+  },
+  {
+    "id": "space-800-03",
+    "category": "space",
+    "points": 800,
+    "question": "من الفلكي الذي أظهر عام 1929 أن المجرات تبتعد عنا بسرعات تزداد مع بعدها؟",
+    "options": ["إدوين هابل", "كارل ساغان", "غاليليو غاليلي", "يوهانس كبلر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hubble's_law",
+    "verified": false
+  },
+  {
+    "id": "space-800-04",
+    "category": "space",
+    "points": 800,
+    "question": "أي كواكب المجموعة الشمسية له أقصر يوم (أسرع دوران حول نفسه)؟",
+    "options": ["المشتري", "زحل", "الأرض", "نبتون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Jupiter",
+    "verified": false
+  }
+]

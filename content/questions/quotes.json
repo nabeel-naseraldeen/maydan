@@ -1,0 +1,222 @@
+[
+  {
+    "id": "quotes-200-01",
+    "category": "quotes",
+    "points": 200,
+    "question": "من القائل: «أنا الذي نظر الأعمى إلى أدبي وأسمعت كلماتي من به صمم»؟",
+    "options": ["المتنبي", "أبو تمام", "البحتري", "أبو فراس الحمداني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Mutanabbi",
+    "verified": false
+  },
+  {
+    "id": "quotes-200-02",
+    "category": "quotes",
+    "points": 200,
+    "question": "من صاحب العبارة الفلسفية «أنا أفكر، إذن أنا موجود»؟",
+    "options": ["رينيه ديكارت", "أفلاطون", "إيمانويل كانط", "سقراط"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cogito,_ergo_sum",
+    "verified": false
+  },
+  {
+    "id": "quotes-200-03",
+    "category": "quotes",
+    "points": 200,
+    "question": "في مسرحية من ترد عبارة «أكون أو لا أكون، تلك هي المسألة»؟",
+    "options": ["وليم شكسبير", "موليير", "غوته", "فيكتور هوغو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/To_be,_or_not_to_be",
+    "verified": false
+  },
+  {
+    "id": "quotes-200-04",
+    "category": "quotes",
+    "points": 200,
+    "question": "من صاحب خطاب «لديّ حلم» عام 1963؟",
+    "options": ["مارتن لوثر كينغ", "نيلسون مانديلا", "مالكوم إكس", "أبراهام لينكولن"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/I_Have_a_Dream",
+    "verified": false
+  },
+  {
+    "id": "quotes-200-05",
+    "category": "quotes",
+    "points": 200,
+    "question": "من يُنسب إليه قول «وجدتُها! وجدتُها!»؟",
+    "options": ["أرخميدس", "فيثاغورس", "إسحاق نيوتن", "غاليليو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Eureka_(word)",
+    "verified": false
+  },
+  {
+    "id": "quotes-200-06",
+    "category": "quotes",
+    "points": 200,
+    "question": "من قال: «هذه خطوة صغيرة لإنسان، لكنها قفزة عملاقة للبشرية»؟",
+    "options": ["نيل أرمسترونغ", "يوري غاغارين", "باز ألدرين", "جون كينيدي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/That's_one_small_step_for_%5Ba%5D_man,_one_giant_leap_for_mankind",
+    "verified": false
+  },
+  {
+    "id": "quotes-400-01",
+    "category": "quotes",
+    "points": 400,
+    "question": "من القائل: «إذا رأيت نيوب الليث بارزة فلا تظنن أن الليث يبتسم»؟",
+    "options": ["المتنبي", "عنترة بن شداد", "امرؤ القيس", "الفرزدق"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Mutanabbi",
+    "verified": false
+  },
+  {
+    "id": "quotes-400-02",
+    "category": "quotes",
+    "points": 400,
+    "question": "من القائل: «ومن يتهيّب صعود الجبال يعش أبد الدهر بين الحفر»؟",
+    "options": ["أبو القاسم الشابي", "أحمد شوقي", "إيليا أبو ماضي", "حافظ إبراهيم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Aboul-Qacem_Echebbi",
+    "verified": false
+  },
+  {
+    "id": "quotes-400-03",
+    "category": "quotes",
+    "points": 400,
+    "question": "من يُنسب إليه قول «جئت، رأيت، انتصرت»؟",
+    "options": ["يوليوس قيصر", "الإسكندر الأكبر", "نابليون", "هانيبال"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Veni,_vidi,_vici",
+    "verified": false
+  },
+  {
+    "id": "quotes-400-04",
+    "category": "quotes",
+    "points": 400,
+    "question": "من يُنسب إليه قول «أعطني نقطة ارتكاز وسأحرك العالم»؟",
+    "options": ["أرخميدس", "إقليدس", "أرسطو", "نيوتن"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Archimedes",
+    "verified": false
+  },
+  {
+    "id": "quotes-400-05",
+    "category": "quotes",
+    "points": 400,
+    "question": "من القائل: «سلامٌ من صَبا بردى أرقُّ ودمعٌ لا يُكفكَف يا دمشقُ»؟",
+    "options": ["أحمد شوقي", "نزار قباني", "حافظ إبراهيم", "بدوي الجبل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ahmed_Shawqi",
+    "verified": false
+  },
+  {
+    "id": "quotes-400-06",
+    "category": "quotes",
+    "points": 400,
+    "question": "من القائل: «قُم للمعلم وفّه التبجيلا، كاد المعلم أن يكون رسولا»؟",
+    "options": ["أحمد شوقي", "حافظ إبراهيم", "معروف الرصافي", "خليل مطران"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ahmed_Shawqi",
+    "verified": false
+  },
+  {
+    "id": "quotes-600-01",
+    "category": "quotes",
+    "points": 600,
+    "question": "من القائل: «لكل شيء إذا ما تم نقصان، فلا يُغرّ بطيب العيش إنسان»؟",
+    "options": ["أبو البقاء الرندي", "ابن زيدون", "ابن خفاجة", "المعتمد بن عباد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abu_al-Baqa_ar-Rundi",
+    "verified": false
+  },
+  {
+    "id": "quotes-600-02",
+    "category": "quotes",
+    "points": 600,
+    "question": "من القائل: «ألا ليت الشباب يعود يوماً فأخبره بما فعل المشيب»؟",
+    "options": ["أبو العتاهية", "أبو نواس", "بشار بن برد", "المتنبي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abu_al-Atahiya",
+    "verified": false
+  },
+  {
+    "id": "quotes-600-03",
+    "category": "quotes",
+    "points": 600,
+    "question": "من الفيلسوف الذي وصف الإنسان بأنه «حيوان سياسي (مدني بطبعه)»؟",
+    "options": ["أرسطو", "أفلاطون", "سقراط", "ابن رشد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Politics_(Aristotle)",
+    "verified": false
+  },
+  {
+    "id": "quotes-600-04",
+    "category": "quotes",
+    "points": 600,
+    "question": "من القائل: «ستُبدي لك الأيام ما كنت جاهلاً ويأتيك بالأخبار من لم تزوّد»؟",
+    "options": ["طرفة بن العبد", "زهير بن أبي سلمى", "لبيد بن ربيعة", "عمرو بن كلثوم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tarafa",
+    "verified": false
+  },
+  {
+    "id": "quotes-600-05",
+    "category": "quotes",
+    "points": 600,
+    "question": "من القائل: «أراك عصيَّ الدمع شيمتك الصبر»؟",
+    "options": ["أبو فراس الحمداني", "المتنبي", "أبو تمام", "البحتري"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abu_Firas_al-Hamdani",
+    "verified": false
+  },
+  {
+    "id": "quotes-600-06",
+    "category": "quotes",
+    "points": 600,
+    "question": "من القائل: «وإذا كانت النفوس كباراً تعبت في مرادها الأجسام»؟",
+    "options": ["المتنبي", "أبو العلاء المعري", "ابن الرومي", "الشريف الرضي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Mutanabbi",
+    "verified": false
+  },
+  {
+    "id": "quotes-800-01",
+    "category": "quotes",
+    "points": 800,
+    "question": "من القائل: «ألا كل شيء ما خلا الله باطل»؟",
+    "options": ["لبيد بن ربيعة", "حسان بن ثابت", "كعب بن زهير", "النابغة الذبياني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Labid",
+    "verified": false
+  },
+  {
+    "id": "quotes-800-02",
+    "category": "quotes",
+    "points": 800,
+    "question": "من يُنسب إليه القول المأثور «الطبيعة تمقت الفراغ»؟",
+    "options": ["أرسطو", "ديكارت", "أفلاطون", "باسكال"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Horror_vacui_(physics)",
+    "verified": false
+  },
+  {
+    "id": "quotes-800-03",
+    "category": "quotes",
+    "points": 800,
+    "question": "من يُنسب إليه قول «أعرف أنني لا أعرف شيئاً»؟",
+    "options": ["سقراط", "أفلاطون", "أرسطو", "ديوجين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/I_know_that_I_know_nothing",
+    "verified": false
+  },
+  {
+    "id": "quotes-800-04",
+    "category": "quotes",
+    "points": 800,
+    "question": "من صاحب المعلقة التي مطلعها «لخولة أطلالٌ ببُرقة ثهمدِ»؟",
+    "options": ["طرفة بن العبد", "امرؤ القيس", "عنترة بن شداد", "الحارث بن حلزة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tarafa",
+    "verified": false
+  }
+]
