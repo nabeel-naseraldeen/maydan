@@ -124,3 +124,64 @@ describe('buzzer timing on the host', () => {
     expect(host.state.reveal?.scoredBy).toBe(0);
   });
 });
+
+describe('swap through the host', () => {
+  const extra: RawQuestion[] = cats.flatMap((c) =>
+    ([200, 400, 600] as const).map((points) => ({
+      id: `${c.id}-${points}-spare`,
+      category: c.id,
+      points,
+      question: 'spare',
+      options: ['ok', 'x', 'y', 'z'],
+      answer: 0,
+      verified: true,
+      source: 'https://example.org',
+    })),
+  );
+
+  function hostWith(qs: RawQuestion[]) {
+    const bank = buildBank(cats, qs);
+    const host = new HostEngine(
+      createGame(
+        bank.categories.map((c) => c.id),
+        ['A', 'B'],
+        {
+          perPlayer: 3,
+          tiers: 3,
+          mode: 'classic',
+          chooseLifelines: true,
+        },
+      ),
+      { bank, seen: () => new Set(), now: () => 1_000, random: seededRandom(5) },
+    );
+    host.intent(0, { type: 'chooseLifelines', kinds: ['swap', 'double', 'timeCut'] });
+    host.intent(1, { type: 'chooseLifelines', kinds: ['swap', 'double', 'timeCut'] });
+    ['a', 'b', 'c', 'd', 'e', 'f'].forEach((id, i) =>
+      host.intent((i % 2) as 0 | 1, { type: 'pickCategory', categoryId: id }),
+    );
+    host.intent(0, { type: 'openTile', col: 0, row: 0 });
+    return host;
+  }
+
+  it('picks a question of the same category and value that is not on the board', () => {
+    const host = hostWith([...questions, ...extra]);
+    const before = host.state.columns[0].tiles[0].question.id;
+    expect(host.intent(0, { type: 'useLifeline', kind: 'swap' })).toBe(true);
+    const after = host.state.columns[0].tiles[0].question;
+    expect(after.id).not.toBe(before);
+    expect([after.category, after.points]).toEqual(['a', 200]);
+  });
+
+  it('is refused when no other question exists for that tile', () => {
+    // only one question per category and value: nothing to swap to
+    const single = questions.filter((x) => x.id.endsWith('-0'));
+    const thin = buildBank(cats, single);
+    expect(thin.categories).toHaveLength(0); // fewer than 3 per level: category hidden
+    const host = hostWith([...questions]);
+    // exhaust alternatives: put every other 200 question of the category on the board is not possible,
+    // so check the helper directly with a bank that has exactly the question on the board
+    (host as unknown as { opts: { bank: { questions: RawQuestion[] } } }).opts.bank.questions =
+      questions.filter((x) => x.id === host.state.columns[0].tiles[0].question.id);
+    expect(host.intent(0, { type: 'useLifeline', kind: 'swap' })).toBe(false);
+  });
+});

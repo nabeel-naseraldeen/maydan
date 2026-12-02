@@ -103,11 +103,8 @@ function OnlineMatch({
     );
   }
   if (!view) return <div class="screen center">{t.connecting}</div>;
-  if (
-    view.state.names[1] === '' &&
-    view.state.phase === 'categories' &&
-    view.state.picks.length === 0
-  ) {
+  // waiting room until the guest has joined (their name arrives with their first message)
+  if (view.state.names[1] === '') {
     return <Lobby code={snap.code} onLeave={onLeave} />;
   }
   return <OnlineGame view={view} code={snap.code} onLeave={onLeave} />;

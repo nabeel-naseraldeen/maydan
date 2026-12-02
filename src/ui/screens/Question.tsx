@@ -1,4 +1,4 @@
-import { useContext, useEffect } from 'preact/hooks';
+import { useContext, useEffect, useState } from 'preact/hooks';
 import { canUseLifeline, type Seat } from '../../game';
 import { playSound } from '../sound';
 import { SoundContext } from '../view';
@@ -17,6 +17,10 @@ export function Question({ view }: { view: GameView }) {
   const rv = state.reveal;
   const pos = a ?? rv;
   useTicker(!!a);
+  // two answers: the first tap marks an option, the second submits both
+  const [firstPick, setFirstPick] = useState<number | null>(null);
+  const pickKey = a ? `${a.col}:${a.row}:${a.stage}:${a.twoAnswers}` : '';
+  useEffect(() => setFirstPick(null), [pickKey]);
   const soundOn = useContext(SoundContext);
   const tickSecs = a ? Math.ceil(Math.max(0, a.deadline - view.hostNow()) / 1000) : 0;
   useEffect(() => {
@@ -36,6 +40,7 @@ export function Question({ view }: { view: GameView }) {
         ? a.answerer
         : null;
   const iAnswer = answerer !== null;
+  const twoMode = !!a && a.stage === 'answer' && !!a.twoAnswers && iAnswer;
   const paused = view.online?.paused ?? false;
   const remainingMs = a ? Math.max(0, a.deadline - view.hostNow()) : 0;
   const secs = Math.ceil(remainingMs / 1000);
@@ -78,6 +83,10 @@ export function Question({ view }: { view: GameView }) {
       </div>
       {tile.golden && (a || rv) && <div class="banner golden">{t.goldenTile}</div>}
       {a?.double && <div class="banner warn">{t.doubleActive}</div>}
+      {twoMode && <div class="banner warn">{t.pickTwo}</div>}
+      {a && a.stage === 'answer' && state.frozen === a.answerer && iAnswer && (
+        <div class="banner frozen">{t.frozen}</div>
+      )}
       {a && a.stage === 'answer' && a.limit < 30_000 && (
         <div class="banner warn">{t.timeCutActive}</div>
       )}
@@ -102,6 +111,7 @@ export function Question({ view }: { view: GameView }) {
         {q.options.map((opt, i) => {
           const cls = [
             'option',
+            twoMode && firstPick === i ? 'picked' : '',
             hidden.includes(i) ? 'hidden' : '',
             rv && i === rv.correct ? 'correct' : '',
             wrongShown.has(i) ? 'wrong' : '',
@@ -111,9 +121,18 @@ export function Question({ view }: { view: GameView }) {
               key={i}
               class={cls}
               disabled={!iAnswer || paused || hidden.includes(i) || wrongShown.has(i)}
-              onClick={() =>
-                answerer !== null && view.send(answerer, { type: 'answer', option: i })
-              }
+              onClick={() => {
+                if (answerer === null) return;
+                if (twoMode) {
+                  if (firstPick === null || firstPick === i) {
+                    setFirstPick(firstPick === i ? null : i);
+                    return;
+                  }
+                  view.send(answerer, { type: 'answer', option: firstPick, option2: i });
+                  return;
+                }
+                view.send(answerer, { type: 'answer', option: i });
+              }}
             >
               {text(opt)}
             </button>

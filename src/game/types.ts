@@ -21,6 +21,8 @@ export interface GameConfig {
   /** Number of levels: 3 (200-600) or 4 (200-800). */
   tiers: 3 | 4;
   mode: GameMode;
+  /** Each player chooses their own 3 help options before category selection. */
+  chooseLifelines?: boolean;
 }
 
 export const DEFAULT_CONFIG: GameConfig = { perPlayer: 3, tiers: 3, mode: 'classic' };
@@ -66,8 +68,31 @@ export interface Lifelines {
   removeTwo: boolean;
   double: boolean;
   timeCut: boolean;
+  swap: boolean;
+  extraTime: boolean;
+  blockSteal: boolean;
+  twoAnswers: boolean;
+  freeze: boolean;
+  stealTurn: boolean;
 }
 export type LifelineKind = keyof Lifelines;
+
+/** All help options, in display order. */
+export const LIFELINE_KINDS: readonly LifelineKind[] = [
+  'removeTwo',
+  'double',
+  'timeCut',
+  'swap',
+  'extraTime',
+  'blockSteal',
+  'twoAnswers',
+  'freeze',
+  'stealTurn',
+];
+/** The three help options every player had before loadouts existed. */
+export const CLASSIC_LOADOUT: readonly LifelineKind[] = ['removeTwo', 'double', 'timeCut'];
+export const LOADOUT_SIZE = 3;
+export const EXTRA_TIME_MS = 15_000;
 
 /** One answer given on a tile. `option` is null for a timeout. */
 export interface Attempt {
@@ -118,6 +143,10 @@ export interface ActiveTile {
   attempts: Attempt[];
   /** Host-clock time the current answering stage started. */
   stageStart?: number;
+  /** Block-the-steal is active: a wrong answer or timeout closes the tile with no steal. */
+  blockSteal?: boolean;
+  /** Two-answers is active: the next answer must name two options. */
+  twoAnswers?: boolean;
 }
 
 export interface Reveal {
@@ -133,7 +162,8 @@ export interface Reveal {
   picks: Attempt[];
 }
 
-export type Phase = 'categories' | 'building' | 'board' | 'question' | 'reveal' | 'ended';
+export type Phase =
+  'loadout' | 'categories' | 'building' | 'board' | 'question' | 'reveal' | 'ended';
 
 export interface GameState {
   phase: Phase;
@@ -155,6 +185,10 @@ export interface GameState {
   timeCutOn: Seat | null;
   active: ActiveTile | null;
   reveal: Reveal | null;
+  /** Chosen help options per seat (null = not chosen yet); missing means the classic three. */
+  loadout?: [LifelineKind[] | null, LifelineKind[] | null];
+  /** Seat that cannot use help options until its next tile closes. */
+  frozen?: Seat | null;
   /** Every closed tile in order; missing in rooms saved by older versions. */
   log?: TileRecord[];
   /** Number of matches started in this room (bumps on rematch). */
@@ -165,9 +199,12 @@ export type Action =
   | { type: 'pickCategory'; seat: Seat; categoryId: string }
   | { type: 'setBoard'; columns: Column[] }
   | { type: 'openTile'; seat: Seat; col: number; row: number; now: number }
-  | { type: 'answer'; seat: Seat; option: number; now: number }
+  | { type: 'chooseLifelines'; seat: Seat; kinds: LifelineKind[] }
+  /** `option2`: second option, when the two-answers help option is active. */
+  | { type: 'answer'; seat: Seat; option: number; option2?: number; now: number }
   | { type: 'timeout'; now: number }
-  | { type: 'useLifeline'; seat: Seat; kind: LifelineKind; now: number }
+  /** `replacement`: the new question for swap, chosen by the host. */
+  | { type: 'useLifeline'; seat: Seat; kind: LifelineKind; now: number; replacement?: Question }
   | { type: 'continue' }
   | { type: 'rematch' }
   | { type: 'setName'; seat: Seat; name: string };

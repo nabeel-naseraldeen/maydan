@@ -1,13 +1,8 @@
-import { currentStreak, type GameState, type Seat } from '../../game';
+import { currentStreak, loadoutOf, type GameState, type Seat } from '../../game';
+import { LIFELINE_INFO } from './Lifelines';
 import { STREAK_MIN } from '../sound';
 import { t } from '../strings';
 import { seatName, useCountUp, useDigits, type GameView } from '../view';
-
-const MARKS: { key: 'removeTwo' | 'double' | 'timeCut'; label: string }[] = [
-  { key: 'removeTwo', label: t.removeTwo },
-  { key: 'double', label: t.double },
-  { key: 'timeCut', label: t.timeCut },
-];
 
 function ScoreCard({ state, seat, view }: { state: GameState; seat: Seat; view: GameView }) {
   const { num } = useDigits();
@@ -46,9 +41,9 @@ function ScoreCard({ state, seat, view }: { state: GameState; seat: Seat; view: 
         </div>
       )}
       <div class="lifeline-marks" aria-label={t.lifelines}>
-        {MARKS.map((m) => (
-          <span key={m.key} class={state.used[seat][m.key] ? 'used' : ''}>
-            {m.label}
+        {(state.phase === 'loadout' ? [] : loadoutOf(state, seat)).map((k) => (
+          <span key={k} class={state.used[seat][k] ? 'used' : ''}>
+            {LIFELINE_INFO[k].name}
           </span>
         ))}
       </div>

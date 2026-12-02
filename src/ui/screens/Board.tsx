@@ -1,4 +1,4 @@
-import { canUseLifeline } from '../../game';
+import { canUseLifeline, type Lifelines } from '../../game';
 import { t } from '../strings';
 import { seatName, useCategory, useDigits, type GameView } from '../view';
 import { LifelineBar } from './Lifelines';
@@ -60,9 +60,34 @@ export function Board({ view }: { view: GameView }) {
           );
         })}
       </div>
+      {state.frozen === state.turn && mine && <div class="banner frozen">{t.frozen}</div>}
       {canAct && (
         <LifelineBar view={view} seat={state.turn} avail={canUseLifeline(state, state.turn)} />
       )}
+      {!paused &&
+        view.mySeats
+          .filter((s) => s !== state.turn && canUseLifeline(state, s).stealTurn)
+          .map((s) => (
+            <LifelineBar
+              key={s}
+              view={view}
+              seat={s}
+              avail={{ ...noLifelines, stealTurn: true }}
+              label={view.mode === 'local' ? seatName(state, s) : undefined}
+            />
+          ))}
     </>
   );
 }
+
+const noLifelines: Lifelines = {
+  removeTwo: false,
+  double: false,
+  timeCut: false,
+  swap: false,
+  extraTime: false,
+  blockSteal: false,
+  twoAnswers: false,
+  freeze: false,
+  stealTurn: false,
+};

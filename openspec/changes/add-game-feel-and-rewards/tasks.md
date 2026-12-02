@@ -21,4 +21,4 @@
 - [x] 4.4 Badges screen linked from home, and settings for effects, music and vibration; verify screenshots at 360 px and 1280 px
 
 ## 5. Release
-- [ ] 5.1 Lint, typecheck, tests, build and CI (including Android) green; merge, confirm the deployed build, and release a new APK version
+- [x] 5.1 Lint, typecheck, tests, build and CI (including Android) green; merge, confirm the deployed build, and release a new APK version

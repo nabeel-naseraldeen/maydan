@@ -173,3 +173,27 @@ describe('head-to-head and counting once', () => {
     expect(twice.earned).toEqual([]);
   });
 });
+
+describe('help-option badges follow the chosen set', () => {
+  it('using all three chosen options earns the badge, and any use blocks the no-help win', () => {
+    const config: GameConfig = { perPlayer: 2, tiers: 3, mode: 'classic', chooseLifelines: true };
+    let s = createGame(CATS, ['أنا', 'علي'], config);
+    s = reduce(s, {
+      type: 'chooseLifelines',
+      seat: 0,
+      kinds: ['extraTime', 'blockSteal', 'stealTurn'],
+    });
+    s = reduce(s, { type: 'chooseLifelines', seat: 1, kinds: ['double', 'timeCut', 'removeTwo'] });
+    for (let i = 0; i < 4; i++)
+      s = reduce(s, { type: 'pickCategory', seat: (i % 2) as 0 | 1, categoryId: CATS[i] });
+    s = reduce(s, { type: 'setBoard', columns: buildBoard(s.picks, q, 3) });
+    s = reduce(s, { type: 'openTile', seat: 0, col: 0, row: 0, now: T0 });
+    s = reduce(s, { type: 'useLifeline', seat: 0, kind: 'extraTime', now: T0 });
+    s = reduce(s, { type: 'useLifeline', seat: 0, kind: 'blockSteal', now: T0 });
+    expect(checkLive(emptyProgress(), s, 0).earned).not.toContain('all_lifelines');
+    s = reduce(s, { type: 'answer', seat: 0, option: 1, now: T0 });
+    s = reduce(s, { type: 'continue' });
+    s = reduce(s, { type: 'useLifeline', seat: 0, kind: 'stealTurn', now: T0 });
+    expect(checkLive(emptyProgress(), s, 0).earned).toContain('all_lifelines');
+  });
+});

@@ -9,4 +9,4 @@
 - [x] 2.2 Home-screen update button and settings "check for updates" in the Android app only; verify by forcing the native flag in the browser with a mocked newer release, and that the web app shows nothing
 
 ## 3. Release
-- [ ] 3.1 Lint, typecheck, tests, build and CI green; merge and confirm the deployed build
+- [x] 3.1 Lint, typecheck, tests, build and CI green; merge and confirm the deployed build

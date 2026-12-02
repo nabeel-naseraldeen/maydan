@@ -56,7 +56,8 @@ describe('match end', () => {
     const ended = playAll((i) => i % 3 === 0);
     const s = reduce(ended, { type: 'rematch' });
     expect(s).toMatchObject({ phase: 'categories', scores: [0, 0], picks: [], turn: 0, round: 2 });
-    expect(s.used[0]).toEqual({ removeTwo: false, double: false, timeCut: false });
+    expect(Object.values(s.used[0]).every((v) => v === false)).toBe(true);
+    expect(Object.keys(s.used[0])).toHaveLength(9);
     expect(s.names).toEqual(['A', 'B']);
   });
 });

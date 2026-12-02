@@ -1,4 +1,13 @@
-import { configOf, reduce, type Action, type GameState, type Seat } from '../game';
+import {
+  configOf,
+  reduce,
+  type Action,
+  type GameState,
+  type LifelineKind,
+  type Question,
+  type Seat,
+} from '../game';
+import { chooseQuestion, shuffleOptions } from '../content/select';
 import type { Bank } from '../content/bank';
 import { fillBoard } from '../content/select';
 import { seededRandom } from '../content/rng';
@@ -8,8 +17,9 @@ export type Intent =
   | { type: 'pickCategory'; categoryId: string }
   | { type: 'openTile'; col: number; row: number }
   /** `at`: when the player tapped, on the host's clock (used to order buzzer answers). */
-  | { type: 'answer'; option: number; at?: number }
-  | { type: 'useLifeline'; kind: 'removeTwo' | 'double' | 'timeCut' }
+  | { type: 'answer'; option: number; option2?: number; at?: number }
+  | { type: 'chooseLifelines'; kinds: LifelineKind[] }
+  | { type: 'useLifeline'; kind: LifelineKind }
   | { type: 'rematch' }
   | { type: 'setName'; name: string };
 
@@ -68,10 +78,16 @@ export class HostEngine {
           this.queueBuzz(seat, intent.option, intent.at ?? now, now);
           return true;
         }
-        action = { type: 'answer', seat, option: intent.option, now };
+        action = { type: 'answer', seat, option: intent.option, option2: intent.option2, now };
         break;
-      case 'useLifeline':
-        action = { type: 'useLifeline', seat, kind: intent.kind, now };
+      case 'useLifeline': {
+        const replacement = intent.kind === 'swap' ? this.swapQuestion() : undefined;
+        if (intent.kind === 'swap' && !replacement) return false;
+        action = { type: 'useLifeline', seat, kind: intent.kind, now, replacement };
+        break;
+      }
+      case 'chooseLifelines':
+        action = { type: 'chooseLifelines', seat, kinds: intent.kinds };
         break;
       case 'rematch':
         action = { type: 'rematch' };
@@ -100,6 +116,20 @@ export class HostEngine {
       for (const a of answers)
         this.apply({ type: 'answer', seat: a.seat, option: a.option, now: a.now });
     }, BUZZ_WINDOW_MS);
+  }
+
+  /** A different question for the open tile: same category and points, not on the board. */
+  swapQuestion(): Question | undefined {
+    const a = this.state.active;
+    if (!a) return undefined;
+    const tile = this.state.columns[a.col].tiles[a.row];
+    const onBoard = new Set(this.state.columns.flatMap((c) => c.tiles.map((t) => t.question.id)));
+    const pool = this.opts.bank.questions.filter(
+      (q) =>
+        q.category === tile.question.category && q.points === tile.points && !onBoard.has(q.id),
+    );
+    if (!pool.length) return undefined;
+    return shuffleOptions(chooseQuestion(pool, this.opts.seen(), this.random), this.random);
   }
 
   /** Replace the state wholesale (e.g. resuming from a snapshot). */
