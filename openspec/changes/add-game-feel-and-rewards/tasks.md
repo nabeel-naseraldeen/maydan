@@ -7,7 +7,7 @@
 ## 2. Sound, music and haptics
 - [x] 2.1 Extend sound detection to tile open, golden reveal, lifeline used, turn change and streak, and make the last-five-seconds ticks rise in pitch; verify unit tests for each event
 - [x] 2.2 Synthesized background music loop (off by default, pauses in the background) with its own setting; verify the setting persists after reload and music stops when the tab is hidden
-- [ ] 2.3 Haptics: Capacitor plugin in the Android app, `navigator.vibrate` in browsers, no-op elsewhere; vibration setting hidden when unsupported; verify unit tests with mocked APIs and that the Android build passes in CI
+- [x] 2.3 Haptics: Capacitor plugin in the Android app, `navigator.vibrate` in browsers, no-op elsewhere; vibration setting hidden when unsupported; verify unit tests with mocked APIs and that the Android build passes in CI
 
 ## 3. Motion and messages
 - [x] 3.1 Board entrance cascade, tile-to-question expansion (View Transitions with fallback), golden shimmer, timer pulse, turn-change banner; verify in the browser at 360 px and with reduced motion enabled
