@@ -15,6 +15,8 @@ export interface GameView {
   hostNow: () => number;
   mode: 'local' | 'online';
   online?: { code: string; opponentConnected: boolean; paused: boolean };
+  /** Online only: result-screen extras from local progress. */
+  progress?: { h2h: import('./progress').Record3 | null; earned: import('./progress').Badge[] };
   /** Online only: send a quick reaction, and the reaction currently shown per seat. */
   reactions?: {
     send: (emoji: string) => void;
@@ -25,6 +27,7 @@ export interface GameView {
 export const DigitsContext = createContext<DigitStyle>('arabic');
 export const CategoriesContext = createContext<Category[]>([]);
 export const SoundContext = createContext<boolean>(true);
+export const HapticsContext = createContext<boolean>(true);
 
 export function useDigits() {
   const style = useContext(DigitsContext);
@@ -51,4 +54,31 @@ export function useTicker(active: boolean, ms = 250): void {
 
 export function seatName(state: GameState, seat: Seat): string {
   return state.names[seat] || (seat === 0 ? 'اللاعب الأول' : 'اللاعب الثاني');
+}
+
+const reducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** Animate a number from its previous value to `value` (instant under reduced motion). */
+export function useCountUp(value: number, ms = 800): number {
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    if (reducedMotion() || shown === value) {
+      setShown(value);
+      return;
+    }
+    const from = shown;
+    const start = performance.now();
+    let frame = 0;
+    const step = (now: number) => {
+      const p = Math.min(1, (now - start) / ms);
+      const eased = 1 - (1 - p) ** 3;
+      setShown(Math.round(from + (value - from) * eased));
+      if (p < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+    // only restart when the target changes
+  }, [value]);
+  return shown;
 }

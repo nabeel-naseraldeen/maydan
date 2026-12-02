@@ -1,6 +1,7 @@
-import type { GameState, Seat } from '../../game';
+import { currentStreak, type GameState, type Seat } from '../../game';
+import { STREAK_MIN } from '../sound';
 import { t } from '../strings';
-import { seatName, useDigits, type GameView } from '../view';
+import { seatName, useCountUp, useDigits, type GameView } from '../view';
 
 const MARKS: { key: 'removeTwo' | 'double' | 'timeCut'; label: string }[] = [
   { key: 'removeTwo', label: t.removeTwo },
@@ -12,6 +13,8 @@ function ScoreCard({ state, seat, view }: { state: GameState; seat: Seat; view: 
   const { num } = useDigits();
   const onTurn = state.phase !== 'categories' && state.phase !== 'ended' && state.turn === seat;
   const opponent = view.mode === 'online' && !view.mySeats.includes(seat);
+  const shown = useCountUp(state.scores[seat]);
+  const streak = currentStreak(state, seat);
   return (
     <div
       class={`score p${seat} ${onTurn ? 'on-turn' : ''}`}
@@ -32,8 +35,16 @@ function ScoreCard({ state, seat, view }: { state: GameState; seat: Seat; view: 
         class="value bump"
         aria-label={`${num(state.scores[seat])} ${t.points}`}
       >
-        {num(state.scores[seat])}
+        {num(shown)}
       </div>
+      {streak >= STREAK_MIN && (
+        <div class="streak" aria-label={t.streak(num(streak))}>
+          <span class="flame" aria-hidden="true">
+            🔥
+          </span>
+          {num(streak)}
+        </div>
+      )}
       <div class="lifeline-marks" aria-label={t.lifelines}>
         {MARKS.map((m) => (
           <span key={m.key} class={state.used[seat][m.key] ? 'used' : ''}>

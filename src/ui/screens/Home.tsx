@@ -10,6 +10,7 @@ export interface HomeProps {
   onJoin: () => void;
   onLocal: () => void;
   onSettings: () => void;
+  onBadges: () => void;
   notice?: string;
   busy: boolean;
   rejoin: string | null;
@@ -73,6 +74,9 @@ export function Home(p: HomeProps) {
         </button>
         <button class="btn secondary" disabled={!p.canPlay} onClick={p.onLocal}>
           {t.localPlay}
+        </button>
+        <button class="btn secondary" onClick={p.onBadges}>
+          🏅 {t.badges}
         </button>
         <button class="btn secondary" onClick={p.onSettings}>
           {t.settings}

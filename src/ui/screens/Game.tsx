@@ -1,9 +1,13 @@
-import { useContext, useEffect, useRef } from 'preact/hooks';
-import type { GameState } from '../../game';
+import { useContext, useEffect, useRef, useState } from 'preact/hooks';
+import type { GameState, Seat } from '../../game';
+import { COMEBACK, comebackSeat, pickPhrase } from '../phrases';
+import { seatName } from '../view';
 import { playSound, soundEvents } from '../sound';
 import { t } from '../strings';
 import { REACTIONS } from '../../session/online';
-import { SoundContext } from '../view';
+import { HapticsContext, SoundContext } from '../view';
+import { hapticFor, vibrate } from '../haptics';
+import { outcome } from '../../game';
 import type { GameView } from '../view';
 import { Board } from './Board';
 import { Categories } from './Categories';
@@ -14,11 +18,41 @@ import { Scores } from './Scores';
 export function Game({ view, onLeave }: { view: GameView; onLeave: () => void }) {
   const { state } = view;
   const soundOn = useContext(SoundContext);
+  const hapticsOn = useContext(HapticsContext);
   const prev = useRef<GameState | null>(null);
   useEffect(() => {
-    if (soundOn) soundEvents(prev.current, state).forEach(playSound);
+    const events = soundEvents(prev.current, state);
+    if (soundOn) events.forEach((e) => playSound(e));
+    if (hapticsOn && events.length) {
+      const res = state.phase === 'ended' ? outcome(state) : null;
+      const kind = hapticFor(
+        events,
+        state.reveal?.scoredBy,
+        state.reveal?.picks.map((p) => p.seat) ?? [],
+        view.mySeats,
+        res?.kind === 'win' && view.mySeats.includes(res.winner),
+      );
+      if (kind) void vibrate(kind);
+    }
     prev.current = state;
-  }, [state, soundOn]);
+  }, [state, soundOn, hapticsOn]);
+  // a soft pop when a reaction appears
+  // comeback message: once per match, for the trailing player, for a few seconds
+  const [comeback, setComeback] = useState<Seat | null>(null);
+  const comebackShown = useRef(-1);
+  const trailing = comebackSeat(state);
+  useEffect(() => {
+    if (trailing === null || comebackShown.current === state.round) return;
+    if (!view.mySeats.includes(trailing)) return;
+    comebackShown.current = state.round;
+    setComeback(trailing);
+    const id = setTimeout(() => setComeback(null), 4500);
+    return () => clearTimeout(id);
+  }, [trailing, state.round]);
+  const reactionIds = view.reactions?.shown.map((r) => r?.id ?? 0).join(',');
+  useEffect(() => {
+    if (soundOn && view.reactions?.shown.some(Boolean)) playSound('react');
+  }, [reactionIds]);
   return (
     <div class="screen">
       <div class="row spread">
@@ -32,6 +66,12 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
         )}
       </div>
       {view.online?.paused && <div class="banner warn">{t.paused}</div>}
+      {comeback !== null && state.phase !== 'ended' && (
+        <div class="banner comeback" role="status">
+          {view.mode === 'local' ? `${seatName(state, comeback)}، ` : ''}
+          {pickPhrase(COMEBACK, `${state.round}`)}
+        </div>
+      )}
       <Scores view={view} />
       {view.reactions && state.phase !== 'ended' && (
         <div class="reactions" role="group" aria-label={t.reactions}>

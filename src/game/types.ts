@@ -69,6 +69,32 @@ export interface Lifelines {
 }
 export type LifelineKind = keyof Lifelines;
 
+/** One answer given on a tile. `option` is null for a timeout. */
+export interface Attempt {
+  seat: Seat;
+  option: number | null;
+  correct: boolean;
+  /** Time taken from the start of this answering stage, in ms (host clock). */
+  ms: number;
+}
+
+/** What happened on a tile once it closed (the match log). */
+export interface TileRecord {
+  col: number;
+  row: number;
+  category: string;
+  points: Points;
+  golden: boolean;
+  scoredBy: Seat | null;
+  /** Points gained by the scorer. */
+  gained: number;
+  /** The tile was won by the opponent of the player who chose it, after a wrong answer (classic). */
+  steal: boolean;
+  /** The question had a map (for map badges). */
+  map: boolean;
+  attempts: Attempt[];
+}
+
 export interface ActiveTile {
   col: number;
   row: number;
@@ -89,7 +115,9 @@ export interface ActiveTile {
   /** Double points declared for this tile. */
   double: boolean;
   /** Answers given so far on this tile, in order. */
-  attempts: { seat: Seat; option: number | null }[];
+  attempts: Attempt[];
+  /** Host-clock time the current answering stage started. */
+  stageStart?: number;
 }
 
 export interface Reveal {
@@ -102,7 +130,7 @@ export interface Reveal {
   /** The tile was the golden tile. */
   golden: boolean;
   /** Answers given on the tile, in order. */
-  picks: { seat: Seat; option: number | null }[];
+  picks: Attempt[];
 }
 
 export type Phase = 'categories' | 'building' | 'board' | 'question' | 'reveal' | 'ended';
@@ -127,6 +155,8 @@ export interface GameState {
   timeCutOn: Seat | null;
   active: ActiveTile | null;
   reveal: Reveal | null;
+  /** Every closed tile in order; missing in rooms saved by older versions. */
+  log?: TileRecord[];
   /** Number of matches started in this room (bumps on rematch). */
   round: number;
 }

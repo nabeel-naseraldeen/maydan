@@ -13,19 +13,30 @@ import { t } from './strings';
 import { failureMessage } from './failures';
 import { markSeen } from '../content/seen';
 import { shouldShowIosGuide, useApplyUpdateWhenIdle } from '../pwa';
+import { startMusic, stopMusic } from './music';
 import { IosGuide } from './screens/IosGuide';
 import { useLocalGame } from '../session/local';
 import { Game } from './screens/Game';
 import { Home } from './screens/Home';
 import { MatchSetup } from './screens/MatchSetup';
+import { BadgesScreen } from './screens/Badges';
+import { BadgeToast } from './screens/BadgeToast';
+import { useProgress } from './useProgress';
 import { SettingsScreen } from './screens/Settings';
 import { loadSettings, saveSettings, type Settings } from './settings';
-import { CategoriesContext, DigitsContext, SoundContext, type GameView } from './view';
+import {
+  CategoriesContext,
+  DigitsContext,
+  HapticsContext,
+  SoundContext,
+  type GameView,
+} from './view';
 
 type Screen =
   | { name: 'home'; notice?: string }
   | { name: 'settings' }
   | { name: 'setup'; online: boolean }
+  | { name: 'badges' }
   | { name: 'local'; names: [string, string]; config: GameConfig }
   | { name: 'join'; error?: string }
   | { name: 'online'; room: RoomEntry };
@@ -99,12 +110,26 @@ function OnlineMatch({
   ) {
     return <Lobby code={snap.code} onLeave={onLeave} />;
   }
-  return <OnlineGame view={view} onLeave={onLeave} />;
+  return <OnlineGame view={view} code={snap.code} onLeave={onLeave} />;
 }
 
-function OnlineGame({ view, onLeave }: { view: GameView; onLeave: () => void }) {
+function OnlineGame({
+  view,
+  code,
+  onLeave,
+}: {
+  view: GameView;
+  code: string;
+  onLeave: () => void;
+}) {
   useMarkSeen(view);
-  return <Game view={view} onLeave={onLeave} />;
+  const { info, toast, dismiss } = useProgress(view, code);
+  return (
+    <>
+      <Game view={{ ...view, progress: info }} onLeave={onLeave} />
+      {toast && <BadgeToast badge={toast} onDone={dismiss} />}
+    </>
+  );
 }
 
 const JOIN_ERRORS = { not_found: t.roomNotFound, full: t.roomFull, expired: t.roomExpired };
@@ -124,7 +149,19 @@ export function App() {
   const categories = useMemo(() => bank.categories, []);
   const [iosGuide, setIosGuide] = useState(() => shouldShowIosGuide(settings.iosGuideDismissed));
   // New versions are applied only outside a match (home or settings screens).
-  useApplyUpdateWhenIdle(screen.name === 'home' || screen.name === 'settings');
+  useApplyUpdateWhenIdle(
+    screen.name === 'home' || screen.name === 'settings' || screen.name === 'badges',
+  );
+  // background music: on only when enabled and the app is visible
+  useEffect(() => {
+    const sync = () => {
+      if (settings.music && document.visibilityState === 'visible') startMusic();
+      else stopMusic();
+    };
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, [settings.music]);
   const [busy, setBusy] = useState(false);
   const [rejoin, setRejoin] = useState(savedRoom);
   const playerName = settings.name.trim() || t.player1;
@@ -206,9 +243,16 @@ export function App() {
           onDigits={(digits) => update({ digits })}
           sound={settings.sound}
           onSound={(sound) => update({ sound })}
+          music={settings.music}
+          onMusic={(music) => update({ music })}
+          haptics={settings.haptics}
+          onHaptics={(haptics) => update({ haptics })}
           onBack={home}
         />
       );
+      break;
+    case 'badges':
+      body = <BadgesScreen onBack={home} />;
       break;
     case 'setup':
       body = (
@@ -268,25 +312,28 @@ export function App() {
           }}
           onLocal={() => setScreen({ name: 'setup', online: false })}
           onSettings={() => setScreen({ name: 'settings' })}
+          onBadges={() => setScreen({ name: 'badges' })}
         />
       );
   }
 
   return (
-    <SoundContext.Provider value={settings.sound}>
-      <DigitsContext.Provider value={settings.digits}>
-        <CategoriesContext.Provider value={categories}>
-          {body}
-          {iosGuide && (
-            <IosGuide
-              onDismiss={() => {
-                setIosGuide(false);
-                update({ iosGuideDismissed: true });
-              }}
-            />
-          )}
-        </CategoriesContext.Provider>
-      </DigitsContext.Provider>
-    </SoundContext.Provider>
+    <HapticsContext.Provider value={settings.haptics}>
+      <SoundContext.Provider value={settings.sound}>
+        <DigitsContext.Provider value={settings.digits}>
+          <CategoriesContext.Provider value={categories}>
+            {body}
+            {iosGuide && (
+              <IosGuide
+                onDismiss={() => {
+                  setIosGuide(false);
+                  update({ iosGuideDismissed: true });
+                }}
+              />
+            )}
+          </CategoriesContext.Provider>
+        </DigitsContext.Provider>
+      </SoundContext.Provider>
+    </HapticsContext.Provider>
   );
 }

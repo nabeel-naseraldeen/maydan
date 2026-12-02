@@ -1,18 +1,27 @@
 import { t } from '../strings';
 import type { DigitStyle } from '../settings';
 import { playSound } from '../sound';
+import { canVibrate, vibrate } from '../haptics';
 
 export function SettingsScreen({
   digits,
   onDigits,
   sound,
   onSound,
+  music,
+  onMusic,
+  haptics,
+  onHaptics,
   onBack,
 }: {
   digits: DigitStyle;
   onDigits: (d: DigitStyle) => void;
   sound: boolean;
   onSound: (on: boolean) => void;
+  music: boolean;
+  onMusic: (on: boolean) => void;
+  haptics: boolean;
+  onHaptics: (on: boolean) => void;
   onBack: () => void;
 }) {
   return (
@@ -48,6 +57,17 @@ export function SettingsScreen({
             {t.soundOff}
           </button>
         </div>
+        <OnOff label={t.music} value={music} onChange={onMusic} />
+        {canVibrate() && (
+          <OnOff
+            label={t.vibration}
+            value={haptics}
+            onChange={(on) => {
+              onHaptics(on);
+              if (on) void vibrate('correct');
+            }}
+          />
+        )}
         <p>
           {t.version}: <span class="latin">{__APP_VERSION__}</span>
         </p>
@@ -66,5 +86,29 @@ export function SettingsScreen({
         </button>
       </div>
     </div>
+  );
+}
+
+function OnOff({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: boolean;
+  onChange: (on: boolean) => void;
+}) {
+  return (
+    <>
+      <h2 style={{ fontSize: '18px' }}>{label}</h2>
+      <div class="toggle" role="group" aria-label={label}>
+        <button class="btn" aria-pressed={value} onClick={() => onChange(true)}>
+          {t.soundOn}
+        </button>
+        <button class="btn" aria-pressed={!value} onClick={() => onChange(false)}>
+          {t.soundOff}
+        </button>
+      </div>
+    </>
   );
 }

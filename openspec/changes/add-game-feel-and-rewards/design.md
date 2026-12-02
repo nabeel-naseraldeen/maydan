@@ -27,7 +27,7 @@ New events (tile open, golden reveal, lifeline used, turn change, streak) are de
 A player's current streak is computed from the log (consecutive correct answers by that seat; any wrong answer or own timeout resets it). Nothing changes in scoring.
 
 ### D4. Haptics
-A tiny `haptics.ts`: in the Android app use `@capacitor/haptics` (impact/notification styles); in browsers use `navigator.vibrate` with short patterns; otherwise a no-op. `canVibrate()` controls whether the setting is shown. Vibration only follows this device's own outcomes (own answer, own win), not the opponent's.
+A tiny `haptics.ts`: in the Android app use `@capacitor/haptics` (impact/notification styles); in browsers use `navigator.vibrate` with short patterns; otherwise a no-op. `canVibrate()` controls whether the setting is shown; in browsers it also requires a touch device, because desktop Chrome exposes the API without being able to vibrate. Vibration only follows this device's own outcomes (own answer, own win), not the opponent's.
 
 ### D5. Music
 A synthesized, slow, low-volume loop (a few oscillators following a short Arabic-maqam-flavoured phrase, e.g. Hijaz on D) started after a user gesture, faded in and out, paused on `visibilitychange`. Off by default; its own setting. Kept quiet and simple so it does not compete with effects.
@@ -35,7 +35,7 @@ A synthesized, slow, low-volume loop (a few oscillators following a short Arabic
 ### D6. Motion
 CSS-first, as now:
 - Board cascade: `animation-delay` per tile index.
-- Tile-to-card expansion: the View Transitions API where available (Chrome/Android), with a plain pop-in fallback (Safari).
+- Tile-to-card expansion: a CSS scale-and-fade "expand" animation on the question card. (Implementation note: the View Transitions API was planned first, but Preact applies state updates asynchronously, so wrapping them in a view transition is unreliable; the CSS version works the same on every browser.)
 - Score count-up: a small `useCountUp` hook with `requestAnimationFrame`.
 - Timer pulse at 5 s, golden shimmer (gradient sweep), turn banner (slide in/out), streak flame (CSS flicker), staged result reveal (sequential delays).
 

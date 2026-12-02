@@ -29,6 +29,23 @@ export const t = {
   modeClassicHint: 'يجيب صاحب الدور، ولخصمه فرصة سرقة إن أخطأ.',
   modeBuzzerHint: 'يجيب اللاعبان معاً، وأول إجابة صحيحة تفوز. الخطأ يُقصي صاحبه من السؤال.',
   reactions: 'تفاعلات سريعة',
+  newBadge: 'وسام جديد!',
+  badges: 'الأوسمة',
+  badgesProgress: (n: string, total: string) => `حصلت على ${n} من ${total}`,
+  badgesNote: 'تُحتسب الأوسمة والسجلات في المباريات عبر الإنترنت وتُحفظ على هذا الجهاز فقط.',
+  earned: 'حصلت عليه ✓',
+  summary: 'ملخص المباراة',
+  sumCorrect: 'إجابات صحيحة',
+  sumSteals: 'سرقات',
+  sumFastest: 'أسرع إجابة',
+  sumBest: 'أفضل فئة',
+  sumStreak: 'أطول سلسلة',
+  secondsShort: 'ث',
+  vsRecord: (name: string, w: string, l: string, d: string) =>
+    `سجلك أمام ${name} (حسب الاسم): ${w} فوز، ${l} خسارة، ${d} تعادل`,
+  earnedThisMatch: 'أوسمة هذه المباراة',
+  streak: (n: string) => `سلسلة ${n} إجابات صحيحة`,
+  yourTurnNow: 'دورك الآن!',
 
   // categories
   pickTitle: 'اختيار الفئات',
@@ -79,6 +96,8 @@ export const t = {
   sounds: 'المؤثرات الصوتية',
   soundOn: 'تشغيل',
   soundOff: 'إيقاف',
+  music: 'الموسيقى',
+  vibration: 'الاهتزاز',
   licenses: 'تراخيص الخطوط',
 
   // online
