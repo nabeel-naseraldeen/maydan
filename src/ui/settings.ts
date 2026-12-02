@@ -5,10 +5,21 @@ export interface Settings {
   name: string;
   iosGuideDismissed: boolean;
   sound: boolean;
+  /** Background music (off by default). */
+  music: boolean;
+  /** Vibration feedback where supported. */
+  haptics: boolean;
 }
 
 const KEY = 'maydan.settings';
-const DEFAULTS: Settings = { digits: 'arabic', name: '', iosGuideDismissed: false, sound: true };
+const DEFAULTS: Settings = {
+  digits: 'arabic',
+  name: '',
+  iosGuideDismissed: false,
+  sound: true,
+  music: false,
+  haptics: true,
+};
 
 export function loadSettings(): Settings {
   try {
@@ -20,6 +31,8 @@ export function loadSettings(): Settings {
       name: typeof parsed.name === 'string' ? parsed.name : '',
       iosGuideDismissed: parsed.iosGuideDismissed === true,
       sound: parsed.sound !== false,
+      music: parsed.music === true,
+      haptics: parsed.haptics !== false,
     };
   } catch {
     return { ...DEFAULTS };

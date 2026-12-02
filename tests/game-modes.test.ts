@@ -130,7 +130,7 @@ describe('buzzer mode', () => {
     expect(reduce(s, { type: 'answer', seat: 0, option: 1, now: T0 })).toBe(s);
     s = reduce(s, { type: 'answer', seat: 1, option: 1, now: T0 });
     expect(s.scores).toEqual([0, 200]);
-    expect(s.reveal!.picks).toEqual([
+    expect(s.reveal!.picks.map(({ seat, option }) => ({ seat, option }))).toEqual([
       { seat: 0, option: 2 },
       { seat: 1, option: 1 },
     ]);

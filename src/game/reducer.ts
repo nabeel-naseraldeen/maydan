@@ -44,6 +44,7 @@ export function createGame(
     active: null,
     reveal: null,
     round: 1,
+    log: [],
   };
 }
 
@@ -143,8 +144,27 @@ function resolve(
       golden: !!tile.golden,
       picks: attempts,
     },
+    log: [
+      ...(state.log ?? []),
+      {
+        col: a.col,
+        row: a.row,
+        category: state.columns[a.col].categoryId,
+        points: tile.points,
+        golden: !!tile.golden,
+        scoredBy,
+        gained,
+        steal: a.stage === 'steal' && scoredBy !== null,
+        map: !!tile.question.map,
+        attempts,
+      },
+    ],
   };
 }
+
+/** Time taken in the current stage, never more than its limit. */
+const elapsed = (a: ActiveTile, now: number) =>
+  Math.max(0, Math.min(a.limit, now - (a.stageStart ?? a.deadline - a.limit)));
 
 /** Wrong answer or timeout by the turn player in classic mode: hand the tile to the opponent. */
 function startSteal(state: GameState, wrongPick: number | null, now: number): GameState {
@@ -157,9 +177,13 @@ function startSteal(state: GameState, wrongPick: number | null, now: number): Ga
       answerer: other(state.turn),
       deadline: now + STEAL_MS,
       limit: STEAL_MS,
+      stageStart: now,
       hidden: wrongPick === null ? [] : [wrongPick],
       wrongPick,
-      attempts: [...a.attempts, { seat: state.turn, option: wrongPick }],
+      attempts: [
+        ...a.attempts,
+        { seat: state.turn, option: wrongPick, correct: false, ms: elapsed(a, now) },
+      ],
     },
   };
 }
@@ -168,7 +192,7 @@ function startSteal(state: GameState, wrongPick: number | null, now: number): Ga
 function wrong(state: GameState, seat: Seat, option: number | null, now: number): GameState {
   const a = state.active!;
   if (a.stage === 'answer') return startSteal(state, option, now);
-  const attempts = [...a.attempts, { seat, option }];
+  const attempts = [...a.attempts, { seat, option, correct: false, ms: elapsed(a, now) }];
   if (a.stage === 'steal') return resolve(state, null, attempts);
   // buzz: lock this player out; the tile ends when both are locked out
   const locked = [...a.locked, seat];
@@ -231,6 +255,7 @@ export function reduce(state: GameState, action: Action): GameState {
           locked: [],
           deadline: action.now + limit,
           limit,
+          stageStart: action.now,
           hidden: [],
           wrongPick: null,
           double: state.doublePending,
@@ -249,7 +274,7 @@ export function reduce(state: GameState, action: Action): GameState {
       if (action.option === correct) {
         return resolve(state, action.seat, [
           ...a.attempts,
-          { seat: action.seat, option: action.option },
+          { seat: action.seat, option: action.option, correct: true, ms: elapsed(a, action.now) },
         ]);
       }
       return wrong(state, action.seat, action.option, action.now);

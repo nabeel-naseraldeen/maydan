@@ -7,6 +7,7 @@ import { seatName, useCategory, useDigits, useTicker, type GameView } from '../v
 import { LifelineBar } from './Lifelines';
 import { CountryMap } from './CountryMap';
 import { Flag } from './Flag';
+import { revealPhrase } from '../phrases';
 
 export function Question({ view }: { view: GameView }) {
   const { state } = view;
@@ -19,7 +20,7 @@ export function Question({ view }: { view: GameView }) {
   const soundOn = useContext(SoundContext);
   const tickSecs = a ? Math.ceil(Math.max(0, a.deadline - view.hostNow()) / 1000) : 0;
   useEffect(() => {
-    if (soundOn && a && tickSecs > 0 && tickSecs <= 5) playSound('tick');
+    if (soundOn && a && tickSecs > 0 && tickSecs <= 5) playSound('tick', tickSecs);
   }, [tickSecs]);
   if (!pos) return null;
 
@@ -58,10 +59,11 @@ export function Question({ view }: { view: GameView }) {
   } else if (a) {
     status = t.answering(seatName(state, a.answerer!));
   } else if (rv) {
+    const phrase = revealPhrase(state);
     status =
       rv.scoredBy === null
-        ? t.nobody
-        : `${t.correct} ${t.gained(seatName(state, rv.scoredBy), num(rv.gained))}`;
+        ? `${phrase} - ${t.nobody}`
+        : `${phrase} ${t.gained(seatName(state, rv.scoredBy), num(rv.gained))}`;
   }
 
   return (
@@ -85,6 +87,7 @@ export function Question({ view }: { view: GameView }) {
       {a && (
         <div
           class={`timer ${secs <= 5 ? 'low' : ''}`}
+          key={`${a.stage}`}
           role="timer"
           aria-label={`${num(secs)} ${t.seconds}`}
         >

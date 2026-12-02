@@ -21,4 +21,4 @@
 - [x] 4.3 13 new categories (6 per level at 200–600, 4 at 800) and 4 questions at 800 for each existing category; verify `check:content`, fact-check and the sources workflow
 
 ## 5. Release
-- [ ] 5.1 Lint, typecheck, tests, build and CI green; merge to main and confirm the deployed build contains the new categories
+- [x] 5.1 Lint, typecheck, tests, build and CI green; merge to main and confirm the deployed build contains the new categories

@@ -117,7 +117,7 @@ describe('buzzer timing on the host', () => {
     host.intent(0, { type: 'answer', option: correct, at: t0 + 350 });
     vi.advanceTimersByTime(BUZZ_WINDOW_MS + 10);
     // guest's wrong answer (t0+300) is applied first, then the host's correct one
-    expect(host.state.reveal?.picks).toEqual([
+    expect(host.state.reveal?.picks.map(({ seat, option }) => ({ seat, option }))).toEqual([
       { seat: 1, option: (correct + 1) % 4 },
       { seat: 0, option: correct },
     ]);

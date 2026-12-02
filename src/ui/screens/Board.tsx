@@ -10,6 +10,8 @@ export function Board({ view }: { view: GameView }) {
   const mine = view.mySeats.includes(state.turn);
   const paused = view.online?.paused ?? false;
   const canAct = mine && state.phase === 'board' && !paused;
+  // the entrance cascade plays only on a new board
+  const fresh = state.columns.every((c) => c.tiles.every((x) => !x.closed));
   return (
     <>
       <div class="banner" role="status">
@@ -21,8 +23,13 @@ export function Board({ view }: { view: GameView }) {
       {state.timeCutOn !== null && (
         <div class="banner warn">{t.timeCutArmed(seatName(state, state.timeCutOn))}</div>
       )}
+      {(state.log?.length ?? 0) > 0 && (
+        <div class={`turn-sweep p${state.turn}`} aria-hidden="true">
+          {mine && view.mode === 'online' ? t.yourTurnNow : t.turnOf(seatName(state, state.turn))}
+        </div>
+      )}
       <div
-        class="board"
+        class={`board ${fresh ? 'fresh' : ''}`}
         style={{
           '--cols': state.columns.length,
           '--cols-narrow':
@@ -40,6 +47,7 @@ export function Board({ view }: { view: GameView }) {
               {col.tiles.map((tile, ri) => (
                 <button
                   key={ri}
+                  style={{ '--i': ri * state.columns.length + ci }}
                   class={`tile ${tile.closed ? 'closed' : ''} ${tile.wonBy !== null ? `p${tile.wonBy}` : ''}`}
                   disabled={!canAct || tile.closed}
                   aria-label={`${c.name} ${num(tile.points)} ${t.points}`}
