@@ -1,0 +1,222 @@
+[
+  {
+    "id": "landmarks-200-01",
+    "category": "landmarks",
+    "points": 200,
+    "question": "في أي مدينة يقع برج إيفل؟",
+    "options": ["باريس", "لندن", "روما", "مدريد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "verified": true
+  },
+  {
+    "id": "landmarks-200-02",
+    "category": "landmarks",
+    "points": 200,
+    "question": "في أي مدينة يقع برج خليفة؟",
+    "options": ["دبي", "أبوظبي", "الدوحة", "الرياض"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "verified": true
+  },
+  {
+    "id": "landmarks-200-03",
+    "category": "landmarks",
+    "points": 200,
+    "question": "في أي بلد يقع تاج محل؟",
+    "options": ["الهند", "باكستان", "إيران", "بنغلاديش"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Taj_Mahal",
+    "verified": true
+  },
+  {
+    "id": "landmarks-200-04",
+    "category": "landmarks",
+    "points": 200,
+    "question": "في أي مدينة يقع الكولوسيوم؟",
+    "options": ["روما", "أثينا", "إسطنبول", "نابولي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Colosseum",
+    "verified": true
+  },
+  {
+    "id": "landmarks-200-05",
+    "category": "landmarks",
+    "points": 200,
+    "question": "في أي مدينة يقع تمثال الحرية؟",
+    "options": ["نيويورك", "واشنطن", "باريس", "بوسطن"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+    "verified": true
+  },
+  {
+    "id": "landmarks-200-06",
+    "category": "landmarks",
+    "points": 200,
+    "question": "في أي مدينة تقع ساعة «بيغ بن»؟",
+    "options": ["لندن", "باريس", "برلين", "دبلن"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Big_Ben",
+    "verified": true
+  },
+  {
+    "id": "landmarks-400-01",
+    "category": "landmarks",
+    "points": 400,
+    "question": "في أي مدينة يقع قصر الحمراء؟",
+    "options": ["غرناطة", "قرطبة", "إشبيلية", "طليطلة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Alhambra",
+    "verified": true
+  },
+  {
+    "id": "landmarks-400-02",
+    "category": "landmarks",
+    "points": 400,
+    "question": "في أي بلد تقع مدينة «ماتشو بيتشو» الأثرية؟",
+    "options": ["البيرو", "المكسيك", "بوليفيا", "تشيلي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Machu_Picchu",
+    "verified": true
+  },
+  {
+    "id": "landmarks-400-03",
+    "category": "landmarks",
+    "points": 400,
+    "question": "في أي بلد يقع معبد «أنغكور وات»؟",
+    "options": ["كمبوديا", "تايلاند", "فيتنام", "لاوس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Angkor_Wat",
+    "verified": true
+  },
+  {
+    "id": "landmarks-400-04",
+    "category": "landmarks",
+    "points": 400,
+    "question": "في أي مدينة تقع «آيا صوفيا»؟",
+    "options": ["إسطنبول", "أنقرة", "أثينا", "القاهرة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+    "verified": true
+  },
+  {
+    "id": "landmarks-400-05",
+    "category": "landmarks",
+    "points": 400,
+    "question": "في أي مدينة تقع كنيسة «ساغرادا فاميليا»؟",
+    "options": ["برشلونة", "مدريد", "لشبونة", "روما"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+    "verified": true
+  },
+  {
+    "id": "landmarks-400-06",
+    "category": "landmarks",
+    "points": 400,
+    "question": "في أي مدينة يقع تمثال «المسيح الفادي» على قمة جبل؟",
+    "options": ["ريو دي جانيرو", "بوينس آيرس", "ليما", "ساو باولو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
+    "verified": true
+  },
+  {
+    "id": "landmarks-600-01",
+    "category": "landmarks",
+    "points": 600,
+    "question": "في أي بلد تقع مدينة «تشيتشن إيتزا» لحضارة المايا؟",
+    "options": ["المكسيك", "غواتيمالا", "البيرو", "كولومبيا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Chichen_Itza",
+    "verified": true
+  },
+  {
+    "id": "landmarks-600-02",
+    "category": "landmarks",
+    "points": 600,
+    "question": "في أي بلد تقع قلعة «نويشفانشتاين»؟",
+    "options": ["ألمانيا", "النمسا", "سويسرا", "فرنسا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle",
+    "verified": true
+  },
+  {
+    "id": "landmarks-600-03",
+    "category": "landmarks",
+    "points": 600,
+    "question": "في أي بلد يقع معبدا «أبو سمبل»؟",
+    "options": ["مصر", "السودان", "الأردن", "ليبيا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abu_Simbel",
+    "verified": true
+  },
+  {
+    "id": "landmarks-600-04",
+    "category": "landmarks",
+    "points": 600,
+    "question": "في أي بلد تقع آثار «برسبوليس»؟",
+    "options": ["إيران", "العراق", "تركيا", "أفغانستان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Persepolis",
+    "verified": true
+  },
+  {
+    "id": "landmarks-600-05",
+    "category": "landmarks",
+    "points": 600,
+    "question": "في أي بلد تقع جزيرة «مون سان ميشيل»؟",
+    "options": ["فرنسا", "إيطاليا", "إسبانيا", "بلجيكا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mont-Saint-Michel",
+    "verified": true
+  },
+  {
+    "id": "landmarks-600-06",
+    "category": "landmarks",
+    "points": 600,
+    "question": "في أي بلد يقع «الجامع الكبير في جينيه» المبني من الطين؟",
+    "options": ["مالي", "النيجر", "السنغال", "تشاد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Great_Mosque_of_Djenn%C3%A9",
+    "verified": true
+  },
+  {
+    "id": "landmarks-800-01",
+    "category": "landmarks",
+    "points": 800,
+    "question": "في أي بلد يقع معبد «بوروبودور»؟",
+    "options": ["إندونيسيا", "ماليزيا", "تايلاند", "ميانمار"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Borobudur",
+    "verified": true
+  },
+  {
+    "id": "landmarks-800-02",
+    "category": "landmarks",
+    "points": 800,
+    "question": "إلى أي بلد تتبع «جزيرة الفصح» وتماثيل «مواي»؟",
+    "options": ["تشيلي", "البيرو", "نيوزيلندا", "الإكوادور"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Moai",
+    "verified": true
+  },
+  {
+    "id": "landmarks-800-03",
+    "category": "landmarks",
+    "points": 800,
+    "question": "في أي بلد يقع موقع «غوبكلي تبه» الأثري؟",
+    "options": ["تركيا", "سوريا", "العراق", "إيران"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe",
+    "verified": true
+  },
+  {
+    "id": "landmarks-800-04",
+    "category": "landmarks",
+    "points": 800,
+    "question": "في أي بلد تقع كنائس «لاليبيلا» المنحوتة في الصخر؟",
+    "options": ["إثيوبيا", "إريتريا", "مصر", "السودان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Lalibela",
+    "verified": true
+  }
+]

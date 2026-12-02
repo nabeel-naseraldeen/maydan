@@ -298,5 +298,45 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Emperor_penguin",
     "verified": true
+  },
+  {
+    "id": "animals-800-01",
+    "category": "animals",
+    "points": 800,
+    "question": "أي حيوان يملك أطول فترة حمل بين الثدييات البرية (نحو 22 شهراً)؟",
+    "options": ["الفيل الأفريقي", "الزرافة", "الكركدن", "الحوت الأزرق"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Elephant",
+    "verified": true
+  },
+  {
+    "id": "animals-800-02",
+    "category": "animals",
+    "points": 800,
+    "question": "ما الطائر الذي تقع فتحتا أنفه عند طرف منقاره؟",
+    "options": ["الكيوي", "الطوقان", "البجع", "الطنان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Kiwi_(bird)",
+    "verified": true
+  },
+  {
+    "id": "animals-800-03",
+    "category": "animals",
+    "points": 800,
+    "question": "كم حجرة في معدة البقرة؟",
+    "options": ["4", "2", "3", "1"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ruminant",
+    "verified": true
+  },
+  {
+    "id": "animals-800-04",
+    "category": "animals",
+    "points": 800,
+    "question": "أي هذه الحيوانات أقرب جينياً إلى الإنسان؟",
+    "options": ["الشمبانزي", "الغوريلا", "إنسان الغاب", "البابون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Chimpanzee",
+    "verified": true
   }
 ]

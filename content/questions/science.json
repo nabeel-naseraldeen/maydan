@@ -458,5 +458,45 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ganymede_(moon)",
     "verified": true
+  },
+  {
+    "id": "science-800-01",
+    "category": "science",
+    "points": 800,
+    "question": "ما العنصر الأكثر وفرة في الكون؟",
+    "options": ["الهيدروجين", "الهيليوم", "الأكسجين", "الكربون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abundance_of_the_chemical_elements",
+    "verified": true
+  },
+  {
+    "id": "science-800-02",
+    "category": "science",
+    "points": 800,
+    "question": "ما الجسيم الذي أُعلن اكتشافه عام 2012 في مصادم الهادرونات الكبير؟",
+    "options": ["بوزون هيغز", "الكوارك العلوي", "النيوترينو", "البوزيترون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Higgs_boson",
+    "verified": true
+  },
+  {
+    "id": "science-800-03",
+    "category": "science",
+    "points": 800,
+    "question": "كم تبلغ درجة الصفر المطلق بالمقياس المئوي؟",
+    "options": ["-273.15", "-100", "-459.67", "0"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Absolute_zero",
+    "verified": true
+  },
+  {
+    "id": "science-800-04",
+    "category": "science",
+    "points": 800,
+    "question": "من نشر الجدول الدوري الحديث للعناصر عام 1869؟",
+    "options": ["ديمتري مندلييف", "أنطوان لافوازييه", "جون دالتون", "إرنست رذرفورد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev",
+    "verified": true
   }
 ]

@@ -21,7 +21,14 @@ export function Board({ view }: { view: GameView }) {
       {state.timeCutOn !== null && (
         <div class="banner warn">{t.timeCutArmed(seatName(state, state.timeCutOn))}</div>
       )}
-      <div class="board" style={{ '--cols': state.columns.length }}>
+      <div
+        class="board"
+        style={{
+          '--cols': state.columns.length,
+          '--cols-narrow':
+            state.columns.length > 6 ? Math.ceil(state.columns.length / 2) : state.columns.length,
+        }}
+      >
         {state.columns.map((col, ci) => {
           const c = category(col.categoryId);
           return (

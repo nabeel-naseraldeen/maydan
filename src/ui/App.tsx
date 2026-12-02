@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { bank } from '../content/shipped';
-import { createGame, totalPicks } from '../game';
+import { createGame, type GameConfig } from '../game';
+import { categoriesFor } from '../content/bank';
 import { getBackend } from '../net/backend';
 import { createWithUniqueCode } from '../net/code';
 import { forgetRoom, roomLikelyExpired, savedRoom } from '../session/online';
@@ -16,7 +17,7 @@ import { IosGuide } from './screens/IosGuide';
 import { useLocalGame } from '../session/local';
 import { Game } from './screens/Game';
 import { Home } from './screens/Home';
-import { LocalSetup } from './screens/LocalSetup';
+import { MatchSetup } from './screens/MatchSetup';
 import { SettingsScreen } from './screens/Settings';
 import { loadSettings, saveSettings, type Settings } from './settings';
 import { CategoriesContext, DigitsContext, SoundContext, type GameView } from './view';
@@ -24,8 +25,8 @@ import { CategoriesContext, DigitsContext, SoundContext, type GameView } from '.
 type Screen =
   | { name: 'home'; notice?: string }
   | { name: 'settings' }
-  | { name: 'local-setup' }
-  | { name: 'local'; names: [string, string] }
+  | { name: 'setup'; online: boolean }
+  | { name: 'local'; names: [string, string]; config: GameConfig }
   | { name: 'join'; error?: string }
   | { name: 'online'; room: RoomEntry };
 
@@ -54,8 +55,16 @@ function useMarkSeen(view: GameView) {
   }, [round, columns.length]);
 }
 
-function LocalMatch({ names, onLeave }: { names: [string, string]; onLeave: () => void }) {
-  const view = useLocalGame(bank, names);
+function LocalMatch({
+  names,
+  config,
+  onLeave,
+}: {
+  names: [string, string];
+  config: GameConfig;
+  onLeave: () => void;
+}) {
+  const view = useLocalGame(bank, names, config);
   useMarkSeen(view);
   return <Game view={view} onLeave={onLeave} />;
 }
@@ -104,7 +113,8 @@ export function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
   const online = useOnline();
-  const canPlay = bank.categories.length >= totalPicks();
+  // the shortest match needs 4 categories
+  const canPlay = categoriesFor(bank, 3).length >= 4;
   const update = (patch: Partial<Settings>) => {
     const next = { ...settings, ...patch };
     setSettings(next);
@@ -126,14 +136,15 @@ export function App() {
     return null;
   };
 
-  const createRoom = async () => {
+  const createRoom = async (config: GameConfig) => {
     const blocked = onlineBlocker();
     if (blocked) return setScreen({ name: 'home', notice: blocked });
     setBusy(true);
     try {
       const state = createGame(
-        bank.categories.map((c) => c.id),
+        categoriesFor(bank, config.tiers).map((c) => c.id),
         [settings.name.trim() || t.player1, ''],
+        config,
       );
       const code = await createWithUniqueCode((c) => backend!.createRoom(c, state));
       setScreen({ name: 'online', room: { code, seat: 0, state, version: 1 } });
@@ -199,17 +210,22 @@ export function App() {
         />
       );
       break;
-    case 'local-setup':
+    case 'setup':
       body = (
-        <LocalSetup
+        <MatchSetup
+          online={screen.online}
+          bank={bank}
           firstName={settings.name}
+          busy={busy}
           onBack={home}
-          onStart={(names) => setScreen({ name: 'local', names })}
+          onStart={({ names, config }) =>
+            screen.online ? void createRoom(config) : setScreen({ name: 'local', names, config })
+          }
         />
       );
       break;
     case 'local':
-      body = <LocalMatch names={screen.names} onLeave={home} />;
+      body = <LocalMatch names={screen.names} config={screen.config} onLeave={home} />;
       break;
     case 'join':
       body = (
@@ -240,12 +256,17 @@ export function App() {
             forgetRoom();
             setRejoin(null);
           }}
-          onCreate={() => void createRoom()}
+          onCreate={() => {
+            const blocked = onlineBlocker();
+            setScreen(
+              blocked ? { name: 'home', notice: blocked } : { name: 'setup', online: true },
+            );
+          }}
           onJoin={() => {
             const blocked = onlineBlocker();
             setScreen(blocked ? { name: 'home', notice: blocked } : { name: 'join' });
           }}
-          onLocal={() => setScreen({ name: 'local-setup' })}
+          onLocal={() => setScreen({ name: 'setup', online: false })}
           onSettings={() => setScreen({ name: 'settings' })}
         />
       );

@@ -24,6 +24,33 @@ export function useOnlineGame(
     [backend, room],
   );
   const [snap, setSnap] = useState(ctl.snap);
+  const [shown, setShown] = useState<NonNullable<GameView['reactions']>['shown']>([null, null]);
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const off = ctl.subscribeReactions((r) => {
+      setShown((cur) => {
+        const next = [...cur] as typeof cur;
+        next[r.seat] = { emoji: r.emoji, id: r.id };
+        return next;
+      });
+      timers.push(
+        setTimeout(
+          () =>
+            setShown((cur) => {
+              if (cur[r.seat]?.id !== r.id) return cur;
+              const next = [...cur] as typeof cur;
+              next[r.seat] = null;
+              return next;
+            }),
+          2500,
+        ),
+      );
+    });
+    return () => {
+      off();
+      timers.forEach(clearTimeout);
+    };
+  }, [ctl]);
   useEffect(() => {
     const off = ctl.subscribe((s) => {
       setSnap(s);
@@ -43,6 +70,7 @@ export function useOnlineGame(
         hostNow: ctl.hostNow,
         mode: 'online',
         online: { code: snap.code, opponentConnected: snap.opponentConnected, paused: snap.paused },
+        reactions: { send: (emoji) => void ctl.react(emoji), shown },
       }
     : null;
   return { view, snap };

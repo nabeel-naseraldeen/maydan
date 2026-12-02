@@ -303,5 +303,45 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hertz",
     "verified": true
+  },
+  {
+    "id": "inventions-800-01",
+    "category": "inventions",
+    "points": 800,
+    "question": "من صنع أول بطارية كهربائية (العمود الفولتي) عام 1800؟",
+    "options": ["أليساندرو فولتا", "لويجي غالفاني", "مايكل فاراداي", "بنجامين فرانكلين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Alessandro_Volta",
+    "verified": true
+  },
+  {
+    "id": "inventions-800-02",
+    "category": "inventions",
+    "points": 800,
+    "question": "ما متصفح الويب الرسومي الذي نشر الإنترنت على نطاق واسع عام 1993؟",
+    "options": ["موزاييك", "نتسكيب", "إنترنت إكسبلورر", "أوبرا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mosaic_(web_browser)",
+    "verified": true
+  },
+  {
+    "id": "inventions-800-03",
+    "category": "inventions",
+    "points": 800,
+    "question": "من اخترع الفونوغراف (الحاكي) عام 1877؟",
+    "options": ["توماس إديسون", "ألكسندر غراهام بيل", "إميل برلينر", "نيكولا تسلا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Phonograph",
+    "verified": true
+  },
+  {
+    "id": "inventions-800-04",
+    "category": "inventions",
+    "points": 800,
+    "question": "ما اسم آلة التشفير الألمانية التي فكّ الحلفاء رموزها في الحرب العالمية الثانية؟",
+    "options": ["إنيغما", "لورنز", "بومب", "كولوسس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Enigma_machine",
+    "verified": true
   }
 ]

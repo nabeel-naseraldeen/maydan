@@ -43,5 +43,70 @@
     "id": "inventions",
     "name": "اختراعات وتقنية",
     "icon": "💡"
+  },
+  {
+    "id": "flags",
+    "name": "أعلام",
+    "icon": "🚩"
+  },
+  {
+    "id": "proverbs",
+    "name": "أمثال شعبية",
+    "icon": "💬"
+  },
+  {
+    "id": "riddles",
+    "name": "ألغاز",
+    "icon": "🧩"
+  },
+  {
+    "id": "landmarks",
+    "name": "معالم العالم",
+    "icon": "🗼"
+  },
+  {
+    "id": "space",
+    "name": "الفضاء",
+    "icon": "🚀"
+  },
+  {
+    "id": "body",
+    "name": "جسم الإنسان",
+    "icon": "🫀"
+  },
+  {
+    "id": "arabic",
+    "name": "لغة عربية",
+    "icon": "✍️"
+  },
+  {
+    "id": "classics",
+    "name": "فن كلاسيكي",
+    "icon": "🎬"
+  },
+  {
+    "id": "football",
+    "name": "تاريخ كرة القدم",
+    "icon": "🏆"
+  },
+  {
+    "id": "capitals",
+    "name": "عواصم",
+    "icon": "🏙️"
+  },
+  {
+    "id": "logic",
+    "name": "رياضيات ومنطق",
+    "icon": "🔢"
+  },
+  {
+    "id": "quotes",
+    "name": "من القائل؟",
+    "icon": "🗣️"
+  },
+  {
+    "id": "islamic",
+    "name": "إسلاميات",
+    "icon": "🕌"
   }
 ]

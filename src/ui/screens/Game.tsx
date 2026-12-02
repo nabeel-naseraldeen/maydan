@@ -2,6 +2,7 @@ import { useContext, useEffect, useRef } from 'preact/hooks';
 import type { GameState } from '../../game';
 import { playSound, soundEvents } from '../sound';
 import { t } from '../strings';
+import { REACTIONS } from '../../session/online';
 import { SoundContext } from '../view';
 import type { GameView } from '../view';
 import { Board } from './Board';
@@ -32,6 +33,15 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
       </div>
       {view.online?.paused && <div class="banner warn">{t.paused}</div>}
       <Scores view={view} />
+      {view.reactions && state.phase !== 'ended' && (
+        <div class="reactions" role="group" aria-label={t.reactions}>
+          {REACTIONS.map((e) => (
+            <button key={e} onClick={() => view.reactions!.send(e)} aria-label={e}>
+              {e}
+            </button>
+          ))}
+        </div>
+      )}
       {(state.phase === 'categories' || state.phase === 'building') && <Categories view={view} />}
       {state.phase === 'board' && <Board view={view} />}
       {(state.phase === 'question' || state.phase === 'reveal') && <Question view={view} />}

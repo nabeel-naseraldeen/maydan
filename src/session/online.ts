@@ -9,6 +9,15 @@ export const HOST_GRACE_MS = 5000;
 /** How long the guest waits for the host to reflect a move before sending it again. */
 export const RESEND_MS = 1500;
 export const MAX_RESENDS = 5;
+/** Quick reactions a player can send, and how often. */
+export const REACTIONS = ['👏', '😂', '😮', '🔥', '😢', '🤔'] as const;
+export const REACTION_GAP_MS = 1000;
+
+export interface Reaction {
+  seat: Seat;
+  emoji: string;
+  id: number;
+}
 
 export interface OnlineSnapshot {
   state: GameState | null;
@@ -35,9 +44,15 @@ export class OnlineController {
   /** Estimated host clock minus local clock (guest only); never under-estimates host time. */
   private offset = 0;
   private bestRtt = Infinity;
+  /** Best estimate of host clock minus local clock (midpoint of the fastest ping). */
+  private midOffset = 0;
+  private reactionListeners = new Set<(r: Reaction) => void>();
+  private lastReaction = 0;
+  private reactionId = 0;
   /** Guest move not yet reflected in a newer host state. */
   private pending: { intent: Intent; version: number; tries: number } | null = null;
   private resendTimer: ReturnType<typeof setTimeout> | null = null;
+  private pingTimer: ReturnType<typeof setInterval> | null = null;
   private onVisible = () => {
     if (typeof document !== 'undefined' && document.visibilityState === 'visible') this.resync();
   };
@@ -95,11 +110,38 @@ export class OnlineController {
       this.engine.load(initial);
     } else {
       this.hello();
+      // keep refining the clock estimate used for buzzer timing
+      this.pingTimer = setInterval(() => this.channel?.send({ t: 'ping', at: Date.now() }), 5000);
     }
+  }
+
+  /** Host-clock time used to order buzzer answers fairly. */
+  fairNow = (): number => Date.now() + (this.snap.seat === 0 ? 0 : this.midOffset);
+
+  subscribeReactions(fn: (r: Reaction) => void): () => void {
+    this.reactionListeners.add(fn);
+    return () => this.reactionListeners.delete(fn);
+  }
+
+  /** Send a quick reaction (at most one per REACTION_GAP_MS); returns false if rate-limited. */
+  react(emoji: string): boolean {
+    if (!(REACTIONS as readonly string[]).includes(emoji)) return false;
+    const now = Date.now();
+    if (now - this.lastReaction < REACTION_GAP_MS) return false;
+    this.lastReaction = now;
+    this.channel?.send({ t: 'react', seat: this.snap.seat, emoji });
+    this.showReaction(this.snap.seat, emoji);
+    return true;
+  }
+
+  private showReaction(seat: Seat, emoji: string) {
+    const r = { seat, emoji, id: ++this.reactionId };
+    for (const fn of this.reactionListeners) fn(r);
   }
 
   send(seat: Seat, intent: Intent): void {
     if (seat !== this.snap.seat || this.snap.paused) return;
+    if (intent.type === 'answer') intent = { ...intent, at: this.fairNow() };
     if (this.engine) {
       this.engine.intent(0, intent);
       return;
@@ -141,11 +183,13 @@ export class OnlineController {
     this.closed = true;
     if (this.pauseTimer) clearTimeout(this.pauseTimer);
     if (this.resendTimer) clearTimeout(this.resendTimer);
+    if (this.pingTimer) clearInterval(this.pingTimer);
     if (typeof document !== 'undefined')
       document.removeEventListener('visibilitychange', this.onVisible);
     this.engine?.dispose();
     this.channel?.close();
     this.listeners.clear();
+    this.reactionListeners.clear();
   }
 
   private set(patch: Partial<OnlineSnapshot>) {
@@ -169,6 +213,11 @@ export class OnlineController {
   }
 
   private onMessage(m: NetMessage) {
+    if (m.t === 'react') {
+      const other: Seat = this.snap.seat === 0 ? 1 : 0;
+      if ((REACTIONS as readonly string[]).includes(m.emoji)) this.showReaction(other, m.emoji);
+      return;
+    }
     if (this.engine) {
       // host side
       switch (m.t) {
@@ -203,6 +252,7 @@ export class OnlineController {
         // hostAt was read somewhere between our send and receive: hostAt - at is an
         // upper bound of the offset, so the guest's countdown can only run short, never long.
         this.offset = m.hostAt - m.at;
+        this.midOffset = m.hostAt - (m.at + rtt / 2);
       }
     }
   }

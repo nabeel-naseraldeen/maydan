@@ -1,11 +1,12 @@
 import { useContext, useEffect } from 'preact/hooks';
-import { canUseLifeline } from '../../game';
+import { canUseLifeline, type Seat } from '../../game';
 import { playSound } from '../sound';
 import { SoundContext } from '../view';
 import { t } from '../strings';
 import { seatName, useCategory, useDigits, useTicker, type GameView } from '../view';
 import { LifelineBar } from './Lifelines';
 import { CountryMap } from './CountryMap';
+import { Flag } from './Flag';
 
 export function Question({ view }: { view: GameView }) {
   const { state } = view;
@@ -24,14 +25,23 @@ export function Question({ view }: { view: GameView }) {
 
   const tile = state.columns[pos.col].tiles[pos.row];
   const q = tile.question;
-  const answerer = a?.answerer;
-  const iAnswer = a !== null && answerer !== undefined && view.mySeats.includes(answerer);
+  const buzz = a?.stage === 'buzz';
+  // the seat this device answers for right now (null if it may not answer)
+  const answerer: Seat | null = !a
+    ? null
+    : buzz
+      ? (view.mySeats.find((s) => !a.locked.includes(s)) ?? null)
+      : a.answerer !== null && view.mySeats.includes(a.answerer)
+        ? a.answerer
+        : null;
+  const iAnswer = answerer !== null;
   const paused = view.online?.paused ?? false;
   const remainingMs = a ? Math.max(0, a.deadline - view.hostNow()) : 0;
   const secs = Math.ceil(remainingMs / 1000);
   const hidden = a && iAnswer ? a.hidden : [];
   const wrongShown = new Set<number>();
   if (a?.stage === 'steal' && a.wrongPick !== null) wrongShown.add(a.wrongPick);
+  if (buzz) for (const p of a.attempts) if (p.option !== null) wrongShown.add(p.option);
   if (rv)
     for (const p of rv.picks)
       if (p.option !== null && p.option !== rv.correct) wrongShown.add(p.option);
@@ -41,9 +51,12 @@ export function Question({ view }: { view: GameView }) {
   if (a?.stage === 'steal') {
     statusClass += ' steal';
     status =
-      iAnswer && view.mode === 'online' ? t.stealYou : t.stealBanner(seatName(state, a.answerer));
+      iAnswer && view.mode === 'online' ? t.stealYou : t.stealBanner(seatName(state, a.answerer!));
+  } else if (buzz) {
+    statusClass += ' steal';
+    status = a.locked.length ? t.buzzLocked(seatName(state, a.locked[0])) : t.buzzOpen;
   } else if (a) {
-    status = t.answering(seatName(state, a.answerer));
+    status = t.answering(seatName(state, a.answerer!));
   } else if (rv) {
     status =
       rv.scoredBy === null
@@ -61,12 +74,14 @@ export function Question({ view }: { view: GameView }) {
           {num(tile.points)} {t.points}
         </span>
       </div>
+      {tile.golden && (a || rv) && <div class="banner golden">{t.goldenTile}</div>}
       {a?.double && <div class="banner warn">{t.doubleActive}</div>}
       {a && a.stage === 'answer' && a.limit < 30_000 && (
         <div class="banner warn">{t.timeCutActive}</div>
       )}
       <div class="qtext">{text(q.question)}</div>
       {q.map && <CountryMap id={q.map} />}
+      {q.flag && <Flag code={q.flag} />}
       {a && (
         <div
           class={`timer ${secs <= 5 ? 'low' : ''}`}
@@ -94,7 +109,7 @@ export function Question({ view }: { view: GameView }) {
               class={cls}
               disabled={!iAnswer || paused || hidden.includes(i) || wrongShown.has(i)}
               onClick={() =>
-                answerer !== undefined && view.send(answerer, { type: 'answer', option: i })
+                answerer !== null && view.send(answerer, { type: 'answer', option: i })
               }
             >
               {text(opt)}
@@ -107,7 +122,7 @@ export function Question({ view }: { view: GameView }) {
           {t.correctWas}: {text(q.options[rv.correct])}
         </div>
       )}
-      {a && iAnswer && answerer !== undefined && !paused && (
+      {a && answerer !== null && !buzz && !paused && (
         <LifelineBar view={view} seat={answerer} avail={canUseLifeline(state, answerer)} />
       )}
     </div>

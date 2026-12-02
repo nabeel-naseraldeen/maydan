@@ -448,5 +448,45 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Touchdown",
     "verified": true
+  },
+  {
+    "id": "sport-800-01",
+    "category": "sport",
+    "points": 800,
+    "question": "في أي عام أُقيمت أول دورة ألعاب أولمبية شتوية؟",
+    "options": ["1924", "1908", "1936", "1952"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1924_Winter_Olympics",
+    "verified": true
+  },
+  {
+    "id": "sport-800-02",
+    "category": "sport",
+    "points": 800,
+    "question": "كم دقيقة مدة الجولة في الملاكمة الاحترافية للرجال؟",
+    "options": ["3", "2", "4", "5"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Boxing",
+    "verified": true
+  },
+  {
+    "id": "sport-800-03",
+    "category": "sport",
+    "points": 800,
+    "question": "كم قدماً تبعد القواعد عن بعضها في ملعب البيسبول؟",
+    "options": ["90", "60", "100", "120"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Baseball_field",
+    "verified": true
+  },
+  {
+    "id": "sport-800-04",
+    "category": "sport",
+    "points": 800,
+    "question": "كم وزن كرة القدم الرسمية تقريباً قبل المباراة؟",
+    "options": ["410 إلى 450 غراماً", "300 إلى 350 غراماً", "500 إلى 550 غراماً", "600 إلى 650 غراماً"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ball_(association_football)",
+    "verified": true
   }
 ]

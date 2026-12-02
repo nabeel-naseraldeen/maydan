@@ -1,0 +1,222 @@
+[
+  {
+    "id": "classics-200-01",
+    "category": "classics",
+    "points": 200,
+    "question": "من المطربة الملقبة بـ«كوكب الشرق»؟",
+    "options": ["أم كلثوم", "فيروز", "وردة", "صباح"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Umm_Kulthum",
+    "verified": true
+  },
+  {
+    "id": "classics-200-02",
+    "category": "classics",
+    "points": 200,
+    "question": "من المطربة اللبنانية الملقبة بـ«سفيرتنا إلى النجوم»؟",
+    "options": ["فيروز", "صباح", "ماجدة الرومي", "نجاة الصغيرة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Fairuz",
+    "verified": true
+  },
+  {
+    "id": "classics-200-03",
+    "category": "classics",
+    "points": 200,
+    "question": "من المطرب الملقب بـ«العندليب الأسمر»؟",
+    "options": ["عبد الحليم حافظ", "فريد الأطرش", "محمد عبد الوهاب", "وديع الصافي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abdel_Halim_Hafez",
+    "verified": true
+  },
+  {
+    "id": "classics-200-04",
+    "category": "classics",
+    "points": 200,
+    "question": "من الممثل السوري الذي اشتهر بشخصية «غوار الطوشة»؟",
+    "options": ["دريد لحام", "نهاد قلعي", "ياسر العظمة", "عبد الرحمن آل رشي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Duraid_Lahham",
+    "verified": true
+  },
+  {
+    "id": "classics-200-05",
+    "category": "classics",
+    "points": 200,
+    "question": "من الممثل المصري الملقب بـ«الزعيم»؟",
+    "options": ["عادل إمام", "أحمد زكي", "نور الشريف", "محمود عبد العزيز"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Adel_Emam",
+    "verified": true
+  },
+  {
+    "id": "classics-200-06",
+    "category": "classics",
+    "points": 200,
+    "question": "من مخرج فيلم «الرسالة» عام 1976؟",
+    "options": ["مصطفى العقاد", "يوسف شاهين", "صلاح أبو سيف", "حسن الإمام"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/The_Message_(1976_film)",
+    "verified": true
+  },
+  {
+    "id": "classics-400-01",
+    "category": "classics",
+    "points": 400,
+    "question": "من لحّن أغنية «إنت عمري» لأم كلثوم؟",
+    "options": ["محمد عبد الوهاب", "رياض السنباطي", "بليغ حمدي", "زكريا أحمد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Enta_Omri",
+    "verified": true
+  },
+  {
+    "id": "classics-400-02",
+    "category": "classics",
+    "points": 400,
+    "question": "من أدى دور «عمر المختار» في فيلم «أسد الصحراء»؟",
+    "options": ["أنتوني كوين", "عمر الشريف", "أوليفر ريد", "رود ستايغر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Lion_of_the_Desert",
+    "verified": true
+  },
+  {
+    "id": "classics-400-03",
+    "category": "classics",
+    "points": 400,
+    "question": "ما المسلسل الكويتي الكوميدي الشهير (1977) من بطولة عبد الحسين عبد الرضا وسعد الفرج؟",
+    "options": ["درب الزلق", "على الدنيا السلام", "خالتي قماشة", "الأقدار"],
+    "answer": 0,
+    "source": "https://ar.wikipedia.org/wiki/%D8%AF%D8%B1%D8%A8_%D8%A7%D9%84%D8%B2%D9%84%D9%82",
+    "verified": true
+  },
+  {
+    "id": "classics-400-04",
+    "category": "classics",
+    "points": 400,
+    "question": "من مخرج فيلم «باب الحديد» (1958) الذي مثّل فيه أيضاً؟",
+    "options": ["يوسف شاهين", "صلاح أبو سيف", "هنري بركات", "كمال الشيخ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cairo_Station",
+    "verified": true
+  },
+  {
+    "id": "classics-400-05",
+    "category": "classics",
+    "points": 400,
+    "question": "من الأخوان اللذان لحّنا معظم أغاني فيروز؟",
+    "options": ["الأخوان رحباني", "الأخوان فليفل", "الأخوان الأطرش", "الأخوان صباغ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Rahbani_brothers",
+    "verified": true
+  },
+  {
+    "id": "classics-400-06",
+    "category": "classics",
+    "points": 400,
+    "question": "من المطرب العراقي الملقب بـ«قيصر الأغنية العربية»؟",
+    "options": ["كاظم الساهر", "ناظم الغزالي", "حسين نعمة", "ياس خضر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Kadim_Al_Sahir",
+    "verified": true
+  },
+  {
+    "id": "classics-600-01",
+    "category": "classics",
+    "points": 600,
+    "question": "من كاتب مسلسل «ليالي الحلمية»؟",
+    "options": ["أسامة أنور عكاشة", "وحيد حامد", "محفوظ عبد الرحمن", "يسري الجندي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Osama_Anwar_Okasha",
+    "verified": true
+  },
+  {
+    "id": "classics-600-02",
+    "category": "classics",
+    "points": 600,
+    "question": "من الشاعر الذي كتب قصيدة «الأطلال» التي غنتها أم كلثوم؟",
+    "options": ["إبراهيم ناجي", "أحمد رامي", "بيرم التونسي", "أحمد شوقي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ibrahim_Nagi",
+    "verified": true
+  },
+  {
+    "id": "classics-600-03",
+    "category": "classics",
+    "points": 600,
+    "question": "ما الفيلم المصري (1969) الذي أخرجه شادي عبد السلام عن سرقة آثار المقابر الفرعونية؟",
+    "options": ["المومياء", "الأرض", "الكرنك", "البوسطجي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/The_Night_of_Counting_the_Years",
+    "verified": true
+  },
+  {
+    "id": "classics-600-04",
+    "category": "classics",
+    "points": 600,
+    "question": "من الممثلة الملقبة بـ«سيدة الشاشة العربية»؟",
+    "options": ["فاتن حمامة", "سعاد حسني", "هند رستم", "شادية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Faten_Hamama",
+    "verified": true
+  },
+  {
+    "id": "classics-600-05",
+    "category": "classics",
+    "points": 600,
+    "question": "في أي فيلم ترشّح عمر الشريف للأوسكار عن دور «الشريف علي»؟",
+    "options": ["لورنس العرب", "دكتور زيفاغو", "فتاة مرحة", "الرسالة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Lawrence_of_Arabia_(film)",
+    "verified": true
+  },
+  {
+    "id": "classics-600-06",
+    "category": "classics",
+    "points": 600,
+    "question": "من المطرب الجزائري الملقب بـ«ملك الراي»؟",
+    "options": ["الشاب خالد", "الشاب مامي", "رشيد طه", "الشاب حسني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Khaled_(musician)",
+    "verified": true
+  },
+  {
+    "id": "classics-800-01",
+    "category": "classics",
+    "points": 800,
+    "question": "في أي عام توفيت أم كلثوم؟",
+    "options": ["1975", "1970", "1981", "1965"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Umm_Kulthum",
+    "verified": true
+  },
+  {
+    "id": "classics-800-02",
+    "category": "classics",
+    "points": 800,
+    "question": "من لحّن قصيدة «الأطلال» لأم كلثوم؟",
+    "options": ["رياض السنباطي", "محمد عبد الوهاب", "بليغ حمدي", "محمد القصبجي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Riad_Al_Sunbati",
+    "verified": true
+  },
+  {
+    "id": "classics-800-03",
+    "category": "classics",
+    "points": 800,
+    "question": "من الموسيقار المصري الملقب بـ«فنان الشعب» ومجدد الموسيقى العربية أوائل القرن العشرين؟",
+    "options": ["سيد درويش", "زكريا أحمد", "داود حسني", "كامل الخلعي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sayed_Darwish",
+    "verified": true
+  },
+  {
+    "id": "classics-800-04",
+    "category": "classics",
+    "points": 800,
+    "question": "من مخرج فيلم «المصير» (1997) عن حياة ابن رشد؟",
+    "options": ["يوسف شاهين", "خيري بشارة", "داود عبد السيد", "محمد خان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Destiny_(1997_film)",
+    "verified": true
+  }
+]

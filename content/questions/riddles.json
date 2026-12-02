@@ -1,0 +1,222 @@
+[
+  {
+    "id": "riddles-200-01",
+    "category": "riddles",
+    "points": 200,
+    "question": "ما الشيء الذي له أسنان ولا يعض؟",
+    "options": ["المشط", "الكرسي", "الكتاب", "الباب"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-200-02",
+    "category": "riddles",
+    "points": 200,
+    "question": "ما الشيء الذي يكتب ولا يقرأ؟",
+    "options": ["القلم", "الكرسي", "المصباح", "الحذاء"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-200-03",
+    "category": "riddles",
+    "points": 200,
+    "question": "ما الشيء الذي كلما أخذت منه كبر؟",
+    "options": ["الحفرة", "الكعكة", "الماء", "الحبل"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-200-04",
+    "category": "riddles",
+    "points": 200,
+    "question": "ما الشيء الذي له عين واحدة ولا يرى؟",
+    "options": ["الإبرة", "المصباح", "الساعة", "الهاتف"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-200-05",
+    "category": "riddles",
+    "points": 200,
+    "question": "ما الذي يمشي بلا أرجل ويبكي بلا عيون؟",
+    "options": ["السحاب", "النهر", "الريح", "الظل"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-200-06",
+    "category": "riddles",
+    "points": 200,
+    "question": "ما الذي تراه في «الليل» ثلاث مرات وفي «النهار» مرة واحدة؟",
+    "options": ["حرف اللام", "القمر", "النجوم", "حرف النون"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-400-01",
+    "category": "riddles",
+    "points": 400,
+    "question": "ما الشيء الذي يتكلم جميع لغات العالم؟",
+    "options": ["الصدى", "الصمت", "الحجر", "الظل"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-400-02",
+    "category": "riddles",
+    "points": 400,
+    "question": "ما الشيء الذي إذا أدخلته الماء لا يبتل؟",
+    "options": ["الظل", "الإسفنج", "الملح", "الورق"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-400-03",
+    "category": "riddles",
+    "points": 400,
+    "question": "ما الشيء الذي تكسره إذا نطقت اسمه؟",
+    "options": ["الصمت", "الزجاج", "البيض", "القلب"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-400-04",
+    "category": "riddles",
+    "points": 400,
+    "question": "ما الشيء الذي لا يمشي إلا بالضرب؟",
+    "options": ["المسمار", "الكتاب", "الكرسي", "الماء"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-400-05",
+    "category": "riddles",
+    "points": 400,
+    "question": "أخت خالك وليست خالتك، من تكون؟",
+    "options": ["أمك", "عمتك", "جدتك", "ابنة خالك"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-400-06",
+    "category": "riddles",
+    "points": 400,
+    "question": "ما الشيء الذي يحملك وتحمله؟",
+    "options": ["الحذاء", "الجدار", "الحقيبة", "السرير"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-600-01",
+    "category": "riddles",
+    "points": 600,
+    "question": "ابن أبيك وليس أخاك، من يكون؟",
+    "options": ["أنت", "عمك", "ابن عمك", "خالك"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-600-02",
+    "category": "riddles",
+    "points": 600,
+    "question": "نظر رجل إلى صورة وقال: «أبو هذا الرجل هو ابن أبي، وليس لي إخوة». صورة من؟",
+    "options": ["ابنه", "نفسه", "أبيه", "حفيده"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-600-03",
+    "category": "riddles",
+    "points": 600,
+    "question": "ما الشيء الذي يزيد ولا ينقص؟",
+    "options": ["العمر", "المال", "الماء", "القمر"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-600-04",
+    "category": "riddles",
+    "points": 600,
+    "question": "كم مرة يمكنك أن تطرح 5 من 25؟",
+    "options": ["مرة واحدة", "5 مرات", "4 مرات", "25 مرة"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-600-05",
+    "category": "riddles",
+    "points": 600,
+    "question": "ما الذي يوجد في «القرن» مرة وفي «الدقيقة» مرتين ولا يوجد في «الساعة»؟",
+    "options": ["حرف القاف", "حرف النون", "حرف الدال", "حرف الياء"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-600-06",
+    "category": "riddles",
+    "points": 600,
+    "question": "أمامك ثلاث تفاحات وأخذت منها اثنتين، فكم تفاحة معك؟",
+    "options": ["اثنتان", "واحدة", "ثلاث", "لا شيء"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-800-01",
+    "category": "riddles",
+    "points": 800,
+    "question": "كان عمر أحمد قبل 5 سنوات ضعف عمر أخيه، وعمر أخيه الآن 10 سنوات. كم عمر أحمد الآن؟",
+    "options": ["15", "20", "10", "25"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-800-02",
+    "category": "riddles",
+    "points": 800,
+    "question": "أب وابنه مجموع عمريهما 36 سنة، والأب أكبر من ابنه بـ30 سنة. كم عمر الابن؟",
+    "options": ["3", "6", "5", "33"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-800-03",
+    "category": "riddles",
+    "points": 800,
+    "question": "سلحفاة في بئر عمقه 10 أمتار، تصعد 3 أمتار نهاراً وتنزلق مترين ليلاً. في أي يوم تخرج؟",
+    "options": ["اليوم الثامن", "اليوم السابع", "اليوم التاسع", "اليوم العاشر"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-800-04",
+    "category": "riddles",
+    "points": 800,
+    "question": "أي هذه الكلمات تُقرأ من اليمين ومن اليسار بالشكل نفسه؟",
+    "options": ["باب", "دار", "نور", "قلم"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  }
+]

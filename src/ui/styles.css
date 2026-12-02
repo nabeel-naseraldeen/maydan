@@ -317,11 +317,12 @@ input {
 }
 
 .board .head {
-  min-height: 44px;
+  /* room for a two-line category name so tiles stay aligned */
+  min-height: 56px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   text-align: center;
   font-size: 13px;
   font-weight: 700;
@@ -681,5 +682,92 @@ input {
 
   .confetti {
     display: none;
+  }
+}
+
+/* Flag questions */
+.flag {
+  display: block;
+  width: min(240px, 70%);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin-inline: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+  background: #e9e4d6;
+  object-fit: cover;
+}
+
+.banner.golden {
+  background: linear-gradient(90deg, #8a5a00, #e8b64c, #8a5a00);
+  border-color: #ffd97a;
+  color: #fff;
+  font-weight: 700;
+  animation: pop-in 0.4s ease-out;
+}
+
+.setting-title {
+  font-size: 18px;
+  margin-block-start: 8px;
+}
+
+.toggle.three {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* Boards of more than 6 columns wrap into two rows of columns on narrow screens */
+@media (max-width: 639px) {
+  .board {
+    grid-template-columns: repeat(var(--cols-narrow, 6), minmax(0, 1fr));
+    row-gap: 14px;
+  }
+}
+
+/* Quick reactions */
+.reactions {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.reactions button {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.score {
+  position: relative;
+}
+
+.reaction-bubble {
+  position: absolute;
+  inset-block-start: -14px;
+  inset-inline-end: 8px;
+  font-size: 34px;
+  animation: float-up 2.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(10px) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    transform: translateY(0) scale(1.15);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-24px) scale(1);
+    opacity: 0;
   }
 }

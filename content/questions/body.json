@@ -1,0 +1,222 @@
+[
+  {
+    "id": "body-200-01",
+    "category": "body",
+    "points": 200,
+    "question": "كم حجرة في قلب الإنسان؟",
+    "options": ["4", "2", "3", "6"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Heart",
+    "verified": true
+  },
+  {
+    "id": "body-200-02",
+    "category": "body",
+    "points": 200,
+    "question": "ما أطول عظمة في جسم الإنسان؟",
+    "options": ["عظم الفخذ", "عظم الساق", "عظم العضد", "العمود الفقري"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Femur",
+    "verified": true
+  },
+  {
+    "id": "body-200-03",
+    "category": "body",
+    "points": 200,
+    "question": "كم عدد أسنان الإنسان البالغ الكاملة؟",
+    "options": ["32", "28", "30", "36"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Human_tooth",
+    "verified": true
+  },
+  {
+    "id": "body-200-04",
+    "category": "body",
+    "points": 200,
+    "question": "ما العضو الذي يرشّح الدم وينتج البول؟",
+    "options": ["الكلية", "الكبد", "القلب", "الطحال"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Kidney",
+    "verified": true
+  },
+  {
+    "id": "body-200-05",
+    "category": "body",
+    "points": 200,
+    "question": "ما الحاسة المرتبطة بالأنف؟",
+    "options": ["الشم", "الذوق", "السمع", "اللمس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Olfaction",
+    "verified": true
+  },
+  {
+    "id": "body-200-06",
+    "category": "body",
+    "points": 200,
+    "question": "ما العضو الذي يتم فيه تبادل الأكسجين وثاني أكسيد الكربون؟",
+    "options": ["الرئتان", "القلب", "المعدة", "الكبد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Lung",
+    "verified": true
+  },
+  {
+    "id": "body-400-01",
+    "category": "body",
+    "points": 400,
+    "question": "ما أصغر عظمة في جسم الإنسان؟",
+    "options": ["الركاب (في الأذن)", "عظمة الأنف", "الفقرة العنقية", "عظمة الإصبع الصغير"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Stapes",
+    "verified": true
+  },
+  {
+    "id": "body-400-02",
+    "category": "body",
+    "points": 400,
+    "question": "ما أكبر عضو داخلي في جسم الإنسان؟",
+    "options": ["الكبد", "الرئة", "الدماغ", "المعدة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Liver",
+    "verified": true
+  },
+  {
+    "id": "body-400-03",
+    "category": "body",
+    "points": 400,
+    "question": "ما البروتين في كريات الدم الحمراء الذي ينقل الأكسجين؟",
+    "options": ["الهيموغلوبين", "الإنسولين", "الكيراتين", "الكولاجين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hemoglobin",
+    "verified": true
+  },
+  {
+    "id": "body-400-04",
+    "category": "body",
+    "points": 400,
+    "question": "كم تبلغ درجة حرارة جسم الإنسان الطبيعية تقريباً؟",
+    "options": ["37 درجة مئوية", "35 درجة مئوية", "39 درجة مئوية", "40 درجة مئوية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Human_body_temperature",
+    "verified": true
+  },
+  {
+    "id": "body-400-05",
+    "category": "body",
+    "points": 400,
+    "question": "ما أطول جزء في القناة الهضمية؟",
+    "options": ["الأمعاء الدقيقة", "الأمعاء الغليظة", "المريء", "المعدة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Small_intestine",
+    "verified": true
+  },
+  {
+    "id": "body-400-06",
+    "category": "body",
+    "points": 400,
+    "question": "ما المرض الناتج عن نقص فيتامين ج؟",
+    "options": ["الإسقربوط", "الكساح", "فقر الدم", "العشى الليلي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Scurvy",
+    "verified": true
+  },
+  {
+    "id": "body-600-01",
+    "category": "body",
+    "points": 600,
+    "question": "من العالِم الذي اكتشف فصائل الدم الرئيسية عام 1901؟",
+    "options": ["كارل لاندشتاينر", "لويس باستور", "روبرت كوخ", "ويليام هارفي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Karl_Landsteiner",
+    "verified": true
+  },
+  {
+    "id": "body-600-02",
+    "category": "body",
+    "points": 600,
+    "question": "ما الغدة التي تقع أسفل الدماغ وتُسمى «سيدة الغدد»؟",
+    "options": ["الغدة النخامية", "الغدة الدرقية", "الغدة الكظرية", "الغدة الصنوبرية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Pituitary_gland",
+    "verified": true
+  },
+  {
+    "id": "body-600-03",
+    "category": "body",
+    "points": 600,
+    "question": "ما الجزء الشفاف في مقدمة العين؟",
+    "options": ["القرنية", "الشبكية", "القزحية", "العدسة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cornea",
+    "verified": true
+  },
+  {
+    "id": "body-600-04",
+    "category": "body",
+    "points": 600,
+    "question": "ما أكبر عضلة في جسم الإنسان؟",
+    "options": ["العضلة الألوية الكبرى", "عضلة الفخذ الرباعية", "العضلة الصدرية", "عضلة الساق"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Gluteus_maximus",
+    "verified": true
+  },
+  {
+    "id": "body-600-05",
+    "category": "body",
+    "points": 600,
+    "question": "ما العضو الذي يُنتج العصارة الصفراوية؟",
+    "options": ["الكبد", "المرارة", "البنكرياس", "المعدة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Bile",
+    "verified": true
+  },
+  {
+    "id": "body-600-06",
+    "category": "body",
+    "points": 600,
+    "question": "ما خلايا الدم المسؤولة عن تخثر الدم؟",
+    "options": ["الصفائح الدموية", "الكريات الحمراء", "الكريات البيضاء", "البلازما"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Platelet",
+    "verified": true
+  },
+  {
+    "id": "body-800-01",
+    "category": "body",
+    "points": 800,
+    "question": "ما اسم الصمام بين الأذين الأيسر والبطين الأيسر؟",
+    "options": ["الصمام التاجي", "الصمام الأبهري", "الصمام الرئوي", "الصمام ثلاثي الشرف"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mitral_valve",
+    "verified": true
+  },
+  {
+    "id": "body-800-02",
+    "category": "body",
+    "points": 800,
+    "question": "ما الجزء من الدماغ المسؤول عن التوازن وتنسيق الحركة؟",
+    "options": ["المخيخ", "المهاد", "الحُصين", "جذع الدماغ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cerebellum",
+    "verified": true
+  },
+  {
+    "id": "body-800-03",
+    "category": "body",
+    "points": 800,
+    "question": "كم زوجاً من الأعصاب القحفية لدى الإنسان؟",
+    "options": ["12", "10", "31", "8"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cranial_nerves",
+    "verified": true
+  },
+  {
+    "id": "body-800-04",
+    "category": "body",
+    "points": 800,
+    "question": "ما الهرمون الذي تفرزه الغدة الصنوبرية وينظم النوم؟",
+    "options": ["الميلاتونين", "الأدرينالين", "الكورتيزول", "الثيروكسين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Melatonin",
+    "verified": true
+  }
+]

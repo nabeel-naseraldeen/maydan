@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import { checkContent, schemaErrors } from '../src/content/validate';
 import { readContentDir } from '../scripts/content-files';
-import { mapIds } from '../scripts/map-ids';
+import { flagIds, mapIds } from '../scripts/map-ids';
 
 const valid = {
   id: 'history-x',
@@ -52,6 +52,29 @@ describe('map questions', () => {
 
   it('rejects a malformed map field', () => {
     expect(schemaErrors({ ...valid, map: 'EG' })).not.toEqual([]);
+  });
+});
+
+describe('flag and reasoning questions', () => {
+  const cats = [{ id: 'history', name: 'تاريخ', icon: '' }];
+  const one = (extra: object) => [
+    { file: 'history.json', data: [{ ...valid, id: 'history-q', ...extra }] },
+  ];
+
+  it('accepts a known flag and rejects an unknown one', () => {
+    const flags = flagIds();
+    expect(checkContent(cats, one({ flag: 'jp' }), undefined, flags)).toEqual([]);
+    expect(checkContent(cats, one({ flag: 'zz' }), undefined, flags).join()).toContain('flag "zz"');
+  });
+
+  it('allows a reasoning question without a source, but no other question', () => {
+    const { source: _s, ...noSource } = valid;
+    expect(schemaErrors({ ...noSource, reasoning: true })).toEqual([]);
+    expect(schemaErrors(noSource)).not.toEqual([]);
+  });
+
+  it('accepts the 800 level', () => {
+    expect(schemaErrors({ ...valid, points: 800 })).toEqual([]);
   });
 });
 
