@@ -155,13 +155,13 @@ export function App() {
   // background music: on only when enabled and the app is visible
   useEffect(() => {
     const sync = () => {
-      if (settings.music && document.visibilityState === 'visible') startMusic();
+      if (settings.music && document.visibilityState === 'visible') startMusic(settings.musicTrack);
       else stopMusic();
     };
     sync();
     document.addEventListener('visibilitychange', sync);
     return () => document.removeEventListener('visibilitychange', sync);
-  }, [settings.music]);
+  }, [settings.music, settings.musicTrack]);
   const [busy, setBusy] = useState(false);
   const [rejoin, setRejoin] = useState(savedRoom);
   const playerName = settings.name.trim() || t.player1;
@@ -245,6 +245,8 @@ export function App() {
           onSound={(sound) => update({ sound })}
           music={settings.music}
           onMusic={(music) => update({ music })}
+          musicTrack={settings.musicTrack}
+          onMusicTrack={(musicTrack) => update({ musicTrack })}
           haptics={settings.haptics}
           onHaptics={(haptics) => update({ haptics })}
           onBack={home}

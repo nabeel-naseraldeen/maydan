@@ -1,4 +1,5 @@
 import { t } from '../strings';
+import { useAppUpdate } from '../useAppUpdate';
 
 export interface HomeProps {
   name: string;
@@ -19,6 +20,7 @@ export interface HomeProps {
 }
 
 export function Home(p: HomeProps) {
+  const update = useAppUpdate();
   return (
     <div class="screen center">
       <div class="brand">
@@ -33,6 +35,14 @@ export function Home(p: HomeProps) {
       </div>
       <p class="muted">{t.tagline}</p>
       <div class="stack">
+        {update?.status === 'available' && (
+          <div class="banner update stack" style={{ maxWidth: 'none' }}>
+            <a class="btn" href={update.update.apkUrl}>
+              {t.updateTo(update.update.version)}
+            </a>
+            <small>{t.updateHint}</small>
+          </div>
+        )}
         {!p.online && <div class="banner warn">{t.offlineBanner}</div>}
         {p.notice && (
           <div class="banner error" role="alert">

@@ -2,6 +2,10 @@ import { t } from '../strings';
 import type { DigitStyle } from '../settings';
 import { playSound } from '../sound';
 import { canVibrate, vibrate } from '../haptics';
+import { useState } from 'preact/hooks';
+import { isNativeApp } from '../../pwa';
+import { checkNow } from '../useAppUpdate';
+import type { UpdateCheck } from '../../appUpdate';
 
 export function SettingsScreen({
   digits,
@@ -10,6 +14,8 @@ export function SettingsScreen({
   onSound,
   music,
   onMusic,
+  musicTrack,
+  onMusicTrack,
   haptics,
   onHaptics,
   onBack,
@@ -20,6 +26,8 @@ export function SettingsScreen({
   onSound: (on: boolean) => void;
   music: boolean;
   onMusic: (on: boolean) => void;
+  musicTrack: 'upbeat' | 'calm';
+  onMusicTrack: (t: 'upbeat' | 'calm') => void;
   haptics: boolean;
   onHaptics: (on: boolean) => void;
   onBack: () => void;
@@ -58,6 +66,24 @@ export function SettingsScreen({
           </button>
         </div>
         <OnOff label={t.music} value={music} onChange={onMusic} />
+        {music && (
+          <div class="toggle" role="group" aria-label={t.musicTrack}>
+            <button
+              class="btn"
+              aria-pressed={musicTrack === 'upbeat'}
+              onClick={() => onMusicTrack('upbeat')}
+            >
+              {t.trackUpbeat}
+            </button>
+            <button
+              class="btn"
+              aria-pressed={musicTrack === 'calm'}
+              onClick={() => onMusicTrack('calm')}
+            >
+              {t.trackCalm}
+            </button>
+          </div>
+        )}
         {canVibrate() && (
           <OnOff
             label={t.vibration}
@@ -68,6 +94,7 @@ export function SettingsScreen({
             }}
           />
         )}
+        {isNativeApp() && <UpdateChecker />}
         <p>
           {t.version}: <span class="latin">{__APP_VERSION__}</span>
         </p>
@@ -110,5 +137,34 @@ function OnOff({
         </button>
       </div>
     </>
+  );
+}
+
+function UpdateChecker() {
+  const [state, setState] = useState<'idle' | 'checking' | UpdateCheck>('idle');
+  return (
+    <div class="stack" style={{ gap: '8px' }}>
+      <button
+        class="btn secondary"
+        disabled={state === 'checking'}
+        onClick={async () => {
+          setState('checking');
+          setState(await checkNow());
+        }}
+      >
+        {state === 'checking' ? t.checking : t.checkUpdates}
+      </button>
+      {typeof state === 'object' && state.status === 'current' && <p role="status">{t.upToDate}</p>}
+      {typeof state === 'object' && state.status === 'error' && (
+        <p class="banner error" role="alert">
+          {t.updateError}
+        </p>
+      )}
+      {typeof state === 'object' && state.status === 'available' && (
+        <a class="btn" href={state.update.apkUrl}>
+          {t.updateTo(state.update.version)}
+        </a>
+      )}
+    </div>
   );
 }
