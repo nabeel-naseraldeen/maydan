@@ -1,5 +1,10 @@
 import {
   ALL_TIERS,
+  CLASSIC_LOADOUT,
+  EXTRA_TIME_MS,
+  LIFELINE_KINDS,
+  LOADOUT_SIZE,
+  type LifelineKind,
   ANSWER_MS,
   CUT_ANSWER_MS,
   DEFAULT_CONFIG,
@@ -14,7 +19,21 @@ import {
   type Seat,
 } from './types';
 
-const freshLifelines = (): Lifelines => ({ removeTwo: false, double: false, timeCut: false });
+const freshLifelines = (): Lifelines => ({
+  removeTwo: false,
+  double: false,
+  timeCut: false,
+  swap: false,
+  extraTime: false,
+  blockSteal: false,
+  twoAnswers: false,
+  freeze: false,
+  stealTurn: false,
+});
+
+/** The help options a seat can use this match. */
+export const loadoutOf = (state: GameState, seat: Seat): readonly LifelineKind[] =>
+  state.loadout?.[seat] ?? CLASSIC_LOADOUT;
 
 export const other = (seat: Seat): Seat => (seat === 0 ? 1 : 0);
 
@@ -30,8 +49,10 @@ export function createGame(
   config: GameConfig = DEFAULT_CONFIG,
 ): GameState {
   return {
-    phase: 'categories',
+    phase: config.chooseLifelines ? 'loadout' : 'categories',
     config: { ...config },
+    ...(config.chooseLifelines ? { loadout: [null, null] as GameState['loadout'] } : {}),
+    frozen: null,
     names,
     available: [...available],
     picks: [],
@@ -55,20 +76,29 @@ export const pickingSeat = (state: GameState): Seat => (state.picks.length % 2 =
 export const totalPicks = (state?: GameState) =>
   (state ? configOf(state) : DEFAULT_CONFIG).perPlayer * 2;
 
-/** Which lifelines `seat` may use right now. */
+/** Which help options `seat` may use right now. */
 export function canUseLifeline(state: GameState, seat: Seat): Lifelines {
   const used = state.used[seat];
   const buzzer = configOf(state).mode === 'buzzer';
+  const mine = new Set(loadoutOf(state, seat));
   const onTurn = state.turn === seat;
   const inBoard = state.phase === 'board' && onTurn;
   const answering =
     state.phase === 'question' &&
     state.active?.stage === 'answer' &&
     state.active.answerer === seat;
+  const avail = (k: LifelineKind, when: boolean) =>
+    mine.has(k) && !used[k] && state.frozen !== seat && (!buzzer || k === 'double') && when;
   return {
-    removeTwo: !buzzer && !used.removeTwo && answering,
-    double: !used.double && inBoard && !state.doublePending,
-    timeCut: !buzzer && !used.timeCut && (inBoard || answering),
+    removeTwo: avail('removeTwo', answering && !state.active?.twoAnswers),
+    double: avail('double', inBoard && !state.doublePending),
+    timeCut: avail('timeCut', inBoard || answering),
+    swap: avail('swap', answering),
+    extraTime: avail('extraTime', answering),
+    blockSteal: avail('blockSteal', answering && !state.active?.blockSteal),
+    twoAnswers: avail('twoAnswers', answering && (state.active?.hidden.length ?? 0) === 0),
+    freeze: avail('freeze', inBoard || answering),
+    stealTurn: avail('stealTurn', state.phase === 'board' && !onTurn && !state.doublePending),
   };
 }
 
@@ -134,6 +164,7 @@ function resolve(
     scores,
     active: null,
     doublePending: false,
+    frozen: state.frozen === state.turn ? null : (state.frozen ?? null),
     turn: other(state.turn),
     reveal: {
       col: a.col,
@@ -167,7 +198,12 @@ const elapsed = (a: ActiveTile, now: number) =>
   Math.max(0, Math.min(a.limit, now - (a.stageStart ?? a.deadline - a.limit)));
 
 /** Wrong answer or timeout by the turn player in classic mode: hand the tile to the opponent. */
-function startSteal(state: GameState, wrongPick: number | null, now: number): GameState {
+function startSteal(
+  state: GameState,
+  wrongPick: number | null,
+  now: number,
+  alsoHide: number[] = [],
+): GameState {
   const a = state.active!;
   return {
     ...state,
@@ -178,7 +214,7 @@ function startSteal(state: GameState, wrongPick: number | null, now: number): Ga
       deadline: now + STEAL_MS,
       limit: STEAL_MS,
       stageStart: now,
-      hidden: wrongPick === null ? [] : [wrongPick],
+      hidden: [...new Set([...(wrongPick === null ? [] : [wrongPick]), ...alsoHide])],
       wrongPick,
       attempts: [
         ...a.attempts,
@@ -189,9 +225,21 @@ function startSteal(state: GameState, wrongPick: number | null, now: number): Ga
 }
 
 /** A wrong answer (or a late one, `option` null) from `seat` on the active tile. */
-function wrong(state: GameState, seat: Seat, option: number | null, now: number): GameState {
+function wrong(
+  state: GameState,
+  seat: Seat,
+  option: number | null,
+  now: number,
+  alsoHide: number[] = [],
+): GameState {
   const a = state.active!;
-  if (a.stage === 'answer') return startSteal(state, option, now);
+  if (a.stage === 'answer' && a.blockSteal) {
+    return resolve(state, null, [
+      ...a.attempts,
+      { seat, option, correct: false, ms: elapsed(a, now) },
+    ]);
+  }
+  if (a.stage === 'answer') return startSteal(state, option, now, alsoHide);
   const attempts = [...a.attempts, { seat, option, correct: false, ms: elapsed(a, now) }];
   if (a.stage === 'steal') return resolve(state, null, attempts);
   // buzz: lock this player out; the tile ends when both are locked out
@@ -214,6 +262,15 @@ export function reduce(state: GameState, action: Action): GameState {
       const names: [string, string] = [...state.names];
       names[action.seat] = action.name.trim().slice(0, 20);
       return { ...state, names };
+    }
+
+    case 'chooseLifelines': {
+      if (state.phase !== 'loadout' || !state.loadout || state.loadout[action.seat]) return state;
+      const kinds = [...new Set(action.kinds)].filter((k) => LIFELINE_KINDS.includes(k));
+      if (kinds.length !== LOADOUT_SIZE || kinds.length !== action.kinds.length) return state;
+      const loadout: GameState['loadout'] = [...state.loadout];
+      loadout[action.seat] = kinds;
+      return { ...state, loadout, phase: loadout[0] && loadout[1] ? 'categories' : 'loadout' };
     }
 
     case 'pickCategory': {
@@ -269,15 +326,25 @@ export function reduce(state: GameState, action: Action): GameState {
       if (state.phase !== 'question' || !a || !mayAnswer(a, action.seat)) return state;
       if (action.option < 0 || action.option > 3) return state;
       if (a.stage !== 'buzz' && a.hidden.includes(action.option)) return state;
+      // two answers: the answer must name two different, visible options
+      const two = a.stage === 'answer' && a.twoAnswers;
+      const o2 = action.option2;
+      if (
+        two &&
+        (o2 === undefined || o2 === action.option || o2 < 0 || o2 > 3 || a.hidden.includes(o2))
+      ) {
+        return state;
+      }
       if (action.now > a.deadline) return wrong(state, action.seat, null, action.now);
       const correct = state.columns[a.col].tiles[a.row].question.answer;
-      if (action.option === correct) {
+      const hit = action.option === correct ? action.option : two && o2 === correct ? o2 : null;
+      if (hit !== null) {
         return resolve(state, action.seat, [
           ...a.attempts,
-          { seat: action.seat, option: action.option, correct: true, ms: elapsed(a, action.now) },
+          { seat: action.seat, option: hit, correct: true, ms: elapsed(a, action.now) },
         ]);
       }
-      return wrong(state, action.seat, action.option, action.now);
+      return wrong(state, action.seat, action.option, action.now, two ? [o2!] : []);
     }
 
     case 'timeout': {
@@ -293,8 +360,45 @@ export function reduce(state: GameState, action: Action): GameState {
       used[action.seat][action.kind] = true;
       if (action.kind === 'double') return { ...state, used, doublePending: true };
       if (action.kind === 'timeCut') return { ...state, used, timeCutOn: other(action.seat) };
-      // removeTwo: hide two wrong options, keeping one wrong option chosen deterministically.
+      if (action.kind === 'freeze') return { ...state, used, frozen: other(action.seat) };
+      if (action.kind === 'stealTurn') return { ...state, used, turn: action.seat };
       const a = state.active!;
+      if (action.kind === 'extraTime') {
+        return {
+          ...state,
+          used,
+          active: { ...a, deadline: a.deadline + EXTRA_TIME_MS, limit: a.limit + EXTRA_TIME_MS },
+        };
+      }
+      if (action.kind === 'blockSteal')
+        return { ...state, used, active: { ...a, blockSteal: true } };
+      if (action.kind === 'twoAnswers')
+        return { ...state, used, active: { ...a, twoAnswers: true } };
+      if (action.kind === 'swap') {
+        const tile = state.columns[a.col].tiles[a.row];
+        const r = action.replacement;
+        const onBoard = new Set(state.columns.flatMap((c) => c.tiles.map((t) => t.question.id)));
+        if (
+          !r ||
+          r.category !== tile.question.category ||
+          r.points !== tile.points ||
+          onBoard.has(r.id)
+        ) {
+          return state;
+        }
+        const columns = state.columns.map((c, ci) =>
+          ci !== a.col
+            ? c
+            : { ...c, tiles: c.tiles.map((t, ri) => (ri === a.row ? { ...t, question: r } : t)) },
+        );
+        return {
+          ...state,
+          used,
+          columns,
+          active: { ...a, hidden: [], stageStart: action.now, deadline: action.now + a.limit },
+        };
+      }
+      // removeTwo: hide two wrong options, keeping one wrong option chosen deterministically.
       const q = state.columns[a.col].tiles[a.row].question;
       const wrongOptions = [0, 1, 2, 3].filter((i) => i !== q.answer);
       const keep = wrongOptions[hash(`${q.id}:${action.now}`) % wrongOptions.length];

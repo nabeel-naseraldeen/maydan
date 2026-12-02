@@ -11,6 +11,7 @@ import { outcome } from '../../game';
 import type { GameView } from '../view';
 import { Board } from './Board';
 import { Categories } from './Categories';
+import { Loadout } from './Loadout';
 import { Question } from './Question';
 import { Result } from './Result';
 import { Scores } from './Scores';
@@ -82,6 +83,7 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
           ))}
         </div>
       )}
+      {state.phase === 'loadout' && <Loadout view={view} />}
       {(state.phase === 'categories' || state.phase === 'building') && <Categories view={view} />}
       {state.phase === 'board' && <Board view={view} />}
       {(state.phase === 'question' || state.phase === 'reveal') && <Question view={view} />}

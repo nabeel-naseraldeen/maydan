@@ -74,6 +74,17 @@ export const t = {
   timeCutActive: 'الوقت مقلَّص لهذا السؤال',
 
   // lifelines
+  loadoutTitle: 'اختر وسائل المساعدة',
+  loadoutPrompt: 'اختر ثلاث وسائل مساعدة لهذه المباراة',
+  loadoutFor: (name: string) => `${name}: اختر ثلاث وسائل مساعدة (ثم أعطِ الجهاز لخصمك)`,
+  loadoutCount: (n: string, of: string) => `${n} من ${of}`,
+  waitLoadout: (name: string) => `بانتظار ${name} ليختار وسائل المساعدة…`,
+  confirm: 'تأكيد',
+  chooseLifelines: 'اختيار وسائل المساعدة',
+  chooseLifelinesOn: 'يختار كل لاعب 3 من 9',
+  chooseLifelinesOff: 'الوسائل الثلاث المعتادة',
+  pickTwo: 'اختر إجابتين',
+  frozen: '🧊 مجمَّد: لا وسائل مساعدة في هذا السؤال',
   lifelines: 'وسائل المساعدة',
   removeTwo: 'حذف إجابتين',
   double: 'نقاط مضاعفة',

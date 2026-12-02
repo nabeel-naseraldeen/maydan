@@ -153,9 +153,9 @@ describe('buzzer mode', () => {
 
   it('offers only double points among the lifelines', () => {
     let s = started(buzzer);
-    expect(canUseLifeline(s, 0)).toEqual({ removeTwo: false, double: true, timeCut: false });
+    expect(canUseLifeline(s, 0)).toMatchObject({ removeTwo: false, double: true, timeCut: false });
     s = reduce(s, { type: 'openTile', seat: 0, col: 0, row: 0, now: T0 });
-    expect(canUseLifeline(s, 0)).toEqual({ removeTwo: false, double: false, timeCut: false });
+    expect(canUseLifeline(s, 0)).toMatchObject({ removeTwo: false, double: false, timeCut: false });
   });
 
   it('pays double points only to the player who chose the tile', () => {

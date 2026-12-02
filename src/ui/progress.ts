@@ -1,4 +1,12 @@
-import { configOf, longestStreak, outcome, type GameState, type Seat } from '../game';
+import {
+  configOf,
+  LIFELINE_KINDS,
+  loadoutOf,
+  longestStreak,
+  outcome,
+  type GameState,
+  type Seat,
+} from '../game';
 
 export interface Badge {
   id: string;
@@ -23,7 +31,7 @@ export const BADGES: Badge[] = [
     id: 'all_lifelines',
     icon: '🧰',
     name: 'كل الأدوات',
-    how: 'استخدم وسائل المساعدة الثلاث في مباراة واحدة',
+    how: 'استخدم وسائل المساعدة الثلاث التي اخترتها في مباراة واحدة',
   },
   { id: 'shutout', icon: '🛡️', name: 'شباك نظيفة', how: 'افز ونقاط خصمك صفر' },
 ];
@@ -89,8 +97,8 @@ export function liveBadges(state: GameState, me: Seat): string[] {
   if (longestStreak(state, me) >= 5) ids.push('streak5');
   if (log.some((t) => t.golden && t.scoredBy === me)) ids.push('golden');
   if (log.some((t) => t.steal && t.points === 800 && t.scoredBy === me)) ids.push('steal800');
-  const u = state.used[me];
-  if (u.removeTwo && u.double && u.timeCut) ids.push('all_lifelines');
+  // all of the help options this player chose
+  if (loadoutOf(state, me).every((k) => state.used[me][k])) ids.push('all_lifelines');
   return ids;
 }
 
@@ -135,10 +143,10 @@ export function finishMatch(
   };
   const next: Progress = { ...p, counters, h2h, counted: [...p.counted, matchKey].slice(-100) };
 
-  const u = state.used[me];
+  const usedAny = LIFELINE_KINDS.some((k) => state.used[me][k]);
   const ids = ['first_match', ...liveBadges(state, me)];
   if (won) ids.push('first_win');
-  if (won && !u.removeTwo && !u.double && !u.timeCut) ids.push('no_lifeline_win');
+  if (won && !usedAny) ids.push('no_lifeline_win');
   if (counters.mapCorrect >= 10) ids.push('maps10');
   if (counters.buzzerWins >= 5) ids.push('buzzer5');
   if (won && cfg.perPlayer === 4) ids.push('long_win');

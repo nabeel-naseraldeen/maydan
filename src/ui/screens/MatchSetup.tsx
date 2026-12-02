@@ -29,6 +29,7 @@ export function MatchSetup({
   const [perPlayer, setPerPlayer] = useState<GameConfig['perPlayer']>(3);
   const [tiers, setTiers] = useState<GameConfig['tiers']>(3);
   const [mode, setMode] = useState<GameConfig['mode']>('classic');
+  const [chooseLifelines, setChooseLifelines] = useState(true);
   const [a, setA] = useState(firstName);
   const [b, setB] = useState('');
   const available = categoriesFor(bank, tiers).length;
@@ -86,13 +87,27 @@ export function MatchSetup({
             <small class="muted">{mode === 'buzzer' ? t.modeBuzzerHint : t.modeClassicHint}</small>
           </>
         )}
+        {mode === 'classic' && (
+          <>
+            <h2 class="setting-title">{t.chooseLifelines}</h2>
+            <div class="toggle" role="group" aria-label={t.chooseLifelines}>
+              {choice(true, chooseLifelines, setChooseLifelines, t.chooseLifelinesOn)}
+              {choice(false, chooseLifelines, setChooseLifelines, t.chooseLifelinesOff)}
+            </div>
+          </>
+        )}
         {!enough && <div class="banner warn">{t.needCategories(num(perPlayer * 2))}</div>}
         <button
           class="btn"
           disabled={!enough || busy}
           onClick={() =>
             onStart({
-              config: { perPlayer, tiers, mode: online ? mode : 'classic' },
+              config: {
+                perPlayer,
+                tiers,
+                mode: online ? mode : 'classic',
+                chooseLifelines: (online ? mode : 'classic') === 'classic' && chooseLifelines,
+              },
               names: [a.trim() || t.player1, b.trim() || t.player2],
             })
           }
