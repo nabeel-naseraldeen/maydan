@@ -1096,3 +1096,8 @@ a.btn {
   background: #123a52;
   border-color: #7fd3ff;
 }
+
+/* banners inside the light question card keep light text on their dark backgrounds */
+.qcard .banner {
+  color: #fff;
+}

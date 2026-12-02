@@ -8,9 +8,9 @@
 - [x] 1.4 Swap question: replacement chosen by the host engine (same category and points, not on the board, prefer unseen), validated by the reducer, stage restarted; verify unit tests including no replacement available
 
 ## 2. Screens
-- [ ] 2.1 Loadout screen (online: own seat then waiting; local: pass the phone between seats), with the classic three preselected; enable "choose help options" in new-match setup; verify in the browser locally and in a two-window online match
-- [ ] 2.2 Help-option buttons and score-card marks show only the chosen options, with names and icons for the six new ones; steal the turn shown to the player not on turn; two-answer selection (mark then submit); verify screenshots at 360 px
-- [ ] 2.3 Lobby condition no longer depends on the category phase; verify a two-window online match reaches the loadout and then category selection
+- [x] 2.1 Loadout screen (online: own seat then waiting; local: pass the phone between seats), with the classic three preselected; enable "choose help options" in new-match setup; verify in the browser locally and in a two-window online match
+- [x] 2.2 Help-option buttons and score-card marks show only the chosen options, with names and icons for the six new ones; steal the turn shown to the player not on turn; two-answer selection (mark then submit); verify screenshots at 360 px
+- [x] 2.3 Lobby condition no longer depends on the category phase; verify a two-window online match reaches the loadout and then category selection
 
 ## 3. Progress and release
 - [x] 3.1 Badge rules: "all help options" means all three chosen; "win without help" counts all nine; verify unit tests

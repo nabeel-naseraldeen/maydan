@@ -41,7 +41,7 @@ function ScoreCard({ state, seat, view }: { state: GameState; seat: Seat; view: 
         </div>
       )}
       <div class="lifeline-marks" aria-label={t.lifelines}>
-        {loadoutOf(state, seat).map((k) => (
+        {(state.phase === 'loadout' ? [] : loadoutOf(state, seat)).map((k) => (
           <span key={k} class={state.used[seat][k] ? 'used' : ''}>
             {LIFELINE_INFO[k].name}
           </span>
