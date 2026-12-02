@@ -1022,3 +1022,16 @@ input {
 .badge-card small {
   color: #b5c0d6;
 }
+
+.banner.update {
+  background: #14402f;
+  border-color: var(--p0);
+  align-items: stretch;
+}
+
+a.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}

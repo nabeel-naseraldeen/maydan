@@ -97,6 +97,9 @@ export const t = {
   soundOn: 'تشغيل',
   soundOff: 'إيقاف',
   music: 'الموسيقى',
+  musicTrack: 'نوع الموسيقى',
+  trackUpbeat: 'حماسي',
+  trackCalm: 'هادئ',
   vibration: 'الاهتزاز',
   licenses: 'تراخيص الخطوط',
 
@@ -133,5 +136,11 @@ export const t = {
   iosGuideBody: 'اضغط على زر المشاركة في أسفل متصفح سفاري، ثم اختر «إضافة إلى الشاشة الرئيسية».',
   dismiss: 'حسناً',
   updateReady: 'يتوفر إصدار جديد من ميدان',
+  updateTo: (v: string) => `⬇️ تحديث إلى الإصدار ${v}`,
+  updateHint: 'سيُنزَّل الملف في المتصفح، ثم اضغط عليه وثبّته فوق التطبيق الحالي.',
+  checkUpdates: 'التحقق من التحديثات',
+  checking: 'جارٍ التحقق…',
+  upToDate: 'لديك أحدث إصدار ✓',
+  updateError: 'تعذّر التحقق من التحديثات. تأكد من الاتصال بالإنترنت وحاول لاحقاً.',
   updateNow: 'تحديث الآن',
 } as const;
