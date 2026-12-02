@@ -31,6 +31,19 @@ for (const q of questions) {
   byHost.set(m[1], titles);
 }
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Fetch politely: pause between requests and back off when rate-limited. */
+async function politeFetch(url: string): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    await sleep(attempt === 0 ? 500 : 2000 * 2 ** attempt);
+    const res = await fetch(url, { headers: { 'User-Agent': 'maydan-content-check/1.0' } });
+    if (res.status !== 429 && res.status < 500) return res;
+    if (attempt >= 5) return res;
+    console.log(`HTTP ${res.status}, retrying…`);
+  }
+}
+
 const missing: string[] = [];
 let checked = 0;
 for (const [host, titles] of byHost) {
@@ -40,7 +53,7 @@ for (const [host, titles] of byHost) {
     const url =
       `https://${host}/w/api.php?action=query&format=json&formatversion=2&redirects=1&titles=` +
       encodeURIComponent(batch.join('|'));
-    const res = await fetch(url, { headers: { 'User-Agent': 'maydan-content-check/1.0' } });
+    const res = await politeFetch(url);
     if (!res.ok) throw new Error(`${host} API returned ${res.status}`);
     const data = (await res.json()) as {
       query: {
