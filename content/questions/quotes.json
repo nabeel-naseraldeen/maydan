@@ -60,6 +60,46 @@
     "verified": true
   },
   {
+    "id": "quotes-200-07",
+    "category": "quotes",
+    "points": 200,
+    "question": "من القائل: «الخيال أهم من المعرفة»؟",
+    "options": ["ألبرت أينشتاين", "إسحاق نيوتن", "توماس إديسون", "نيكولا تسلا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Albert_Einstein",
+    "verified": true
+  },
+  {
+    "id": "quotes-200-08",
+    "category": "quotes",
+    "points": 200,
+    "question": "من القائل: «إذا الشعب يوماً أراد الحياة فلا بد أن يستجيب القدر»؟",
+    "options": ["أبو القاسم الشابي", "أحمد شوقي", "حافظ إبراهيم", "نزار قباني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abu_al-Qasim_al-Shabbi",
+    "verified": true
+  },
+  {
+    "id": "quotes-200-09",
+    "category": "quotes",
+    "points": 200,
+    "question": "من القائل في الحرب العالمية الثانية: «ليس لدي ما أقدمه سوى الدم والكدح والدموع والعرق»؟",
+    "options": ["ونستون تشرشل", "فرانكلين روزفلت", "شارل ديغول", "جوزيف ستالين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Blood,_toil,_tears_and_sweat",
+    "verified": true
+  },
+  {
+    "id": "quotes-200-10",
+    "category": "quotes",
+    "points": 200,
+    "question": "من صاحب مقولة «اللاعنف أعظم قوة في يد البشرية»؟",
+    "options": ["المهاتما غاندي", "جواهر لال نهرو", "نيلسون مانديلا", "مارتن لوثر كينغ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
+    "verified": true
+  },
+  {
     "id": "quotes-400-01",
     "category": "quotes",
     "points": 400,
@@ -117,6 +157,46 @@
     "options": ["أحمد شوقي", "حافظ إبراهيم", "معروف الرصافي", "خليل مطران"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ahmed_Shawqi",
+    "verified": true
+  },
+  {
+    "id": "quotes-400-07",
+    "category": "quotes",
+    "points": 400,
+    "question": "من صاحب المعلقة التي مطلعها «قفا نبكِ من ذكرى حبيبٍ ومنزلِ»؟",
+    "options": ["امرؤ القيس", "عنترة بن شداد", "زهير بن أبي سلمى", "طرفة بن العبد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Imru'_al-Qais",
+    "verified": true
+  },
+  {
+    "id": "quotes-400-08",
+    "category": "quotes",
+    "points": 400,
+    "question": "من صاحب المعلقة التي مطلعها «هل غادر الشعراء من متردَّمِ»؟",
+    "options": ["عنترة بن شداد", "امرؤ القيس", "عمرو بن كلثوم", "الحارث بن حلزة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Antarah_ibn_Shaddad",
+    "verified": true
+  },
+  {
+    "id": "quotes-400-09",
+    "category": "quotes",
+    "points": 400,
+    "question": "من القائل على لسان اللغة العربية: «أنا البحر في أحشائه الدرّ كامنٌ فهل سألوا الغواص عن صدفاتي»؟",
+    "options": ["حافظ إبراهيم", "أحمد شوقي", "خليل مطران", "معروف الرصافي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hafez_Ibrahim",
+    "verified": true
+  },
+  {
+    "id": "quotes-400-10",
+    "category": "quotes",
+    "points": 400,
+    "question": "من العالِم القائل: «إن كنت قد رأيت أبعد من غيري فلأنني وقفت على أكتاف العمالقة»؟",
+    "options": ["إسحاق نيوتن", "غاليليو غاليلي", "ألبرت أينشتاين", "يوهانس كبلر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Standing_on_the_shoulders_of_giants",
     "verified": true
   },
   {
@@ -180,6 +260,46 @@
     "verified": true
   },
   {
+    "id": "quotes-600-07",
+    "category": "quotes",
+    "points": 600,
+    "question": "من صاحب المعلقة التي مطلعها «أمِن أمّ أوفى دمنةٌ لم تكلَّمِ»؟",
+    "options": ["زهير بن أبي سلمى", "لبيد بن ربيعة", "عنترة بن شداد", "النابغة الذبياني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Zuhayr_bin_Abi_Sulma",
+    "verified": true
+  },
+  {
+    "id": "quotes-600-08",
+    "category": "quotes",
+    "points": 600,
+    "question": "من الشاعر القائل: «أخي جاوز الظالمون المدى» التي غناها محمد عبد الوهاب؟",
+    "options": ["علي محمود طه", "أحمد شوقي", "إبراهيم ناجي", "حافظ إبراهيم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ali_Mahmoud_Taha",
+    "verified": true
+  },
+  {
+    "id": "quotes-600-09",
+    "category": "quotes",
+    "points": 600,
+    "question": "من الفيلسوف القائل: «الإنسان محكوم عليه بأن يكون حراً»؟",
+    "options": ["جان بول سارتر", "ألبير كامو", "فريدريش نيتشه", "مارتن هايدغر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Jean-Paul_Sartre",
+    "verified": true
+  },
+  {
+    "id": "quotes-600-10",
+    "category": "quotes",
+    "points": 600,
+    "question": "من القائل: «أضحى التنائي بديلاً من تدانينا»؟",
+    "options": ["ابن زيدون", "ابن خفاجة", "المعتمد بن عباد", "لسان الدين بن الخطيب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ibn_Zaydun",
+    "verified": true
+  },
+  {
     "id": "quotes-800-01",
     "category": "quotes",
     "points": 800,
@@ -217,6 +337,26 @@
     "options": ["طرفة بن العبد", "امرؤ القيس", "عنترة بن شداد", "الحارث بن حلزة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Tarafa",
+    "verified": true
+  },
+  {
+    "id": "quotes-800-05",
+    "category": "quotes",
+    "points": 800,
+    "question": "من صاحب المعلقة التي مطلعها «ألا هبّي بصحنك فاصبحينا»؟",
+    "options": ["عمرو بن كلثوم", "الحارث بن حلزة", "الأعشى", "النابغة الذبياني"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Amr_ibn_Kulthum",
+    "verified": true
+  },
+  {
+    "id": "quotes-800-06",
+    "category": "quotes",
+    "points": 800,
+    "question": "من صاحب العبارة الصوفية «أنا من أهوى ومن أهوى أنا»؟",
+    "options": ["الحلاج", "ابن عربي", "رابعة العدوية", "ابن الفارض"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Hallaj",
     "verified": true
   }
 ]

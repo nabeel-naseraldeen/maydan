@@ -60,6 +60,46 @@
     "verified": true
   },
   {
+    "id": "space-200-07",
+    "category": "space",
+    "points": 200,
+    "question": "ما أكبر كواكب المجموعة الشمسية؟",
+    "options": ["المشتري", "زحل", "الأرض", "نبتون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Jupiter",
+    "verified": true
+  },
+  {
+    "id": "space-200-08",
+    "category": "space",
+    "points": 200,
+    "question": "ما الكوكب المعروف بـ«الكوكب الأحمر»؟",
+    "options": ["المريخ", "الزهرة", "عطارد", "المشتري"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mars",
+    "verified": true
+  },
+  {
+    "id": "space-200-09",
+    "category": "space",
+    "points": 200,
+    "question": "ما أقرب كوكب إلى الشمس؟",
+    "options": ["عطارد", "الزهرة", "الأرض", "المريخ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+    "verified": true
+  },
+  {
+    "id": "space-200-10",
+    "category": "space",
+    "points": 200,
+    "question": "ما الكوكب الذي يشتهر بحلقاته الواضحة الكبيرة؟",
+    "options": ["زحل", "المريخ", "عطارد", "الزهرة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Saturn",
+    "verified": true
+  },
+  {
     "id": "space-400-01",
     "category": "space",
     "points": 400,
@@ -117,6 +157,46 @@
     "options": ["مذنب هالي", "مذنب هيل-بوب", "مذنب شوميكر-ليفي", "مذنب إنكي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Halley's_Comet",
+    "verified": true
+  },
+  {
+    "id": "space-400-07",
+    "category": "space",
+    "points": 400,
+    "question": "من أول إنسان سافر إلى الفضاء عام 1961؟",
+    "options": ["يوري غاغارين", "نيل أرمسترونغ", "جون غلين", "ألان شيبرد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
+    "verified": true
+  },
+  {
+    "id": "space-400-08",
+    "category": "space",
+    "points": 400,
+    "question": "في أي عام هبط الإنسان على سطح القمر لأول مرة؟",
+    "options": ["1969", "1965", "1972", "1961"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Apollo_11",
+    "verified": true
+  },
+  {
+    "id": "space-400-09",
+    "category": "space",
+    "points": 400,
+    "question": "كم يستغرق ضوء الشمس تقريباً للوصول إلى الأرض؟",
+    "options": ["8 دقائق", "8 ثوانٍ", "ساعة واحدة", "يوم واحد"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sunlight",
+    "verified": true
+  },
+  {
+    "id": "space-400-10",
+    "category": "space",
+    "points": 400,
+    "question": "ما أكبر قمر في المجموعة الشمسية؟",
+    "options": ["غانيميد", "تيتان", "القمر", "يوروبا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ganymede_(moon)",
     "verified": true
   },
   {
@@ -180,6 +260,46 @@
     "verified": true
   },
   {
+    "id": "space-600-07",
+    "category": "space",
+    "points": 600,
+    "question": "ما اسم أول قمر صناعي أطلقه الإنسان عام 1957؟",
+    "options": ["سبوتنيك 1", "إكسبلورر 1", "فوستوك 1", "أبولو 1"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sputnik_1",
+    "verified": true
+  },
+  {
+    "id": "space-600-08",
+    "category": "space",
+    "points": 600,
+    "question": "ما التلسكوب الفضائي الذي أُطلق عام 2021 خلفاً لهابل؟",
+    "options": ["جيمس ويب", "كيبلر", "سبيتزر", "تشاندرا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+    "verified": true
+  },
+  {
+    "id": "space-600-09",
+    "category": "space",
+    "points": 600,
+    "question": "من أول رائد فضاء إماراتي (2019)؟",
+    "options": ["هزاع المنصوري", "سلطان النيادي", "سلطان بن سلمان", "محمد فارس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hazza_Al_Mansouri",
+    "verified": true
+  },
+  {
+    "id": "space-600-10",
+    "category": "space",
+    "points": 600,
+    "question": "أي كوكب يميل محوره نحو 98 درجة فيبدو كأنه يتدحرج في مداره؟",
+    "options": ["أورانوس", "نبتون", "زحل", "الزهرة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Uranus",
+    "verified": true
+  },
+  {
     "id": "space-800-01",
     "category": "space",
     "points": 800,
@@ -217,6 +337,26 @@
     "options": ["المشتري", "زحل", "الأرض", "نبتون"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Jupiter",
+    "verified": true
+  },
+  {
+    "id": "space-800-05",
+    "category": "space",
+    "points": 800,
+    "question": "من صاغ القوانين الثلاثة لحركة الكواكب حول الشمس؟",
+    "options": ["يوهانس كبلر", "نيكولاس كوبرنيكوس", "غاليليو غاليلي", "تيكو براهي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Kepler's_laws_of_planetary_motion",
+    "verified": true
+  },
+  {
+    "id": "space-800-06",
+    "category": "space",
+    "points": 800,
+    "question": "من أول رائد فضاء سوري (1987)؟",
+    "options": ["محمد فارس", "سلطان بن سلمان", "هزاع المنصوري", "عبد الأحد مهمند"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Muhammed_Faris",
     "verified": true
   }
 ]

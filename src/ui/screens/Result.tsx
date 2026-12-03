@@ -67,12 +67,14 @@ export function Result({ view, onHome }: { view: GameView; onHome: () => void })
             </div>
           </div>
         )}
-        <button class="btn" onClick={() => view.send(view.mySeats[0], { type: 'rematch' })}>
-          {t.rematch}
-        </button>
-        <button class="btn secondary" onClick={onHome}>
-          {t.home}
-        </button>
+        <div class="result-actions">
+          <button class="btn" onClick={() => view.send(view.mySeats[0], { type: 'rematch' })}>
+            {t.rematch}
+          </button>
+          <button class="btn secondary" onClick={onHome}>
+            {t.home}
+          </button>
+        </div>
       </div>
     </>
   );

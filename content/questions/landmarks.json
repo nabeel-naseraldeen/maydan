@@ -60,6 +60,46 @@
     "verified": true
   },
   {
+    "id": "landmarks-200-07",
+    "category": "landmarks",
+    "points": 200,
+    "question": "في أي بلد تقع أهرامات الجيزة؟",
+    "options": ["مصر", "السودان", "المكسيك", "العراق"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+    "verified": true
+  },
+  {
+    "id": "landmarks-200-08",
+    "category": "landmarks",
+    "points": 200,
+    "question": "في أي بلد يقع سور الصين العظيم؟",
+    "options": ["الصين", "اليابان", "منغوليا", "كوريا الجنوبية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+    "verified": true
+  },
+  {
+    "id": "landmarks-200-09",
+    "category": "landmarks",
+    "points": 200,
+    "question": "في أي بلد تقع دار أوبرا سيدني؟",
+    "options": ["أستراليا", "نيوزيلندا", "بريطانيا", "كندا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+    "verified": true
+  },
+  {
+    "id": "landmarks-200-10",
+    "category": "landmarks",
+    "points": 200,
+    "question": "في أي بلد يقع برج بيزا المائل؟",
+    "options": ["إيطاليا", "إسبانيا", "اليونان", "فرنسا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    "verified": true
+  },
+  {
     "id": "landmarks-400-01",
     "category": "landmarks",
     "points": 400,
@@ -117,6 +157,46 @@
     "options": ["ريو دي جانيرو", "بوينس آيرس", "ليما", "ساو باولو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
+    "verified": true
+  },
+  {
+    "id": "landmarks-400-07",
+    "category": "landmarks",
+    "points": 400,
+    "question": "في أي بلد تقع مدينة البتراء الأثرية؟",
+    "options": ["الأردن", "السعودية", "سوريا", "لبنان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Petra",
+    "verified": true
+  },
+  {
+    "id": "landmarks-400-08",
+    "category": "landmarks",
+    "points": 400,
+    "question": "في أي مدينة يقع جسر البوابة الذهبية؟",
+    "options": ["سان فرانسيسكو", "لوس أنجلوس", "نيويورك", "شيكاغو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+    "verified": true
+  },
+  {
+    "id": "landmarks-400-09",
+    "category": "landmarks",
+    "points": 400,
+    "question": "في أي مدينة يقع «الكرملين» والساحة الحمراء؟",
+    "options": ["موسكو", "سانت بطرسبرغ", "كييف", "مينسك"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Moscow_Kremlin",
+    "verified": true
+  },
+  {
+    "id": "landmarks-400-10",
+    "category": "landmarks",
+    "points": 400,
+    "question": "في أي مدينة يقع «الأكروبوليس» ومعبد البارثينون؟",
+    "options": ["أثينا", "روما", "إسطنبول", "القاهرة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Acropolis_of_Athens",
     "verified": true
   },
   {
@@ -180,6 +260,46 @@
     "verified": true
   },
   {
+    "id": "landmarks-600-07",
+    "category": "landmarks",
+    "points": 600,
+    "question": "في أي بلد يقع موقع «الحِجر» (مدائن صالح) الأثري؟",
+    "options": ["السعودية", "الأردن", "اليمن", "عُمان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hegra_(Mada'in_Salih)",
+    "verified": true
+  },
+  {
+    "id": "landmarks-600-08",
+    "category": "landmarks",
+    "points": 600,
+    "question": "في أي بلد تقع آثار مدينة «تدمر»؟",
+    "options": ["سوريا", "العراق", "الأردن", "لبنان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Palmyra",
+    "verified": true
+  },
+  {
+    "id": "landmarks-600-09",
+    "category": "landmarks",
+    "points": 600,
+    "question": "في أي بلد تقع دائرة الحجارة «ستونهنج»؟",
+    "options": ["المملكة المتحدة", "أيرلندا", "فرنسا", "النرويج"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Stonehenge",
+    "verified": true
+  },
+  {
+    "id": "landmarks-600-10",
+    "category": "landmarks",
+    "points": 600,
+    "question": "في أي بلد تقع «أبراج بتروناس» التوأم؟",
+    "options": ["ماليزيا", "سنغافورة", "إندونيسيا", "تايلاند"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Petronas_Towers",
+    "verified": true
+  },
+  {
     "id": "landmarks-800-01",
     "category": "landmarks",
     "points": 800,
@@ -217,6 +337,26 @@
     "options": ["إثيوبيا", "إريتريا", "مصر", "السودان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lalibela",
+    "verified": true
+  },
+  {
+    "id": "landmarks-800-05",
+    "category": "landmarks",
+    "points": 800,
+    "question": "في أي بلد تقع مدينة «شبام» ذات الأبراج الطينية؟",
+    "options": ["اليمن", "عُمان", "المغرب", "السعودية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Shibam",
+    "verified": true
+  },
+  {
+    "id": "landmarks-800-06",
+    "category": "landmarks",
+    "points": 800,
+    "question": "في أي بلد تقع آثار مدينة «قرطاج»؟",
+    "options": ["تونس", "ليبيا", "الجزائر", "لبنان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Carthage",
     "verified": true
   }
 ]

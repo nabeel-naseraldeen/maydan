@@ -60,6 +60,46 @@
     "verified": true
   },
   {
+    "id": "capitals-200-07",
+    "category": "capitals",
+    "points": 200,
+    "question": "ما عاصمة فرنسا؟",
+    "options": ["باريس", "ليون", "مرسيليا", "نيس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Paris",
+    "verified": true
+  },
+  {
+    "id": "capitals-200-08",
+    "category": "capitals",
+    "points": 200,
+    "question": "ما عاصمة إيطاليا؟",
+    "options": ["روما", "ميلانو", "نابولي", "البندقية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Rome",
+    "verified": true
+  },
+  {
+    "id": "capitals-200-09",
+    "category": "capitals",
+    "points": 200,
+    "question": "ما عاصمة مصر؟",
+    "options": ["القاهرة", "الإسكندرية", "الجيزة", "أسوان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cairo",
+    "verified": true
+  },
+  {
+    "id": "capitals-200-10",
+    "category": "capitals",
+    "points": 200,
+    "question": "ما عاصمة اليابان؟",
+    "options": ["طوكيو", "أوساكا", "كيوتو", "هيروشيما"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tokyo",
+    "verified": true
+  },
+  {
     "id": "capitals-400-01",
     "category": "capitals",
     "points": 400,
@@ -117,6 +157,46 @@
     "options": ["أثينا", "سالونيك", "إسبرطة", "كريت"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Athens",
+    "verified": true
+  },
+  {
+    "id": "capitals-400-07",
+    "category": "capitals",
+    "points": 400,
+    "question": "ما عاصمة كندا؟",
+    "options": ["أوتاوا", "تورونتو", "مونتريال", "فانكوفر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ottawa",
+    "verified": true
+  },
+  {
+    "id": "capitals-400-08",
+    "category": "capitals",
+    "points": 400,
+    "question": "ما عاصمة أستراليا؟",
+    "options": ["كانبرا", "سيدني", "ملبورن", "بيرث"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Canberra",
+    "verified": true
+  },
+  {
+    "id": "capitals-400-09",
+    "category": "capitals",
+    "points": 400,
+    "question": "ما عاصمة تركيا؟",
+    "options": ["أنقرة", "إسطنبول", "إزمير", "بورصة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Ankara",
+    "verified": true
+  },
+  {
+    "id": "capitals-400-10",
+    "category": "capitals",
+    "points": 400,
+    "question": "ما عاصمة المغرب؟",
+    "options": ["الرباط", "الدار البيضاء", "فاس", "مراكش"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Rabat",
     "verified": true
   },
   {
@@ -180,6 +260,46 @@
     "verified": true
   },
   {
+    "id": "capitals-600-07",
+    "category": "capitals",
+    "points": 600,
+    "question": "ما عاصمة البرازيل؟",
+    "options": ["برازيليا", "ريو دي جانيرو", "ساو باولو", "سلفادور"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+    "verified": true
+  },
+  {
+    "id": "capitals-600-08",
+    "category": "capitals",
+    "points": 600,
+    "question": "ما عاصمة نيجيريا؟",
+    "options": ["أبوجا", "لاغوس", "كانو", "إبادان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abuja",
+    "verified": true
+  },
+  {
+    "id": "capitals-600-09",
+    "category": "capitals",
+    "points": 600,
+    "question": "ما عاصمة كازاخستان؟",
+    "options": ["أستانا", "ألماتي", "شيمكنت", "طشقند"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Astana",
+    "verified": true
+  },
+  {
+    "id": "capitals-600-10",
+    "category": "capitals",
+    "points": 600,
+    "question": "ما عاصمة سويسرا؟",
+    "options": ["برن", "زيورخ", "جنيف", "بازل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Bern",
+    "verified": true
+  },
+  {
     "id": "capitals-800-01",
     "category": "capitals",
     "points": 800,
@@ -217,6 +337,26 @@
     "options": ["سري جاياواردنابورا كوتي", "كولومبو", "كاندي", "غال"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sri_Jayawardenepura_Kotte",
+    "verified": true
+  },
+  {
+    "id": "capitals-800-05",
+    "category": "capitals",
+    "points": 800,
+    "question": "ما عاصمة ميانمار؟",
+    "options": ["نايبيداو", "يانغون", "ماندالاي", "باغان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Naypyidaw",
+    "verified": true
+  },
+  {
+    "id": "capitals-800-06",
+    "category": "capitals",
+    "points": 800,
+    "question": "ما عاصمة بوتان؟",
+    "options": ["تيمفو", "بارو", "كاتماندو", "داكا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Thimphu",
     "verified": true
   }
 ]

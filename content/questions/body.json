@@ -60,6 +60,46 @@
     "verified": true
   },
   {
+    "id": "body-200-07",
+    "category": "body",
+    "points": 200,
+    "question": "كم عدد العظام في جسم الإنسان البالغ؟",
+    "options": ["206", "300", "180", "256"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Human_skeleton",
+    "verified": true
+  },
+  {
+    "id": "body-200-08",
+    "category": "body",
+    "points": 200,
+    "question": "ما العضو الذي يضخ الدم إلى أنحاء الجسم؟",
+    "options": ["القلب", "الرئة", "الكبد", "الكلية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Heart",
+    "verified": true
+  },
+  {
+    "id": "body-200-09",
+    "category": "body",
+    "points": 200,
+    "question": "ما أكبر عضو في جسم الإنسان كله؟",
+    "options": ["الجلد", "الكبد", "الأمعاء", "الدماغ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Skin",
+    "verified": true
+  },
+  {
+    "id": "body-200-10",
+    "category": "body",
+    "points": 200,
+    "question": "بأي عضو نتذوق الطعام؟",
+    "options": ["اللسان", "الأنف", "الأسنان", "الشفاه"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tongue",
+    "verified": true
+  },
+  {
     "id": "body-400-01",
     "category": "body",
     "points": 400,
@@ -117,6 +157,46 @@
     "options": ["الإسقربوط", "الكساح", "فقر الدم", "العشى الليلي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Scurvy",
+    "verified": true
+  },
+  {
+    "id": "body-400-07",
+    "category": "body",
+    "points": 400,
+    "question": "كم عدد الأسنان اللبنية عند الطفل؟",
+    "options": ["20", "32", "24", "16"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Deciduous_teeth",
+    "verified": true
+  },
+  {
+    "id": "body-400-08",
+    "category": "body",
+    "points": 400,
+    "question": "ما العضو الذي يفرز هرمون الإنسولين؟",
+    "options": ["البنكرياس", "الكبد", "المعدة", "الغدة الدرقية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Insulin",
+    "verified": true
+  },
+  {
+    "id": "body-400-09",
+    "category": "body",
+    "points": 400,
+    "question": "ما الفيتامين الذي يصنعه الجلد عند التعرض لأشعة الشمس؟",
+    "options": ["فيتامين د", "فيتامين ج", "فيتامين أ", "فيتامين ب12"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Vitamin_D",
+    "verified": true
+  },
+  {
+    "id": "body-400-10",
+    "category": "body",
+    "points": 400,
+    "question": "أي فصيلة دم تُعرف بـ«المعطي العام» لكريات الدم الحمراء؟",
+    "options": ["O سالب", "AB موجب", "A موجب", "B سالب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Blood_type",
     "verified": true
   },
   {
@@ -180,6 +260,46 @@
     "verified": true
   },
   {
+    "id": "body-600-07",
+    "category": "body",
+    "points": 600,
+    "question": "ما الأوعية الدموية الدقيقة التي تصل بين الشرايين والأوردة؟",
+    "options": ["الشعيرات الدموية", "الأبهر", "الوريد الأجوف", "الشريان التاجي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Capillary",
+    "verified": true
+  },
+  {
+    "id": "body-600-08",
+    "category": "body",
+    "points": 600,
+    "question": "ما أكبر شريان في جسم الإنسان؟",
+    "options": ["الأبهر (الأورطى)", "الشريان السباتي", "الشريان الفخذي", "الشريان الرئوي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Aorta",
+    "verified": true
+  },
+  {
+    "id": "body-600-09",
+    "category": "body",
+    "points": 600,
+    "question": "كم عدد الفقرات العنقية في رقبة الإنسان؟",
+    "options": ["7", "5", "12", "9"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Cervical_vertebrae",
+    "verified": true
+  },
+  {
+    "id": "body-600-10",
+    "category": "body",
+    "points": 600,
+    "question": "ما الغدة التي تقع في مقدمة الرقبة وتنظم سرعة الأيض؟",
+    "options": ["الغدة الدرقية", "الغدة الكظرية", "الغدة النخامية", "الغدة الصنوبرية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Thyroid",
+    "verified": true
+  },
+  {
     "id": "body-800-01",
     "category": "body",
     "points": 800,
@@ -217,6 +337,26 @@
     "options": ["الميلاتونين", "الأدرينالين", "الكورتيزول", "الثيروكسين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Melatonin",
+    "verified": true
+  },
+  {
+    "id": "body-800-05",
+    "category": "body",
+    "points": 800,
+    "question": "ما العظمة التي على شكل حرف U في الرقبة ولا تتصل مفصلياً بأي عظمة أخرى؟",
+    "options": ["العظم اللامي", "الترقوة", "الركاب", "عظم القص"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hyoid_bone",
+    "verified": true
+  },
+  {
+    "id": "body-800-06",
+    "category": "body",
+    "points": 800,
+    "question": "ما الوحدة الوظيفية في الكلية التي يتم فيها ترشيح الدم؟",
+    "options": ["النفرون (الكُلْيُون)", "الحويصلة الهوائية", "الزغابة المعوية", "العصبون"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Nephron",
     "verified": true
   }
 ]

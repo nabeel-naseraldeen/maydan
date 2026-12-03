@@ -60,6 +60,46 @@
     "verified": true
   },
   {
+    "id": "riddles-200-07",
+    "category": "riddles",
+    "points": 200,
+    "question": "ما الشيء الذي له رقبة وليس له رأس؟",
+    "options": ["الزجاجة", "القميص", "الكرسي", "الشمعة"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-200-08",
+    "category": "riddles",
+    "points": 200,
+    "question": "ما الشيء الذي يجري ولا يمشي؟",
+    "options": ["الماء", "الشجرة", "الجبل", "الكرسي"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-200-09",
+    "category": "riddles",
+    "points": 200,
+    "question": "ما الشيء الذي له أوراق وليس نباتاً؟",
+    "options": ["الكتاب", "الوردة", "الحجر", "الكرة"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-200-10",
+    "category": "riddles",
+    "points": 200,
+    "question": "ما الشيء الذي تقطّعه فتبكي عليه؟",
+    "options": ["البصل", "الخبز", "التفاح", "الجزر"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
     "id": "riddles-400-01",
     "category": "riddles",
     "points": 400,
@@ -115,6 +155,46 @@
     "points": 400,
     "question": "ما الشيء الذي يحملك وتحمله؟",
     "options": ["الحذاء", "الجدار", "الحقيبة", "السرير"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-400-07",
+    "category": "riddles",
+    "points": 400,
+    "question": "ما الشيء الذي يملأ الغرفة ولا يشغل حيزاً؟",
+    "options": ["الضوء", "الماء", "الأثاث", "الصندوق"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-400-08",
+    "category": "riddles",
+    "points": 400,
+    "question": "ما الشيء الذي له مفاتيح كثيرة ولا يفتح أي باب؟",
+    "options": ["البيانو", "الخزانة", "السيارة", "القفل"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-400-09",
+    "category": "riddles",
+    "points": 400,
+    "question": "ما الشيء الذي تأكل منه ولا يؤكل؟",
+    "options": ["الصحن", "الخبز", "الفاكهة", "الحلوى"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-400-10",
+    "category": "riddles",
+    "points": 400,
+    "question": "ما الشيء الذي له ثلاثة عقارب ولا يلدغ؟",
+    "options": ["الساعة", "البوصلة", "الميزان", "المروحة"],
     "answer": 0,
     "reasoning": true,
     "verified": true
@@ -180,6 +260,46 @@
     "verified": true
   },
   {
+    "id": "riddles-600-07",
+    "category": "riddles",
+    "points": 600,
+    "question": "رجل لديه 4 بنات، ولكل بنت أخ واحد. كم عدد أبنائه وبناته معاً؟",
+    "options": ["5", "8", "4", "6"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-600-08",
+    "category": "riddles",
+    "points": 600,
+    "question": "إذا كان اليوم الأربعاء، فما اليوم بعد 10 أيام؟",
+    "options": ["السبت", "الجمعة", "الأحد", "الخميس"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-600-09",
+    "category": "riddles",
+    "points": 600,
+    "question": "في سباق، تجاوزتَ صاحب المركز الثاني. ما مركزك الآن؟",
+    "options": ["الثاني", "الأول", "الثالث", "الأخير"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-600-10",
+    "category": "riddles",
+    "points": 600,
+    "question": "ما الشيء الذي إذا لمسته صاح؟",
+    "options": ["الجرس", "الكتاب", "الحجر", "الوسادة"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
     "id": "riddles-800-01",
     "category": "riddles",
     "points": 800,
@@ -215,6 +335,26 @@
     "points": 800,
     "question": "أي هذه الكلمات تُقرأ من اليمين ومن اليسار بالشكل نفسه؟",
     "options": ["باب", "دار", "نور", "قلم"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-800-05",
+    "category": "riddles",
+    "points": 800,
+    "question": "خمس آلات تصنع خمس قطع في خمس دقائق. كم دقيقة تحتاج 100 آلة لصنع 100 قطعة؟",
+    "options": ["5", "100", "20", "1"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "riddles-800-06",
+    "category": "riddles",
+    "points": 800,
+    "question": "مضرب وكرة ثمنهما معاً 110 قروش، والمضرب أغلى من الكرة بـ100 قرش. كم ثمن الكرة؟",
+    "options": ["5 قروش", "10 قروش", "1 قرش", "15 قرشاً"],
     "answer": 0,
     "reasoning": true,
     "verified": true

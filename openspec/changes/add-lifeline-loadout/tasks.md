@@ -14,4 +14,4 @@
 
 ## 3. Progress and release
 - [x] 3.1 Badge rules: "all help options" means all three chosen; "win without help" counts all nine; verify unit tests
-- [ ] 3.2 Lint, typecheck, tests, build and CI green; merge, confirm the deployed build and release a new APK version
+- [x] 3.2 Lint, typecheck, tests, build and CI green; merge, confirm the deployed build and release a new APK version

@@ -60,6 +60,46 @@
     "verified": true
   },
   {
+    "id": "logic-200-07",
+    "category": "logic",
+    "points": 200,
+    "question": "كم ناتج 9 × 6؟",
+    "options": ["54", "56", "45", "63"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "logic-200-08",
+    "category": "logic",
+    "points": 200,
+    "question": "كم ساعة في يوم كامل؟",
+    "options": ["24", "12", "48", "36"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "logic-200-09",
+    "category": "logic",
+    "points": 200,
+    "question": "ما العدد التالي: 5، 10، 15، 20، ...؟",
+    "options": ["25", "30", "22", "21"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "logic-200-10",
+    "category": "logic",
+    "points": 200,
+    "question": "كم ناتج 100 − 37؟",
+    "options": ["63", "73", "67", "53"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
     "id": "logic-400-01",
     "category": "logic",
     "points": 400,
@@ -115,6 +155,46 @@
     "points": 400,
     "question": "ما العدد التالي: 1، 1، 2، 3، 5، 8، ...؟",
     "options": ["13", "11", "12", "16"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "logic-400-07",
+    "category": "logic",
+    "points": 400,
+    "question": "ما العدد التالي: 3، 6، 12، 24، ...؟",
+    "options": ["48", "36", "30", "42"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "logic-400-08",
+    "category": "logic",
+    "points": 400,
+    "question": "كم يساوي 15% من 200؟",
+    "options": ["30", "15", "20", "35"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "logic-400-09",
+    "category": "logic",
+    "points": 400,
+    "question": "إذا كان س + 9 = 20، فما قيمة س؟",
+    "options": ["11", "29", "9", "12"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "logic-400-10",
+    "category": "logic",
+    "points": 400,
+    "question": "كم مجموع زوايا المربع الداخلية؟",
+    "options": ["360 درجة", "180 درجة", "270 درجة", "540 درجة"],
     "answer": 0,
     "reasoning": true,
     "verified": true
@@ -180,6 +260,46 @@
     "verified": true
   },
   {
+    "id": "logic-600-07",
+    "category": "logic",
+    "points": 600,
+    "question": "ما المضاعف المشترك الأصغر للعددين 4 و6؟",
+    "options": ["12", "24", "6", "2"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "logic-600-08",
+    "category": "logic",
+    "points": 600,
+    "question": "سيارة قطعت 150 كيلومتراً في ساعتين ونصف. ما سرعتها المتوسطة؟",
+    "options": ["60 كم/ساعة", "75 كم/ساعة", "50 كم/ساعة", "65 كم/ساعة"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "logic-600-09",
+    "category": "logic",
+    "points": 600,
+    "question": "كم يوماً في السنة الكبيسة؟",
+    "options": ["366", "365", "364", "360"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "logic-600-10",
+    "category": "logic",
+    "points": 600,
+    "question": "كم ناتج 3 مرفوعاً للقوة 4؟",
+    "options": ["81", "64", "12", "27"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
     "id": "logic-800-01",
     "category": "logic",
     "points": 800,
@@ -215,6 +335,26 @@
     "points": 800,
     "question": "كم مربعاً بكل الأحجام في شبكة مربعة من 2 × 2؟",
     "options": ["5", "4", "6", "8"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "logic-800-05",
+    "category": "logic",
+    "points": 800,
+    "question": "كم عدداً من 1 إلى 100 يقبل القسمة على 3 و5 معاً؟",
+    "options": ["6", "7", "5", "33"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": true
+  },
+  {
+    "id": "logic-800-06",
+    "category": "logic",
+    "points": 800,
+    "question": "ما العدد التالي: 1، 2، 6، 24، 120، ...؟",
+    "options": ["720", "240", "600", "144"],
     "answer": 0,
     "reasoning": true,
     "verified": true
