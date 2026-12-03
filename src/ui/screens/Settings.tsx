@@ -12,10 +12,6 @@ export function SettingsScreen({
   onDigits,
   sound,
   onSound,
-  music,
-  onMusic,
-  musicTrack,
-  onMusicTrack,
   haptics,
   onHaptics,
   onBack,
@@ -24,10 +20,6 @@ export function SettingsScreen({
   onDigits: (d: DigitStyle) => void;
   sound: boolean;
   onSound: (on: boolean) => void;
-  music: boolean;
-  onMusic: (on: boolean) => void;
-  musicTrack: 'upbeat' | 'calm';
-  onMusicTrack: (t: 'upbeat' | 'calm') => void;
   haptics: boolean;
   onHaptics: (on: boolean) => void;
   onBack: () => void;
@@ -65,25 +57,6 @@ export function SettingsScreen({
             {t.soundOff}
           </button>
         </div>
-        <OnOff label={t.music} value={music} onChange={onMusic} />
-        {music && (
-          <div class="toggle" role="group" aria-label={t.musicTrack}>
-            <button
-              class="btn"
-              aria-pressed={musicTrack === 'upbeat'}
-              onClick={() => onMusicTrack('upbeat')}
-            >
-              {t.trackUpbeat}
-            </button>
-            <button
-              class="btn"
-              aria-pressed={musicTrack === 'calm'}
-              onClick={() => onMusicTrack('calm')}
-            >
-              {t.trackCalm}
-            </button>
-          </div>
-        )}
         {canVibrate() && (
           <OnOff
             label={t.vibration}

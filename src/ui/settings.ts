@@ -5,9 +5,6 @@ export interface Settings {
   name: string;
   iosGuideDismissed: boolean;
   sound: boolean;
-  /** Background music (off by default). */
-  music: boolean;
-  musicTrack: 'upbeat' | 'calm';
   /** Vibration feedback where supported. */
   haptics: boolean;
 }
@@ -18,8 +15,6 @@ const DEFAULTS: Settings = {
   name: '',
   iosGuideDismissed: false,
   sound: true,
-  music: false,
-  musicTrack: 'upbeat',
   haptics: true,
 };
 
@@ -33,8 +28,6 @@ export function loadSettings(): Settings {
       name: typeof parsed.name === 'string' ? parsed.name : '',
       iosGuideDismissed: parsed.iosGuideDismissed === true,
       sound: parsed.sound !== false,
-      music: parsed.music === true,
-      musicTrack: parsed.musicTrack === 'calm' ? 'calm' : 'upbeat',
       haptics: parsed.haptics !== false,
     };
   } catch {

@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 import type { GameState, Seat } from '../../game';
 import { COMEBACK, comebackSeat, pickPhrase } from '../phrases';
 import { seatName } from '../view';
-import { playSound, soundEvents } from '../sound';
+import { playReaction, playSound, soundEvents } from '../sound';
 import { t } from '../strings';
 import { REACTIONS } from '../../session/online';
 import { HapticsContext, SoundContext } from '../view';
@@ -50,13 +50,21 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
     const id = setTimeout(() => setComeback(null), 4500);
     return () => clearTimeout(id);
   }, [trailing, state.round]);
+  const lastReaction = useRef(0);
   const reactionIds = view.reactions?.shown.map((r) => r?.id ?? 0).join(',');
   useEffect(() => {
-    if (soundOn && view.reactions?.shown.some(Boolean)) playSound('react');
+    // play the sound of the newest reaction
+    const shown = view.reactions?.shown.filter((r) => r !== null) ?? [];
+    if (!soundOn || !shown.length) return;
+    const newest = shown.reduce((a, b) => (b!.id > a!.id ? b : a))!;
+    // only new reactions: a bubble disappearing must not replay the other one
+    if (newest.id <= lastReaction.current) return;
+    lastReaction.current = newest.id;
+    playReaction(newest.emoji);
   }, [reactionIds]);
   return (
-    <div class="screen">
-      <div class="row spread">
+    <div class="screen game">
+      <div class="row spread game-top">
         <button class="btn secondary small" onClick={onLeave}>
           {view.mode === 'online' ? t.leave : t.home}
         </button>
@@ -66,13 +74,6 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
           </span>
         )}
       </div>
-      {view.online?.paused && <div class="banner warn">{t.paused}</div>}
-      {comeback !== null && state.phase !== 'ended' && (
-        <div class="banner comeback" role="status">
-          {view.mode === 'local' ? `${seatName(state, comeback)}، ` : ''}
-          {pickPhrase(COMEBACK, `${state.round}`)}
-        </div>
-      )}
       <Scores view={view} />
       {view.reactions && state.phase !== 'ended' && (
         <div class="reactions" role="group" aria-label={t.reactions}>
@@ -83,11 +84,20 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
           ))}
         </div>
       )}
-      {state.phase === 'loadout' && <Loadout view={view} />}
-      {(state.phase === 'categories' || state.phase === 'building') && <Categories view={view} />}
-      {state.phase === 'board' && <Board view={view} />}
-      {(state.phase === 'question' || state.phase === 'reveal') && <Question view={view} />}
-      {state.phase === 'ended' && <Result view={view} onHome={onLeave} />}
+      <main class="game-main">
+        {view.online?.paused && <div class="banner warn">{t.paused}</div>}
+        {comeback !== null && state.phase !== 'ended' && (
+          <div class="banner comeback" role="status">
+            {view.mode === 'local' ? `${seatName(state, comeback)}، ` : ''}
+            {pickPhrase(COMEBACK, `${state.round}`)}
+          </div>
+        )}
+        {state.phase === 'loadout' && <Loadout view={view} />}
+        {(state.phase === 'categories' || state.phase === 'building') && <Categories view={view} />}
+        {state.phase === 'board' && <Board view={view} />}
+        {(state.phase === 'question' || state.phase === 'reveal') && <Question view={view} />}
+        {state.phase === 'ended' && <Result view={view} onHome={onLeave} />}
+      </main>
     </div>
   );
 }

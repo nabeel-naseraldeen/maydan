@@ -127,3 +127,137 @@ export function playSound(kind: SoundKind, secondsLeft = 5): void {
       break;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Reaction sounds: each emoji has its own synthesized sound.
+
+export type ReactionSound = 'clap' | 'laugh' | 'ooh' | 'whoosh' | 'sad' | 'hmm';
+
+const REACTION_SOUNDS: Record<string, ReactionSound> = {
+  '👏': 'clap',
+  '😂': 'laugh',
+  '😮': 'ooh',
+  '🔥': 'whoosh',
+  '😢': 'sad',
+  '🤔': 'hmm',
+};
+
+/** Which sound a reaction emoji plays (null for unknown emoji). */
+export const reactionSound = (emoji: string): ReactionSound | null =>
+  REACTION_SOUNDS[emoji] ?? null;
+
+let noiseBuf: AudioBuffer | null = null;
+function noise(ac: AudioContext): AudioBuffer {
+  if (!noiseBuf || noiseBuf.sampleRate !== ac.sampleRate) {
+    noiseBuf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.6), ac.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    let seed = 7;
+    for (let i = 0; i < d.length; i++) {
+      seed = (seed * 16807) % 2147483647;
+      d[i] = (seed / 2147483647) * 2 - 1;
+    }
+  }
+  return noiseBuf;
+}
+
+/** A burst of filtered noise. */
+function burst(
+  ac: AudioContext,
+  start: number,
+  dur: number,
+  type: BiquadFilterType,
+  freq: number,
+  gain: number,
+  sweepTo?: number,
+) {
+  const t = ac.currentTime + start;
+  const src = ac.createBufferSource();
+  src.buffer = noise(ac);
+  const f = ac.createBiquadFilter();
+  f.type = type;
+  f.frequency.setValueAtTime(freq, t);
+  if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t + dur);
+  f.Q.value = 1.2;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain, t + Math.min(0.01, dur / 3));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f).connect(g).connect(ac.destination);
+  src.start(t);
+  src.stop(t + dur + 0.05);
+}
+
+/** A tone gliding from `from` to `to` Hz, with optional vibrato. */
+function glide(
+  ac: AudioContext,
+  start: number,
+  dur: number,
+  from: number,
+  to: number,
+  wave: OscillatorType,
+  gain: number,
+  vibrato = 0,
+) {
+  const t = ac.currentTime + start;
+  const osc = ac.createOscillator();
+  osc.type = wave;
+  osc.frequency.setValueAtTime(from, t);
+  osc.frequency.exponentialRampToValueAtTime(to, t + dur);
+  if (vibrato) {
+    const lfo = ac.createOscillator();
+    const depth = ac.createGain();
+    lfo.frequency.value = 6;
+    depth.gain.value = vibrato;
+    lfo.connect(depth).connect(osc.frequency);
+    lfo.start(t);
+    lfo.stop(t + dur + 0.05);
+  }
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain, t + 0.04);
+  g.gain.setValueAtTime(gain, t + dur * 0.7);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(g).connect(ac.destination);
+  osc.start(t);
+  osc.stop(t + dur + 0.05);
+}
+
+/** Play the sound for a reaction emoji. */
+export function playReaction(emoji: string): void {
+  const kind = reactionSound(emoji);
+  const ac = audio();
+  if (!kind || !ac) return;
+  switch (kind) {
+    case 'clap':
+      // a small round of applause: several sharp hand claps
+      [0, 0.13, 0.24, 0.38, 0.47, 0.6].forEach((s, i) =>
+        burst(ac, s, 0.07, 'bandpass', 1400 + (i % 3) * 300, 1),
+      );
+      break;
+    case 'laugh':
+      // "ha-ha-ha-ha", each a little lower
+      [520, 480, 450, 420].forEach((f, i) =>
+        glide(ac, i * 0.13, 0.09, f, f * 0.92, 'sawtooth', 0.14),
+      );
+      break;
+    case 'ooh':
+      // rising, impressed "ooooh"
+      glide(ac, 0, 0.55, 260, 520, 'sine', 0.16, 8);
+      break;
+    case 'whoosh':
+      // a fiery sweep
+      burst(ac, 0, 0.45, 'bandpass', 300, 1, 3500);
+      glide(ac, 0.05, 0.35, 180, 90, 'sawtooth', 0.08);
+      break;
+    case 'sad':
+      // "wah-wah": two falling notes
+      glide(ac, 0, 0.32, 392, 330, 'triangle', 0.14, 5);
+      glide(ac, 0.36, 0.55, 330, 247, 'triangle', 0.14, 7);
+      break;
+    case 'hmm':
+      // a low thoughtful hum that dips and rises
+      glide(ac, 0, 0.3, 200, 170, 'sine', 0.15);
+      glide(ac, 0.28, 0.35, 170, 210, 'sine', 0.15);
+      break;
+  }
+}

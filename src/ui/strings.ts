@@ -107,10 +107,6 @@ export const t = {
   sounds: 'المؤثرات الصوتية',
   soundOn: 'تشغيل',
   soundOff: 'إيقاف',
-  music: 'الموسيقى',
-  musicTrack: 'نوع الموسيقى',
-  trackUpbeat: 'حماسي',
-  trackCalm: 'هادئ',
   vibration: 'الاهتزاز',
   licenses: 'تراخيص الخطوط',
 

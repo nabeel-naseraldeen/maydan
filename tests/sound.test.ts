@@ -75,3 +75,14 @@ describe('more sound events', () => {
     expect(soundEvents(s, third)).toEqual(['correct', 'streak']);
   });
 });
+
+describe('reaction sounds', () => {
+  it('each reaction has its own sound', async () => {
+    const { reactionSound } = await import('../src/ui/sound');
+    const { REACTIONS } = await import('../src/session/online');
+    const sounds = REACTIONS.map((e) => reactionSound(e));
+    expect(sounds).toEqual(['clap', 'laugh', 'ooh', 'whoosh', 'sad', 'hmm']);
+    expect(new Set(sounds).size).toBe(REACTIONS.length);
+    expect(reactionSound('🍕')).toBeNull();
+  });
+});

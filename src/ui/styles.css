@@ -1101,3 +1101,348 @@ a.btn {
 .qcard .banner {
   color: #fff;
 }
+
+/* ===== No-scroll game layout =====
+   The match screen is exactly the viewport; the main area flexes, so nothing scrolls and
+   the score cards (where reactions appear) are always visible. */
+#app {
+  height: 100dvh;
+  min-height: 0;
+  overflow-y: auto; /* menus may scroll on very small phones; game screens never do */
+}
+
+.screen.game {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  gap: 8px;
+  padding-block: 8px;
+}
+
+.game-top {
+  flex: none;
+}
+
+.game-top .btn {
+  min-height: 40px;
+}
+
+.game-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.game-main > h2 {
+  font-size: 18px;
+  flex: none;
+}
+
+.game-main > .banner,
+.game-main > .lifelines,
+.game-main > .btn {
+  flex: none;
+}
+
+.game-main .banner {
+  padding-block: 6px;
+  font-size: 15px;
+}
+
+/* compact score cards: name row + score row with help-option icons */
+.scores {
+  flex: none;
+}
+
+.score {
+  padding: 6px 10px;
+  gap: 2px;
+}
+
+.score-top,
+.score-bottom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.score-top .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.score-bottom {
+  justify-content: space-between;
+}
+
+.score .value {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.score .lifeline-marks {
+  display: flex;
+  gap: 2px;
+  font-size: 16px;
+}
+
+.score .lifeline-marks span {
+  padding: 0;
+  background: none;
+}
+
+.score .lifeline-marks span.used {
+  opacity: 0.25;
+  text-decoration: none;
+  filter: grayscale(1);
+}
+
+.conn {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.conn.on {
+  background: #3ad07a;
+}
+
+.conn.off {
+  background: var(--bad);
+}
+
+.reactions {
+  flex: none;
+  flex-wrap: nowrap;
+}
+
+.reactions button {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 20px;
+}
+
+/* category selection fills the space: cards shrink to fit */
+.game-main .cat-grid {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-auto-rows: minmax(34px, 1fr);
+  gap: 6px;
+}
+
+.game-main .cat {
+  min-height: 0;
+  font-size: 14px;
+  flex-direction: row;
+  gap: 6px;
+  padding-inline: 4px;
+}
+
+.game-main .cat .icon {
+  font-size: 18px;
+}
+
+/* help-option choice: 3 x 3 grid that fits */
+.game-main .loadout-grid {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.game-main .loadout-grid li {
+  min-height: 0;
+}
+
+.game-main .loadout-card {
+  height: 100%;
+  min-height: 0;
+  padding: 6px 4px;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.game-main .loadout-card b {
+  font-size: 14px;
+}
+
+.game-main .loadout-card small {
+  font-size: 11px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.game-main .loadout-icon {
+  font-size: 22px;
+}
+
+/* board fills the space; tiles stretch */
+.game-main .board {
+  flex: 1;
+  min-height: 0;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.game-main .board .col {
+  min-height: 0;
+  gap: 4px;
+}
+
+.game-main .board .head {
+  min-height: 0;
+  flex: none;
+  font-size: 12px;
+}
+
+.game-main .tile {
+  flex: 1 1 0;
+  min-height: 36px;
+  font-size: clamp(14px, 2.4vh, 22px);
+}
+
+.game-main .turn-sweep {
+  position: fixed;
+}
+
+/* question card fills the space; the map or flag takes what is left */
+.game-main .qcard {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 12px;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.game-main .qmeta {
+  flex: none;
+  font-size: 14px;
+}
+
+.game-main .qtext {
+  flex: none;
+  font-size: clamp(16px, 2.6vh, 22px);
+  line-height: 1.45;
+}
+
+.game-main .qcard .map {
+  flex: 1 1 0;
+  min-height: 60px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.game-main .qcard .flag {
+  flex: 1 1 0;
+  min-height: 50px;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  box-shadow: none;
+  background: none;
+}
+
+.game-main .qcard .flag-loading {
+  width: 100%;
+}
+
+.game-main .timer {
+  flex: none;
+}
+
+.game-main .status {
+  flex: none;
+  font-size: 15px;
+}
+
+.game-main .options {
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.game-main .option {
+  min-height: 48px;
+  padding-block: 6px;
+  padding-inline: 10px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.game-main .qcard .lifelines,
+.game-main .qcard .banner {
+  flex: none;
+}
+
+/* result: compact so it fits with the summary */
+.game-main .stack {
+  max-width: none;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+}
+
+.game-main .result-title {
+  font-size: clamp(22px, 4vh, 34px);
+}
+
+.game-main .summary {
+  padding: 8px;
+}
+
+.game-main .summary h2 {
+  font-size: 15px;
+  margin-block-end: 4px;
+}
+
+.game-main .summary th,
+.game-main .summary td {
+  padding-block: 3px;
+  font-size: 13px;
+}
+
+/* badges and settings: tighter so they fit common phones */
+.badge-grid {
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 6px;
+}
+
+.badge-card {
+  padding: 8px 6px;
+  gap: 2px;
+}
+
+.badge-card .badge-icon {
+  font-size: 26px;
+}
+
+.badge-card b {
+  font-size: 14px;
+}
+
+.badge-card small {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.result-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}

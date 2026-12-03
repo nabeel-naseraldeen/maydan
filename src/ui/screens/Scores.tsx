@@ -20,38 +20,49 @@ function ScoreCard({ state, seat, view }: { state: GameState; seat: Seat; view: 
           {view.reactions.shown[seat]!.emoji}
         </span>
       )}
-      <div class="name">
-        <span class="dot" />
-        {seatName(state, seat)}
-        {view.mySeats.length === 1 && view.mySeats[0] === seat ? ' (أنت)' : ''}
-      </div>
-      <div
-        key={state.scores[seat]}
-        class="value bump"
-        aria-label={`${num(state.scores[seat])} ${t.points}`}
-      >
-        {num(shown)}
-      </div>
-      {streak >= STREAK_MIN && (
-        <div class="streak" aria-label={t.streak(num(streak))}>
-          <span class="flame" aria-hidden="true">
-            🔥
+      <div class="score-top">
+        <span class="name">
+          <span class="dot" />
+          {seatName(state, seat)}
+          {view.mySeats.length === 1 && view.mySeats[0] === seat ? ' (أنت)' : ''}
+        </span>
+        {opponent && view.online && (
+          <span
+            class={`conn ${view.online.opponentConnected ? 'on' : 'off'}`}
+            title={view.online.opponentConnected ? t.opponentOnline : t.opponentOffline}
+            aria-label={view.online.opponentConnected ? t.opponentOnline : t.opponentOffline}
+          />
+        )}
+        {streak >= STREAK_MIN && (
+          <span class="streak" aria-label={t.streak(num(streak))}>
+            <span class="flame" aria-hidden="true">
+              🔥
+            </span>
+            {num(streak)}
           </span>
-          {num(streak)}
-        </div>
-      )}
-      <div class="lifeline-marks" aria-label={t.lifelines}>
-        {(state.phase === 'loadout' ? [] : loadoutOf(state, seat)).map((k) => (
-          <span key={k} class={state.used[seat][k] ? 'used' : ''}>
-            {LIFELINE_INFO[k].name}
-          </span>
-        ))}
+        )}
       </div>
-      {opponent && view.online && (
-        <small class="muted">
-          {view.online.opponentConnected ? t.opponentOnline : t.opponentOffline}
-        </small>
-      )}
+      <div class="score-bottom">
+        <span
+          key={state.scores[seat]}
+          class="value bump"
+          aria-label={`${num(state.scores[seat])} ${t.points}`}
+        >
+          {num(shown)}
+        </span>
+        <span class="lifeline-marks" aria-label={t.lifelines}>
+          {(state.phase === 'loadout' ? [] : loadoutOf(state, seat)).map((k) => (
+            <span
+              key={k}
+              class={state.used[seat][k] ? 'used' : ''}
+              title={LIFELINE_INFO[k].name}
+              aria-label={LIFELINE_INFO[k].name}
+            >
+              {LIFELINE_INFO[k].icon}
+            </span>
+          ))}
+        </span>
+      </div>
     </div>
   );
 }
