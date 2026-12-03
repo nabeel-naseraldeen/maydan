@@ -60,6 +60,46 @@
     "verified": true
   },
   {
+    "id": "islamic-200-07",
+    "category": "islamic",
+    "points": 200,
+    "question": "كم عدد الصلوات المفروضة في اليوم والليلة؟",
+    "options": ["5", "3", "7", "4"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Salah",
+    "verified": false
+  },
+  {
+    "id": "islamic-200-08",
+    "category": "islamic",
+    "points": 200,
+    "question": "إلى أي مدينة هاجر النبي محمد ﷺ من مكة؟",
+    "options": ["المدينة المنورة", "الطائف", "القدس", "الحبشة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hijrah",
+    "verified": false
+  },
+  {
+    "id": "islamic-200-09",
+    "category": "islamic",
+    "points": 200,
+    "question": "ما العيد الذي يأتي بعد شهر رمضان مباشرة؟",
+    "options": ["عيد الفطر", "عيد الأضحى", "المولد النبوي", "رأس السنة الهجرية"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Eid_al-Fitr",
+    "verified": false
+  },
+  {
+    "id": "islamic-200-10",
+    "category": "islamic",
+    "points": 200,
+    "question": "في أي شهر هجري يؤدي المسلمون مناسك الحج؟",
+    "options": ["ذو الحجة", "رمضان", "شوال", "محرم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Hajj",
+    "verified": false
+  },
+  {
     "id": "islamic-400-01",
     "category": "islamic",
     "points": 400,
@@ -118,6 +158,46 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Al-Fatiha",
     "verified": true
+  },
+  {
+    "id": "islamic-400-07",
+    "category": "islamic",
+    "points": 400,
+    "question": "ما أول شهر في التقويم الهجري؟",
+    "options": ["محرم", "رمضان", "صفر", "ربيع الأول"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Islamic_calendar",
+    "verified": false
+  },
+  {
+    "id": "islamic-400-08",
+    "category": "islamic",
+    "points": 400,
+    "question": "على أي جبل يقف الحجاج يوم التاسع من ذي الحجة؟",
+    "options": ["عرفات", "أحد", "النور", "ثور"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mount_Arafat",
+    "verified": false
+  },
+  {
+    "id": "islamic-400-09",
+    "category": "islamic",
+    "points": 400,
+    "question": "من أول الخلفاء الراشدين؟",
+    "options": ["أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Rashidun_Caliphate",
+    "verified": false
+  },
+  {
+    "id": "islamic-400-10",
+    "category": "islamic",
+    "points": 400,
+    "question": "ما اسم البئر المباركة الموجودة في المسجد الحرام؟",
+    "options": ["زمزم", "بئر رومة", "بئر أريس", "بئر بضاعة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Zamzam_Well",
+    "verified": false
   },
   {
     "id": "islamic-600-01",
@@ -180,6 +260,46 @@
     "verified": true
   },
   {
+    "id": "islamic-600-07",
+    "category": "islamic",
+    "points": 600,
+    "question": "في أي غار اختبأ النبي ﷺ وأبو بكر أثناء الهجرة؟",
+    "options": ["غار ثور", "غار حراء", "غار أحد", "غار الكهف"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Jabal_Thawr",
+    "verified": false
+  },
+  {
+    "id": "islamic-600-08",
+    "category": "islamic",
+    "points": 600,
+    "question": "ما السورة التي تعدل ثلث القرآن؟",
+    "options": ["الإخلاص", "الفاتحة", "يس", "الملك"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Al-Ikhlas",
+    "verified": false
+  },
+  {
+    "id": "islamic-600-09",
+    "category": "islamic",
+    "points": 600,
+    "question": "في أي سنة هجرية كان فتح مكة؟",
+    "options": ["8 هـ", "6 هـ", "10 هـ", "2 هـ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Conquest_of_Mecca",
+    "verified": false
+  },
+  {
+    "id": "islamic-600-10",
+    "category": "islamic",
+    "points": 600,
+    "question": "من القائد الذي عبر بجيشه إلى الأندلس عام 711م ويحمل جبل طارق اسمه؟",
+    "options": ["طارق بن زياد", "موسى بن نصير", "عقبة بن نافع", "عبد الرحمن الداخل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Tariq_ibn_Ziyad",
+    "verified": false
+  },
+  {
     "id": "islamic-800-01",
     "category": "islamic",
     "points": 800,
@@ -218,5 +338,25 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ar-Rahman",
     "verified": true
+  },
+  {
+    "id": "islamic-800-05",
+    "category": "islamic",
+    "points": 800,
+    "question": "ما أطول آية في القرآن الكريم؟",
+    "options": ["آية الدَّين", "آية الكرسي", "آية النور", "آية المواريث"],
+    "answer": 0,
+    "source": "https://ar.wikipedia.org/wiki/%D8%A2%D9%8A%D8%A9_%D8%A7%D9%84%D8%AF%D9%8A%D9%86",
+    "verified": false
+  },
+  {
+    "id": "islamic-800-06",
+    "category": "islamic",
+    "points": 800,
+    "question": "من الصحابي الذي كلّفه أبو بكر الصديق بجمع القرآن؟",
+    "options": ["زيد بن ثابت", "عبد الله بن مسعود", "أبي بن كعب", "معاذ بن جبل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Zayd_ibn_Thabit",
+    "verified": false
   }
 ]

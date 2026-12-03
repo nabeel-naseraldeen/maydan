@@ -60,6 +60,46 @@
     "verified": true
   },
   {
+    "id": "classics-200-07",
+    "category": "classics",
+    "points": 200,
+    "question": "من الموسيقار الملقب بـ«موسيقار الأجيال»؟",
+    "options": ["محمد عبد الوهاب", "فريد الأطرش", "عبد الحليم حافظ", "سيد درويش"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Mohammed_Abdel_Wahab",
+    "verified": false
+  },
+  {
+    "id": "classics-200-08",
+    "category": "classics",
+    "points": 200,
+    "question": "من الممثل المصري الملقب بـ«وحش الشاشة»؟",
+    "options": ["فريد شوقي", "محمود المليجي", "رشدي أباظة", "عادل أدهم"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Farid_Shawqi",
+    "verified": false
+  },
+  {
+    "id": "classics-200-09",
+    "category": "classics",
+    "points": 200,
+    "question": "من المطرب الملقب بـ«ملك العود»؟",
+    "options": ["فريد الأطرش", "محمد عبد الوهاب", "رياض السنباطي", "صباح فخري"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Farid_al-Atrash",
+    "verified": false
+  },
+  {
+    "id": "classics-200-10",
+    "category": "classics",
+    "points": 200,
+    "question": "من الفنانة اللبنانية الملقبة بـ«الشحرورة»؟",
+    "options": ["صباح", "فيروز", "وردة", "نجاة الصغيرة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sabah_(singer)",
+    "verified": false
+  },
+  {
     "id": "classics-400-01",
     "category": "classics",
     "points": 400,
@@ -118,6 +158,46 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Kadim_Al_Sahir",
     "verified": true
+  },
+  {
+    "id": "classics-400-07",
+    "category": "classics",
+    "points": 400,
+    "question": "من بطل فيلم «الناصر صلاح الدين» (1963)؟",
+    "options": ["أحمد مظهر", "عمر الشريف", "رشدي أباظة", "شكري سرحان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Saladin_the_Victorious",
+    "verified": false
+  },
+  {
+    "id": "classics-400-08",
+    "category": "classics",
+    "points": 400,
+    "question": "من المطرب السوري الأشهر في أداء «القدود الحلبية»؟",
+    "options": ["صباح فخري", "فريد الأطرش", "وديع الصافي", "ناظم الغزالي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Sabah_Fakhri",
+    "verified": false
+  },
+  {
+    "id": "classics-400-09",
+    "category": "classics",
+    "points": 400,
+    "question": "من المطرب العراقي الذي اشتهر بأغنية «فوق النخل»؟",
+    "options": ["ناظم الغزالي", "كاظم الساهر", "سعدون جابر", "إلهام المدفعي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Nazem_Al-Ghazali",
+    "verified": false
+  },
+  {
+    "id": "classics-400-10",
+    "category": "classics",
+    "points": 400,
+    "question": "من المطرب اللبناني صاحب أغنية «لبنان يا قطعة سما»؟",
+    "options": ["وديع الصافي", "ملحم بركات", "نصري شمس الدين", "مارسيل خليفة"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Wadih_El_Safi",
+    "verified": false
   },
   {
     "id": "classics-600-01",
@@ -180,6 +260,46 @@
     "verified": true
   },
   {
+    "id": "classics-600-07",
+    "category": "classics",
+    "points": 600,
+    "question": "من لحّن أغنية «ألف ليلة وليلة» لأم كلثوم؟",
+    "options": ["بليغ حمدي", "محمد الموجي", "رياض السنباطي", "محمد عبد الوهاب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Baligh_Hamdi",
+    "verified": false
+  },
+  {
+    "id": "classics-600-08",
+    "category": "classics",
+    "points": 600,
+    "question": "من مؤلف رواية «دعاء الكروان» التي تحولت إلى فيلم عام 1959؟",
+    "options": ["طه حسين", "نجيب محفوظ", "توفيق الحكيم", "يوسف السباعي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/The_Call_of_the_Curlew",
+    "verified": false
+  },
+  {
+    "id": "classics-600-09",
+    "category": "classics",
+    "points": 600,
+    "question": "ما الفيلم (1954) الذي جمع عمر الشريف وفاتن حمامة لأول مرة؟",
+    "options": ["صراع في الوادي", "صراع في الميناء", "دعاء الكروان", "نهر الحب"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Struggle_in_the_Valley",
+    "verified": false
+  },
+  {
+    "id": "classics-600-10",
+    "category": "classics",
+    "points": 600,
+    "question": "من المطرب المغربي صاحب أغنية «مرسول الحب»؟",
+    "options": ["عبد الوهاب الدكالي", "عبد الهادي بلخياط", "محمد الحياني", "نعمان لحلو"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Abdelwahab_Doukkali",
+    "verified": false
+  },
+  {
     "id": "classics-800-01",
     "category": "classics",
     "points": 800,
@@ -218,5 +338,25 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Destiny_(1997_film)",
     "verified": true
+  },
+  {
+    "id": "classics-800-05",
+    "category": "classics",
+    "points": 800,
+    "question": "من مخرج فيلم «بداية ونهاية» (1960) عن رواية نجيب محفوظ؟",
+    "options": ["صلاح أبو سيف", "يوسف شاهين", "هنري بركات", "كمال الشيخ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/The_Beginning_and_the_End_(film)",
+    "verified": false
+  },
+  {
+    "id": "classics-800-06",
+    "category": "classics",
+    "points": 800,
+    "question": "من الشاعر السوداني الذي كتب أغنية «أغداً ألقاك» لأم كلثوم؟",
+    "options": ["الهادي آدم", "أحمد رامي", "إبراهيم ناجي", "أحمد شفيق كامل"],
+    "answer": 0,
+    "source": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A_%D8%A2%D8%AF%D9%85",
+    "verified": false
   }
 ]

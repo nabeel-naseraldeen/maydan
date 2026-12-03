@@ -60,6 +60,46 @@
     "verified": true
   },
   {
+    "id": "arabic-200-07",
+    "category": "arabic",
+    "points": 200,
+    "question": "ما ضد كلمة «صادق»؟",
+    "options": ["كاذب", "أمين", "صدوق", "وفيّ"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D8%B5%D8%A7%D8%AF%D9%82",
+    "verified": false
+  },
+  {
+    "id": "arabic-200-08",
+    "category": "arabic",
+    "points": 200,
+    "question": "ما جمع كلمة «ولد»؟",
+    "options": ["أولاد", "ولدان", "ولود", "والدون"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D9%88%D9%84%D8%AF",
+    "verified": false
+  },
+  {
+    "id": "arabic-200-09",
+    "category": "arabic",
+    "points": 200,
+    "question": "ما مؤنث كلمة «ملك»؟",
+    "options": ["ملكة", "مليكة", "ملاك", "مالكة"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D9%85%D9%84%D9%83%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "arabic-200-10",
+    "category": "arabic",
+    "points": 200,
+    "question": "كم عدد حروف كلمة «مدرسة»؟",
+    "options": ["5", "4", "6", "3"],
+    "answer": 0,
+    "reasoning": true,
+    "verified": false
+  },
+  {
     "id": "arabic-400-01",
     "category": "arabic",
     "points": 400,
@@ -118,6 +158,46 @@
     "answer": 0,
     "source": "https://ar.wiktionary.org/wiki/%D8%BA%D9%8A%D8%AB",
     "verified": true
+  },
+  {
+    "id": "arabic-400-07",
+    "category": "arabic",
+    "points": 400,
+    "question": "ما معنى كلمة «اللُّجَين»؟",
+    "options": ["الفضة", "الذهب", "النحاس", "اللؤلؤ"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D9%84%D8%AC%D9%8A%D9%86",
+    "verified": false
+  },
+  {
+    "id": "arabic-400-08",
+    "category": "arabic",
+    "points": 400,
+    "question": "ما معنى كلمة «السَّغَب»؟",
+    "options": ["الجوع", "العطش", "التعب", "الخوف"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D8%B3%D8%BA%D8%A8",
+    "verified": false
+  },
+  {
+    "id": "arabic-400-09",
+    "category": "arabic",
+    "points": 400,
+    "question": "ما جمع كلمة «قلب»؟",
+    "options": ["قلوب", "أقلاب", "قلابات", "قلائب"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D9%82%D9%84%D8%A8",
+    "verified": false
+  },
+  {
+    "id": "arabic-400-10",
+    "category": "arabic",
+    "points": 400,
+    "question": "ما مفرد كلمة «أنامل»؟",
+    "options": ["أنملة", "نملة", "أنمول", "نامل"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D8%A3%D9%86%D9%85%D9%84%D8%A9",
+    "verified": false
   },
   {
     "id": "arabic-600-01",
@@ -180,6 +260,46 @@
     "verified": true
   },
   {
+    "id": "arabic-600-07",
+    "category": "arabic",
+    "points": 600,
+    "question": "ما الحالة الإعرابية للفاعل في الجملة؟",
+    "options": ["مرفوع", "منصوب", "مجرور", "مجزوم"],
+    "answer": 0,
+    "source": "https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D8%B9%D9%84",
+    "verified": false
+  },
+  {
+    "id": "arabic-600-08",
+    "category": "arabic",
+    "points": 600,
+    "question": "ماذا تُسمى «كان» في النحو العربي؟",
+    "options": ["فعل ناقص", "حرف جر", "فعل أمر", "اسم إشارة"],
+    "answer": 0,
+    "source": "https://ar.wikipedia.org/wiki/%D9%83%D8%A7%D9%86_%D9%88%D8%A3%D8%AE%D9%88%D8%A7%D8%AA%D9%87%D8%A7",
+    "verified": false
+  },
+  {
+    "id": "arabic-600-09",
+    "category": "arabic",
+    "points": 600,
+    "question": "إلى أي مجموعة نحوية تنتمي «لكنّ»؟",
+    "options": ["إنّ وأخواتها", "كان وأخواتها", "حروف الجر", "أدوات الجزم"],
+    "answer": 0,
+    "source": "https://ar.wikipedia.org/wiki/%D8%A5%D9%86_%D9%88%D8%A3%D8%AE%D9%88%D8%A7%D8%AA%D9%87%D8%A7",
+    "verified": false
+  },
+  {
+    "id": "arabic-600-10",
+    "category": "arabic",
+    "points": 600,
+    "question": "ما معنى كلمة «الوغى»؟",
+    "options": ["الحرب", "المطر", "الصحراء", "الليل"],
+    "answer": 0,
+    "source": "https://ar.wiktionary.org/wiki/%D9%88%D8%BA%D9%89",
+    "verified": false
+  },
+  {
     "id": "arabic-800-01",
     "category": "arabic",
     "points": 800,
@@ -218,5 +338,25 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lisan_al-Arab",
     "verified": true
+  },
+  {
+    "id": "arabic-800-05",
+    "category": "arabic",
+    "points": 800,
+    "question": "من صاحب منظومة «الألفية» الشهيرة في النحو؟",
+    "options": ["ابن مالك", "سيبويه", "ابن جني", "الكسائي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Alfiya",
+    "verified": false
+  },
+  {
+    "id": "arabic-800-06",
+    "category": "arabic",
+    "points": 800,
+    "question": "من مؤلف معجم «القاموس المحيط»؟",
+    "options": ["الفيروزآبادي", "ابن منظور", "الجوهري", "الزبيدي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Firuzabadi",
+    "verified": false
   }
 ]

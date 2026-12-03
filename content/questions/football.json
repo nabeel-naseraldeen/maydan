@@ -60,6 +60,46 @@
     "verified": true
   },
   {
+    "id": "football-200-07",
+    "category": "football",
+    "points": 200,
+    "question": "أي دولة فازت بأكبر عدد من بطولات كأس العالم؟",
+    "options": ["البرازيل", "ألمانيا", "إيطاليا", "الأرجنتين"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-200-08",
+    "category": "football",
+    "points": 200,
+    "question": "أي منتخب فاز بكأس العالم 2018 في روسيا؟",
+    "options": ["فرنسا", "كرواتيا", "بلجيكا", "إنجلترا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-200-09",
+    "category": "football",
+    "points": 200,
+    "question": "أي دولة استضافت كأس العالم 2022؟",
+    "options": ["قطر", "الإمارات", "السعودية", "روسيا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-200-10",
+    "category": "football",
+    "points": 200,
+    "question": "من قائد منتخب الأرجنتين الفائز بكأس العالم 2022؟",
+    "options": ["ليونيل ميسي", "أنخيل دي ماريا", "سيرجيو أغويرو", "خوليان ألفاريز"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Lionel_Messi",
+    "verified": false
+  },
+  {
     "id": "football-400-01",
     "category": "football",
     "points": 400,
@@ -118,6 +158,46 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
     "verified": true
+  },
+  {
+    "id": "football-400-07",
+    "category": "football",
+    "points": 400,
+    "question": "أي منتخب فاز بكأس العالم 2010 في جنوب أفريقيا؟",
+    "options": ["إسبانيا", "هولندا", "ألمانيا", "البرازيل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-400-08",
+    "category": "football",
+    "points": 400,
+    "question": "أي منتخب فاز بأول بطولة لكأس أمم أوروبا عام 1960؟",
+    "options": ["الاتحاد السوفيتي", "يوغوسلافيا", "إسبانيا", "فرنسا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1960_European_Nations'_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-400-09",
+    "category": "football",
+    "points": 400,
+    "question": "أي دولة استضافت كأس العالم 1994؟",
+    "options": ["الولايات المتحدة", "المكسيك", "إيطاليا", "فرنسا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1994_FIFA_World_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-400-10",
+    "category": "football",
+    "points": 400,
+    "question": "أي منتخب كان أول منتخب عربي وأفريقي يشارك في كأس العالم (1934)؟",
+    "options": ["مصر", "المغرب", "تونس", "الجزائر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup",
+    "verified": false
   },
   {
     "id": "football-600-01",
@@ -180,6 +260,46 @@
     "verified": true
   },
   {
+    "id": "football-600-07",
+    "category": "football",
+    "points": 600,
+    "question": "أي منتخب عربي فاز بكأس آسيا 2007؟",
+    "options": ["العراق", "السعودية", "الكويت", "الإمارات"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2007_AFC_Asian_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-600-08",
+    "category": "football",
+    "points": 600,
+    "question": "أي منتخب فاز بكأس أمم أفريقيا 2019 في مصر؟",
+    "options": ["الجزائر", "السنغال", "نيجيريا", "تونس"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/2019_Africa_Cup_of_Nations",
+    "verified": false
+  },
+  {
+    "id": "football-600-09",
+    "category": "football",
+    "points": 600,
+    "question": "أي منتخب فاز بأول بطولة لكأس الخليج عام 1970؟",
+    "options": ["الكويت", "البحرين", "السعودية", "قطر"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1st_Arabian_Gulf_Cup",
+    "verified": false
+  },
+  {
+    "id": "football-600-10",
+    "category": "football",
+    "points": 600,
+    "question": "أي منتخب فاز بكأس العالم 1966 على أرضه؟",
+    "options": ["إنجلترا", "ألمانيا الغربية", "البرتغال", "البرازيل"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup",
+    "verified": false
+  },
+  {
     "id": "football-800-01",
     "category": "football",
     "points": 800,
@@ -218,5 +338,25 @@
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium",
     "verified": true
+  },
+  {
+    "id": "football-800-05",
+    "category": "football",
+    "points": 800,
+    "question": "من أول لاعب أفريقي يفوز بالكرة الذهبية (1995)؟",
+    "options": ["جورج ويا", "روجيه ميلا", "صامويل إيتو", "عبيدي بيليه"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/George_Weah",
+    "verified": false
+  },
+  {
+    "id": "football-800-06",
+    "category": "football",
+    "points": 800,
+    "question": "أي منتخب فاز بنهائي كأس العالم 1954 فيما عُرف بـ«معجزة برن»؟",
+    "options": ["ألمانيا الغربية", "المجر", "النمسا", "الأوروغواي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Miracle_of_Bern",
+    "verified": false
   }
 ]

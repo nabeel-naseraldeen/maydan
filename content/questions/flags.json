@@ -66,6 +66,50 @@
     "flag": "us"
   },
   {
+    "id": "flags-200-07",
+    "category": "flags",
+    "points": 200,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["مصر", "سوريا", "العراق", "اليمن"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Egypt",
+    "verified": false,
+    "flag": "eg"
+  },
+  {
+    "id": "flags-200-08",
+    "category": "flags",
+    "points": 200,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["فرنسا", "هولندا", "روسيا", "لوكسمبورغ"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_France",
+    "verified": false,
+    "flag": "fr"
+  },
+  {
+    "id": "flags-200-09",
+    "category": "flags",
+    "points": 200,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["ألمانيا", "بلجيكا", "أوغندا", "إسبانيا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Germany",
+    "verified": false,
+    "flag": "de"
+  },
+  {
+    "id": "flags-200-10",
+    "category": "flags",
+    "points": 200,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["المملكة المتحدة", "أستراليا", "نيوزيلندا", "فيجي"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_the_United_Kingdom",
+    "verified": false,
+    "flag": "gb"
+  },
+  {
     "id": "flags-400-01",
     "category": "flags",
     "points": 400,
@@ -130,6 +174,50 @@
     "source": "https://en.wikipedia.org/wiki/Flag_of_Morocco",
     "verified": true,
     "flag": "ma"
+  },
+  {
+    "id": "flags-400-07",
+    "category": "flags",
+    "points": 400,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["الإمارات", "الكويت", "الأردن", "السودان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_the_United_Arab_Emirates",
+    "verified": false,
+    "flag": "ae"
+  },
+  {
+    "id": "flags-400-08",
+    "category": "flags",
+    "points": 400,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["تونس", "تركيا", "المغرب", "ألبانيا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Tunisia",
+    "verified": false,
+    "flag": "tn"
+  },
+  {
+    "id": "flags-400-09",
+    "category": "flags",
+    "points": 400,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["اليونان", "قبرص", "الأوروغواي", "فنلندا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Greece",
+    "verified": false,
+    "flag": "gr"
+  },
+  {
+    "id": "flags-400-10",
+    "category": "flags",
+    "points": 400,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["السويد", "النرويج", "فنلندا", "الدنمارك"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Sweden",
+    "verified": false,
+    "flag": "se"
   },
   {
     "id": "flags-600-01",
@@ -198,6 +286,50 @@
     "flag": "om"
   },
   {
+    "id": "flags-600-07",
+    "category": "flags",
+    "points": 600,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["الأردن", "فلسطين", "السودان", "الكويت"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Jordan",
+    "verified": false,
+    "flag": "jo"
+  },
+  {
+    "id": "flags-600-08",
+    "category": "flags",
+    "points": 600,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["كينيا", "جنوب أفريقيا", "زيمبابوي", "غانا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Kenya",
+    "verified": false,
+    "flag": "ke"
+  },
+  {
+    "id": "flags-600-09",
+    "category": "flags",
+    "points": 600,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["باكستان", "الجزائر", "تركيا", "جزر المالديف"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Pakistan",
+    "verified": false,
+    "flag": "pk"
+  },
+  {
+    "id": "flags-600-10",
+    "category": "flags",
+    "points": 600,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["جنوب أفريقيا", "زيمبابوي", "ناميبيا", "غانا"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_South_Africa",
+    "verified": false,
+    "flag": "za"
+  },
+  {
     "id": "flags-800-01",
     "category": "flags",
     "points": 800,
@@ -240,5 +372,27 @@
     "source": "https://en.wikipedia.org/wiki/Flag_of_Mongolia",
     "verified": true,
     "flag": "mn"
+  },
+  {
+    "id": "flags-800-05",
+    "category": "flags",
+    "points": 800,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["سريلانكا", "بوتان", "ميانمار", "نيبال"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Sri_Lanka",
+    "verified": false,
+    "flag": "lk"
+  },
+  {
+    "id": "flags-800-06",
+    "category": "flags",
+    "points": 800,
+    "question": "لأي دولة هذا العلم؟",
+    "options": ["قبرص", "كوسوفو", "مالطا", "اليونان"],
+    "answer": 0,
+    "source": "https://en.wikipedia.org/wiki/Flag_of_Cyprus",
+    "verified": false,
+    "flag": "cy"
   }
 ]

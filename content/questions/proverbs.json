@@ -60,6 +60,46 @@
     "verified": true
   },
   {
+    "id": "proverbs-200-07",
+    "category": "proverbs",
+    "points": 200,
+    "question": "أكمل المثل: «في التأني السلامة وفي العجلة ...»",
+    "options": ["الندامة", "الخسارة", "الهلاك", "التعب"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-200-08",
+    "category": "proverbs",
+    "points": 200,
+    "question": "أكمل المثل: «الطيور على أشكالها ...»",
+    "options": ["تقع", "تطير", "تعيش", "تغني"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-200-09",
+    "category": "proverbs",
+    "points": 200,
+    "question": "أكمل المثل: «درهم وقاية خير من ...»",
+    "options": ["قنطار علاج", "ألف دواء", "كنز من ذهب", "دينار مال"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-200-10",
+    "category": "proverbs",
+    "points": 200,
+    "question": "أكمل المثل: «من حفر حفرة لأخيه ...»",
+    "options": ["وقع فيها", "دفن فيها", "ندم عليها", "خسر أخاه"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
     "id": "proverbs-400-01",
     "category": "proverbs",
     "points": 400,
@@ -118,6 +158,46 @@
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
     "verified": true
+  },
+  {
+    "id": "proverbs-400-07",
+    "category": "proverbs",
+    "points": 400,
+    "question": "أكمل المثل: «ليس كل ما يلمع ...»",
+    "options": ["ذهباً", "نجماً", "فضةً", "ماساً"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-400-08",
+    "category": "proverbs",
+    "points": 400,
+    "question": "أكمل المثل: «خير الكلام ما قلّ و...»",
+    "options": ["دلّ", "صدق", "نفع", "جمع"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-400-09",
+    "category": "proverbs",
+    "points": 400,
+    "question": "أكمل المثل: «العلم في الصغر كالنقش على ...»",
+    "options": ["الحجر", "الخشب", "الرمل", "الذهب"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-400-10",
+    "category": "proverbs",
+    "points": 400,
+    "question": "أكمل المثل: «لا تؤجل عمل اليوم إلى ...»",
+    "options": ["الغد", "المساء", "الأسبوع القادم", "آخر الشهر"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
   },
   {
     "id": "proverbs-600-01",
@@ -180,6 +260,46 @@
     "verified": true
   },
   {
+    "id": "proverbs-600-07",
+    "category": "proverbs",
+    "points": 600,
+    "question": "أكمل المثل: «إذا عُرف السبب بطل ...»",
+    "options": ["العجب", "العتب", "الخوف", "الكلام"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-600-08",
+    "category": "proverbs",
+    "points": 600,
+    "question": "أكمل المثل: «من شبّ على شيء ...»",
+    "options": ["شاب عليه", "نسيه", "تركه", "ملّه"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-600-09",
+    "category": "proverbs",
+    "points": 600,
+    "question": "أكمل المثل: «على نفسها جنت ...»",
+    "options": ["براقش", "حليمة", "جهيزة", "البسوس"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-600-10",
+    "category": "proverbs",
+    "points": 600,
+    "question": "أكمل المثل: «الصيفَ ضيّعتِ ...»",
+    "options": ["اللبن", "الماء", "التمر", "العسل"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
     "id": "proverbs-800-01",
     "category": "proverbs",
     "points": 800,
@@ -218,5 +338,25 @@
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
     "verified": true
+  },
+  {
+    "id": "proverbs-800-05",
+    "category": "proverbs",
+    "points": 800,
+    "question": "أكمل المثل: «أحشفاً وسوءَ ...»",
+    "options": ["كيلة", "خُلق", "حظ", "جوار"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
+  },
+  {
+    "id": "proverbs-800-06",
+    "category": "proverbs",
+    "points": 800,
+    "question": "أكمل المثل: «لا ناقة لي فيها ولا ...»",
+    "options": ["جمل", "بعير", "شاة", "فرس"],
+    "answer": 0,
+    "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "verified": false
   }
 ]
