@@ -67,7 +67,7 @@
     "options": ["ألبرت أينشتاين", "إسحاق نيوتن", "توماس إديسون", "نيكولا تسلا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Albert_Einstein",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-200-08",
@@ -77,7 +77,7 @@
     "options": ["أبو القاسم الشابي", "أحمد شوقي", "حافظ إبراهيم", "نزار قباني"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Abu_al-Qasim_al-Shabbi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-200-09",
@@ -87,7 +87,7 @@
     "options": ["ونستون تشرشل", "فرانكلين روزفلت", "شارل ديغول", "جوزيف ستالين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Blood,_toil,_tears_and_sweat",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-200-10",
@@ -97,7 +97,7 @@
     "options": ["المهاتما غاندي", "جواهر لال نهرو", "نيلسون مانديلا", "مارتن لوثر كينغ"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-400-01",
@@ -167,7 +167,7 @@
     "options": ["امرؤ القيس", "عنترة بن شداد", "زهير بن أبي سلمى", "طرفة بن العبد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Imru'_al-Qais",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-400-08",
@@ -177,7 +177,7 @@
     "options": ["عنترة بن شداد", "امرؤ القيس", "عمرو بن كلثوم", "الحارث بن حلزة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Antarah_ibn_Shaddad",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-400-09",
@@ -187,7 +187,7 @@
     "options": ["حافظ إبراهيم", "أحمد شوقي", "خليل مطران", "معروف الرصافي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hafez_Ibrahim",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-400-10",
@@ -197,7 +197,7 @@
     "options": ["إسحاق نيوتن", "غاليليو غاليلي", "ألبرت أينشتاين", "يوهانس كبلر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Standing_on_the_shoulders_of_giants",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-600-01",
@@ -267,7 +267,7 @@
     "options": ["زهير بن أبي سلمى", "لبيد بن ربيعة", "عنترة بن شداد", "النابغة الذبياني"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Zuhayr_bin_Abi_Sulma",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-600-08",
@@ -277,7 +277,7 @@
     "options": ["علي محمود طه", "أحمد شوقي", "إبراهيم ناجي", "حافظ إبراهيم"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ali_Mahmoud_Taha",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-600-09",
@@ -287,7 +287,7 @@
     "options": ["جان بول سارتر", "ألبير كامو", "فريدريش نيتشه", "مارتن هايدغر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Jean-Paul_Sartre",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-600-10",
@@ -297,7 +297,7 @@
     "options": ["ابن زيدون", "ابن خفاجة", "المعتمد بن عباد", "لسان الدين بن الخطيب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ibn_Zaydun",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-800-01",
@@ -347,7 +347,7 @@
     "options": ["عمرو بن كلثوم", "الحارث بن حلزة", "الأعشى", "النابغة الذبياني"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Amr_ibn_Kulthum",
-    "verified": false
+    "verified": true
   },
   {
     "id": "quotes-800-06",
@@ -357,6 +357,6 @@
     "options": ["الحلاج", "ابن عربي", "رابعة العدوية", "ابن الفارض"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Al-Hallaj",
-    "verified": false
+    "verified": true
   }
 ]

@@ -67,7 +67,7 @@
     "options": ["البرازيل", "ألمانيا", "إيطاليا", "الأرجنتين"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-200-08",
@@ -77,7 +77,7 @@
     "options": ["فرنسا", "كرواتيا", "بلجيكا", "إنجلترا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-200-09",
@@ -87,7 +87,7 @@
     "options": ["قطر", "الإمارات", "السعودية", "روسيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-200-10",
@@ -97,7 +97,7 @@
     "options": ["ليونيل ميسي", "أنخيل دي ماريا", "سيرجيو أغويرو", "خوليان ألفاريز"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Lionel_Messi",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-400-01",
@@ -167,7 +167,7 @@
     "options": ["إسبانيا", "هولندا", "ألمانيا", "البرازيل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-400-08",
@@ -177,7 +177,7 @@
     "options": ["الاتحاد السوفيتي", "يوغوسلافيا", "إسبانيا", "فرنسا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1960_European_Nations'_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-400-09",
@@ -187,7 +187,7 @@
     "options": ["الولايات المتحدة", "المكسيك", "إيطاليا", "فرنسا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1994_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-400-10",
@@ -197,7 +197,7 @@
     "options": ["مصر", "المغرب", "تونس", "الجزائر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-600-01",
@@ -267,7 +267,7 @@
     "options": ["العراق", "السعودية", "الكويت", "الإمارات"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2007_AFC_Asian_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-600-08",
@@ -277,7 +277,7 @@
     "options": ["الجزائر", "السنغال", "نيجيريا", "تونس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/2019_Africa_Cup_of_Nations",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-600-09",
@@ -287,7 +287,7 @@
     "options": ["الكويت", "البحرين", "السعودية", "قطر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1st_Arabian_Gulf_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-600-10",
@@ -297,7 +297,7 @@
     "options": ["إنجلترا", "ألمانيا الغربية", "البرتغال", "البرازيل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-800-01",
@@ -347,7 +347,7 @@
     "options": ["جورج ويا", "روجيه ميلا", "صامويل إيتو", "عبيدي بيليه"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/George_Weah",
-    "verified": false
+    "verified": true
   },
   {
     "id": "football-800-06",
@@ -357,6 +357,6 @@
     "options": ["ألمانيا الغربية", "المجر", "النمسا", "الأوروغواي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Miracle_of_Bern",
-    "verified": false
+    "verified": true
   }
 ]

@@ -67,7 +67,7 @@
     "options": ["المشتري", "زحل", "الأرض", "نبتون"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Jupiter",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-200-08",
@@ -77,7 +77,7 @@
     "options": ["المريخ", "الزهرة", "عطارد", "المشتري"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mars",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-200-09",
@@ -87,7 +87,7 @@
     "options": ["عطارد", "الزهرة", "الأرض", "المريخ"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mercury_(planet)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-200-10",
@@ -97,7 +97,7 @@
     "options": ["زحل", "المريخ", "عطارد", "الزهرة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Saturn",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-400-01",
@@ -167,7 +167,7 @@
     "options": ["يوري غاغارين", "نيل أرمسترونغ", "جون غلين", "ألان شيبرد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-400-08",
@@ -177,7 +177,7 @@
     "options": ["1969", "1965", "1972", "1961"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Apollo_11",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-400-09",
@@ -187,7 +187,7 @@
     "options": ["8 دقائق", "8 ثوانٍ", "ساعة واحدة", "يوم واحد"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sunlight",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-400-10",
@@ -197,7 +197,7 @@
     "options": ["غانيميد", "تيتان", "القمر", "يوروبا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ganymede_(moon)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-600-01",
@@ -267,7 +267,7 @@
     "options": ["سبوتنيك 1", "إكسبلورر 1", "فوستوك 1", "أبولو 1"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sputnik_1",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-600-08",
@@ -277,7 +277,7 @@
     "options": ["جيمس ويب", "كيبلر", "سبيتزر", "تشاندرا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-600-09",
@@ -287,7 +287,7 @@
     "options": ["هزاع المنصوري", "سلطان النيادي", "سلطان بن سلمان", "محمد فارس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hazza_Al_Mansouri",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-600-10",
@@ -297,7 +297,7 @@
     "options": ["أورانوس", "نبتون", "زحل", "الزهرة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Uranus",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-800-01",
@@ -347,7 +347,7 @@
     "options": ["يوهانس كبلر", "نيكولاس كوبرنيكوس", "غاليليو غاليلي", "تيكو براهي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Kepler's_laws_of_planetary_motion",
-    "verified": false
+    "verified": true
   },
   {
     "id": "space-800-06",
@@ -357,6 +357,6 @@
     "options": ["محمد فارس", "سلطان بن سلمان", "هزاع المنصوري", "عبد الأحد مهمند"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Muhammed_Faris",
-    "verified": false
+    "verified": true
   }
 ]

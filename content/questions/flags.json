@@ -73,7 +73,7 @@
     "options": ["مصر", "سوريا", "العراق", "اليمن"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Egypt",
-    "verified": false,
+    "verified": true,
     "flag": "eg"
   },
   {
@@ -84,7 +84,7 @@
     "options": ["فرنسا", "هولندا", "روسيا", "لوكسمبورغ"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_France",
-    "verified": false,
+    "verified": true,
     "flag": "fr"
   },
   {
@@ -95,7 +95,7 @@
     "options": ["ألمانيا", "بلجيكا", "أوغندا", "إسبانيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Germany",
-    "verified": false,
+    "verified": true,
     "flag": "de"
   },
   {
@@ -106,7 +106,7 @@
     "options": ["المملكة المتحدة", "أستراليا", "نيوزيلندا", "فيجي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_the_United_Kingdom",
-    "verified": false,
+    "verified": true,
     "flag": "gb"
   },
   {
@@ -183,7 +183,7 @@
     "options": ["الإمارات", "الكويت", "الأردن", "السودان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_the_United_Arab_Emirates",
-    "verified": false,
+    "verified": true,
     "flag": "ae"
   },
   {
@@ -194,7 +194,7 @@
     "options": ["تونس", "تركيا", "المغرب", "ألبانيا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Tunisia",
-    "verified": false,
+    "verified": true,
     "flag": "tn"
   },
   {
@@ -205,7 +205,7 @@
     "options": ["اليونان", "قبرص", "الأوروغواي", "فنلندا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Greece",
-    "verified": false,
+    "verified": true,
     "flag": "gr"
   },
   {
@@ -216,7 +216,7 @@
     "options": ["السويد", "النرويج", "فنلندا", "الدنمارك"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Sweden",
-    "verified": false,
+    "verified": true,
     "flag": "se"
   },
   {
@@ -293,7 +293,7 @@
     "options": ["الأردن", "فلسطين", "السودان", "الكويت"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Jordan",
-    "verified": false,
+    "verified": true,
     "flag": "jo"
   },
   {
@@ -304,7 +304,7 @@
     "options": ["كينيا", "جنوب أفريقيا", "زيمبابوي", "غانا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Kenya",
-    "verified": false,
+    "verified": true,
     "flag": "ke"
   },
   {
@@ -315,7 +315,7 @@
     "options": ["باكستان", "الجزائر", "تركيا", "جزر المالديف"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Pakistan",
-    "verified": false,
+    "verified": true,
     "flag": "pk"
   },
   {
@@ -326,7 +326,7 @@
     "options": ["جنوب أفريقيا", "زيمبابوي", "ناميبيا", "غانا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_South_Africa",
-    "verified": false,
+    "verified": true,
     "flag": "za"
   },
   {
@@ -381,7 +381,7 @@
     "options": ["سريلانكا", "بوتان", "ميانمار", "نيبال"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Sri_Lanka",
-    "verified": false,
+    "verified": true,
     "flag": "lk"
   },
   {
@@ -392,7 +392,7 @@
     "options": ["قبرص", "كوسوفو", "مالطا", "اليونان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Flag_of_Cyprus",
-    "verified": false,
+    "verified": true,
     "flag": "cy"
   }
 ]

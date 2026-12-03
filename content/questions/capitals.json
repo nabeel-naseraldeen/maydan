@@ -67,7 +67,7 @@
     "options": ["باريس", "ليون", "مرسيليا", "نيس"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Paris",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-200-08",
@@ -77,7 +77,7 @@
     "options": ["روما", "ميلانو", "نابولي", "البندقية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Rome",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-200-09",
@@ -87,7 +87,7 @@
     "options": ["القاهرة", "الإسكندرية", "الجيزة", "أسوان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cairo",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-200-10",
@@ -97,7 +97,7 @@
     "options": ["طوكيو", "أوساكا", "كيوتو", "هيروشيما"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Tokyo",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-400-01",
@@ -167,7 +167,7 @@
     "options": ["أوتاوا", "تورونتو", "مونتريال", "فانكوفر"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ottawa",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-400-08",
@@ -177,7 +177,7 @@
     "options": ["كانبرا", "سيدني", "ملبورن", "بيرث"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Canberra",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-400-09",
@@ -187,7 +187,7 @@
     "options": ["أنقرة", "إسطنبول", "إزمير", "بورصة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Ankara",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-400-10",
@@ -197,7 +197,7 @@
     "options": ["الرباط", "الدار البيضاء", "فاس", "مراكش"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Rabat",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-600-01",
@@ -267,7 +267,7 @@
     "options": ["برازيليا", "ريو دي جانيرو", "ساو باولو", "سلفادور"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-600-08",
@@ -277,7 +277,7 @@
     "options": ["أبوجا", "لاغوس", "كانو", "إبادان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Abuja",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-600-09",
@@ -287,7 +287,7 @@
     "options": ["أستانا", "ألماتي", "شيمكنت", "طشقند"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Astana",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-600-10",
@@ -297,7 +297,7 @@
     "options": ["برن", "زيورخ", "جنيف", "بازل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Bern",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-800-01",
@@ -347,7 +347,7 @@
     "options": ["نايبيداو", "يانغون", "ماندالاي", "باغان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Naypyidaw",
-    "verified": false
+    "verified": true
   },
   {
     "id": "capitals-800-06",
@@ -357,6 +357,6 @@
     "options": ["تيمفو", "بارو", "كاتماندو", "داكا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Thimphu",
-    "verified": false
+    "verified": true
   }
 ]

@@ -67,7 +67,7 @@
     "options": ["مصر", "السودان", "المكسيك", "العراق"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-200-08",
@@ -77,7 +77,7 @@
     "options": ["الصين", "اليابان", "منغوليا", "كوريا الجنوبية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-200-09",
@@ -87,7 +87,7 @@
     "options": ["أستراليا", "نيوزيلندا", "بريطانيا", "كندا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-200-10",
@@ -97,7 +97,7 @@
     "options": ["إيطاليا", "إسبانيا", "اليونان", "فرنسا"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-400-01",
@@ -167,7 +167,7 @@
     "options": ["الأردن", "السعودية", "سوريا", "لبنان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Petra",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-400-08",
@@ -177,7 +177,7 @@
     "options": ["سان فرانسيسكو", "لوس أنجلوس", "نيويورك", "شيكاغو"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-400-09",
@@ -187,7 +187,7 @@
     "options": ["موسكو", "سانت بطرسبرغ", "كييف", "مينسك"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Moscow_Kremlin",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-400-10",
@@ -197,7 +197,7 @@
     "options": ["أثينا", "روما", "إسطنبول", "القاهرة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Acropolis_of_Athens",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-600-01",
@@ -267,7 +267,7 @@
     "options": ["السعودية", "الأردن", "اليمن", "عُمان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hegra_(Mada'in_Salih)",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-600-08",
@@ -277,7 +277,7 @@
     "options": ["سوريا", "العراق", "الأردن", "لبنان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Palmyra",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-600-09",
@@ -287,7 +287,7 @@
     "options": ["المملكة المتحدة", "أيرلندا", "فرنسا", "النرويج"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Stonehenge",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-600-10",
@@ -297,7 +297,7 @@
     "options": ["ماليزيا", "سنغافورة", "إندونيسيا", "تايلاند"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Petronas_Towers",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-800-01",
@@ -347,7 +347,7 @@
     "options": ["اليمن", "عُمان", "المغرب", "السعودية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Shibam",
-    "verified": false
+    "verified": true
   },
   {
     "id": "landmarks-800-06",
@@ -357,6 +357,6 @@
     "options": ["تونس", "ليبيا", "الجزائر", "لبنان"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Carthage",
-    "verified": false
+    "verified": true
   }
 ]

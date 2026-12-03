@@ -67,7 +67,7 @@
     "options": ["الزجاجة", "القميص", "الكرسي", "الشمعة"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-200-08",
@@ -77,7 +77,7 @@
     "options": ["الماء", "الشجرة", "الجبل", "الكرسي"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-200-09",
@@ -87,7 +87,7 @@
     "options": ["الكتاب", "الوردة", "الحجر", "الكرة"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-200-10",
@@ -97,7 +97,7 @@
     "options": ["البصل", "الخبز", "التفاح", "الجزر"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-400-01",
@@ -167,7 +167,7 @@
     "options": ["الضوء", "الماء", "الأثاث", "الصندوق"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-400-08",
@@ -177,7 +177,7 @@
     "options": ["البيانو", "الخزانة", "السيارة", "القفل"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-400-09",
@@ -187,7 +187,7 @@
     "options": ["الصحن", "الخبز", "الفاكهة", "الحلوى"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-400-10",
@@ -197,7 +197,7 @@
     "options": ["الساعة", "البوصلة", "الميزان", "المروحة"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-600-01",
@@ -267,7 +267,7 @@
     "options": ["5", "8", "4", "6"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-600-08",
@@ -277,7 +277,7 @@
     "options": ["السبت", "الجمعة", "الأحد", "الخميس"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-600-09",
@@ -287,7 +287,7 @@
     "options": ["الثاني", "الأول", "الثالث", "الأخير"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-600-10",
@@ -297,7 +297,7 @@
     "options": ["الجرس", "الكتاب", "الحجر", "الوسادة"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-800-01",
@@ -347,7 +347,7 @@
     "options": ["5", "100", "20", "1"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "riddles-800-06",
@@ -357,6 +357,6 @@
     "options": ["5 قروش", "10 قروش", "1 قرش", "15 قرشاً"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   }
 ]

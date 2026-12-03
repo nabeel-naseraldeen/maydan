@@ -10,7 +10,7 @@
 - [x] 2.3 Settings and badges fit 390x844; verify screenshots
 
 ## 3. Content
-- [ ] 3.1 182 new questions (4 per level at 200-600 and 2 at 800 for each of the 13 newest categories); verify `check:content`, fact-check, and the sources workflow; mark verified
+- [x] 3.1 182 new questions (4 per level at 200-600 and 2 at 800 for each of the 13 newest categories); verify `check:content`, fact-check, and the sources workflow; mark verified
 
 ## 4. Release
 - [ ] 4.1 Lint, typecheck, tests, build and CI green; merge, confirm the deployed build, and release a new APK version

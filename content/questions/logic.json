@@ -67,7 +67,7 @@
     "options": ["54", "56", "45", "63"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-200-08",
@@ -77,7 +77,7 @@
     "options": ["24", "12", "48", "36"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-200-09",
@@ -87,7 +87,7 @@
     "options": ["25", "30", "22", "21"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-200-10",
@@ -97,7 +97,7 @@
     "options": ["63", "73", "67", "53"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-400-01",
@@ -167,7 +167,7 @@
     "options": ["48", "36", "30", "42"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-400-08",
@@ -177,7 +177,7 @@
     "options": ["30", "15", "20", "35"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-400-09",
@@ -187,7 +187,7 @@
     "options": ["11", "29", "9", "12"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-400-10",
@@ -197,7 +197,7 @@
     "options": ["360 درجة", "180 درجة", "270 درجة", "540 درجة"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-600-01",
@@ -267,7 +267,7 @@
     "options": ["12", "24", "6", "2"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-600-08",
@@ -277,7 +277,7 @@
     "options": ["60 كم/ساعة", "75 كم/ساعة", "50 كم/ساعة", "65 كم/ساعة"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-600-09",
@@ -287,7 +287,7 @@
     "options": ["366", "365", "364", "360"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-600-10",
@@ -297,7 +297,7 @@
     "options": ["81", "64", "12", "27"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-800-01",
@@ -347,7 +347,7 @@
     "options": ["6", "7", "5", "33"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   },
   {
     "id": "logic-800-06",
@@ -357,6 +357,6 @@
     "options": ["720", "240", "600", "144"],
     "answer": 0,
     "reasoning": true,
-    "verified": false
+    "verified": true
   }
 ]

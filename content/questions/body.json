@@ -67,7 +67,7 @@
     "options": ["206", "300", "180", "256"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Human_skeleton",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-200-08",
@@ -77,7 +77,7 @@
     "options": ["القلب", "الرئة", "الكبد", "الكلية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Heart",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-200-09",
@@ -87,7 +87,7 @@
     "options": ["الجلد", "الكبد", "الأمعاء", "الدماغ"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Skin",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-200-10",
@@ -97,7 +97,7 @@
     "options": ["اللسان", "الأنف", "الأسنان", "الشفاه"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Tongue",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-400-01",
@@ -167,7 +167,7 @@
     "options": ["20", "32", "24", "16"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Deciduous_teeth",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-400-08",
@@ -177,7 +177,7 @@
     "options": ["البنكرياس", "الكبد", "المعدة", "الغدة الدرقية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Insulin",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-400-09",
@@ -187,7 +187,7 @@
     "options": ["فيتامين د", "فيتامين ج", "فيتامين أ", "فيتامين ب12"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Vitamin_D",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-400-10",
@@ -197,7 +197,7 @@
     "options": ["O سالب", "AB موجب", "A موجب", "B سالب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Blood_type",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-600-01",
@@ -267,7 +267,7 @@
     "options": ["الشعيرات الدموية", "الأبهر", "الوريد الأجوف", "الشريان التاجي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Capillary",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-600-08",
@@ -277,7 +277,7 @@
     "options": ["الأبهر (الأورطى)", "الشريان السباتي", "الشريان الفخذي", "الشريان الرئوي"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Aorta",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-600-09",
@@ -287,7 +287,7 @@
     "options": ["7", "5", "12", "9"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Cervical_vertebrae",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-600-10",
@@ -297,7 +297,7 @@
     "options": ["الغدة الدرقية", "الغدة الكظرية", "الغدة النخامية", "الغدة الصنوبرية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Thyroid",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-800-01",
@@ -347,7 +347,7 @@
     "options": ["العظم اللامي", "الترقوة", "الركاب", "عظم القص"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hyoid_bone",
-    "verified": false
+    "verified": true
   },
   {
     "id": "body-800-06",
@@ -357,6 +357,6 @@
     "options": ["النفرون (الكُلْيُون)", "الحويصلة الهوائية", "الزغابة المعوية", "العصبون"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Nephron",
-    "verified": false
+    "verified": true
   }
 ]

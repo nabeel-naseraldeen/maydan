@@ -67,7 +67,7 @@
     "options": ["5", "3", "7", "4"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Salah",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-200-08",
@@ -77,7 +77,7 @@
     "options": ["المدينة المنورة", "الطائف", "القدس", "الحبشة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hijrah",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-200-09",
@@ -87,7 +87,7 @@
     "options": ["عيد الفطر", "عيد الأضحى", "المولد النبوي", "رأس السنة الهجرية"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Eid_al-Fitr",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-200-10",
@@ -97,7 +97,7 @@
     "options": ["ذو الحجة", "رمضان", "شوال", "محرم"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Hajj",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-400-01",
@@ -167,7 +167,7 @@
     "options": ["محرم", "رمضان", "صفر", "ربيع الأول"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Islamic_calendar",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-400-08",
@@ -177,7 +177,7 @@
     "options": ["عرفات", "أحد", "النور", "ثور"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Mount_Arafat",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-400-09",
@@ -187,7 +187,7 @@
     "options": ["أبو بكر الصديق", "عمر بن الخطاب", "عثمان بن عفان", "علي بن أبي طالب"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Rashidun_Caliphate",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-400-10",
@@ -197,7 +197,7 @@
     "options": ["زمزم", "بئر رومة", "بئر أريس", "بئر بضاعة"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Zamzam_Well",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-600-01",
@@ -267,7 +267,7 @@
     "options": ["غار ثور", "غار حراء", "غار أحد", "غار الكهف"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Jabal_Thawr",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-600-08",
@@ -277,7 +277,7 @@
     "options": ["الإخلاص", "الفاتحة", "يس", "الملك"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Al-Ikhlas",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-600-09",
@@ -287,7 +287,7 @@
     "options": ["8 هـ", "6 هـ", "10 هـ", "2 هـ"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Conquest_of_Mecca",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-600-10",
@@ -297,7 +297,7 @@
     "options": ["طارق بن زياد", "موسى بن نصير", "عقبة بن نافع", "عبد الرحمن الداخل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Tariq_ibn_Ziyad",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-800-01",
@@ -347,7 +347,7 @@
     "options": ["آية الدَّين", "آية الكرسي", "آية النور", "آية المواريث"],
     "answer": 0,
     "source": "https://ar.wikipedia.org/wiki/%D8%A2%D9%8A%D8%A9_%D8%A7%D9%84%D8%AF%D9%8A%D9%86",
-    "verified": false
+    "verified": true
   },
   {
     "id": "islamic-800-06",
@@ -357,6 +357,6 @@
     "options": ["زيد بن ثابت", "عبد الله بن مسعود", "أبي بن كعب", "معاذ بن جبل"],
     "answer": 0,
     "source": "https://en.wikipedia.org/wiki/Zayd_ibn_Thabit",
-    "verified": false
+    "verified": true
   }
 ]

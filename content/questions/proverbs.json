@@ -67,7 +67,7 @@
     "options": ["الندامة", "الخسارة", "الهلاك", "التعب"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-200-08",
@@ -77,7 +77,7 @@
     "options": ["تقع", "تطير", "تعيش", "تغني"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-200-09",
@@ -87,7 +87,7 @@
     "options": ["قنطار علاج", "ألف دواء", "كنز من ذهب", "دينار مال"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-200-10",
@@ -97,7 +97,7 @@
     "options": ["وقع فيها", "دفن فيها", "ندم عليها", "خسر أخاه"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-400-01",
@@ -167,7 +167,7 @@
     "options": ["ذهباً", "نجماً", "فضةً", "ماساً"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-400-08",
@@ -177,7 +177,7 @@
     "options": ["دلّ", "صدق", "نفع", "جمع"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-400-09",
@@ -187,7 +187,7 @@
     "options": ["الحجر", "الخشب", "الرمل", "الذهب"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-400-10",
@@ -197,7 +197,7 @@
     "options": ["الغد", "المساء", "الأسبوع القادم", "آخر الشهر"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-600-01",
@@ -267,7 +267,7 @@
     "options": ["العجب", "العتب", "الخوف", "الكلام"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-600-08",
@@ -277,7 +277,7 @@
     "options": ["شاب عليه", "نسيه", "تركه", "ملّه"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-600-09",
@@ -287,7 +287,7 @@
     "options": ["براقش", "حليمة", "جهيزة", "البسوس"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-600-10",
@@ -297,7 +297,7 @@
     "options": ["اللبن", "الماء", "التمر", "العسل"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-800-01",
@@ -347,7 +347,7 @@
     "options": ["كيلة", "خُلق", "حظ", "جوار"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   },
   {
     "id": "proverbs-800-06",
@@ -357,6 +357,6 @@
     "options": ["جمل", "بعير", "شاة", "فرس"],
     "answer": 0,
     "source": "https://ar.wikiquote.org/wiki/%D8%A3%D9%85%D8%AB%D8%A7%D9%84_%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
-    "verified": false
+    "verified": true
   }
 ]
