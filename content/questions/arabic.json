@@ -173,10 +173,10 @@
     "id": "arabic-400-08",
     "category": "arabic",
     "points": 400,
-    "question": "ما معنى كلمة «السَّغَب»؟",
-    "options": ["الجوع", "العطش", "التعب", "الخوف"],
+    "question": "ما معنى كلمة «اليَمّ»؟",
+    "options": ["البحر", "النهر", "الجبل", "الصحراء"],
     "answer": 0,
-    "source": "https://en.wiktionary.org/wiki/%D8%B3%D8%BA%D8%A8",
+    "source": "https://en.wiktionary.org/wiki/%D9%8A%D9%85",
     "verified": false
   },
   {
