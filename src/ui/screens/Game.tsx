@@ -5,6 +5,7 @@ import { seatName } from '../view';
 import { playReaction, playSound, soundEvents } from '../sound';
 import { t } from '../strings';
 import { REACTIONS } from '../../session/online';
+import { VoicePanel } from './VoicePanel';
 import { HapticsContext, SoundContext } from '../view';
 import { hapticFor, vibrate } from '../haptics';
 import { outcome } from '../../game';
@@ -50,6 +51,7 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
     const id = setTimeout(() => setComeback(null), 4500);
     return () => clearTimeout(id);
   }, [trailing, state.round]);
+  const [voiceOpen, setVoiceOpen] = useState(false);
   const lastReaction = useRef(0);
   const reactionIds = view.reactions?.shown.map((r) => r?.id ?? 0).join(',');
   useEffect(() => {
@@ -82,7 +84,24 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
               {e}
             </button>
           ))}
+          <button
+            class="voice-toggle"
+            onClick={() => setVoiceOpen((o) => !o)}
+            aria-label={t.voiceLines}
+            aria-expanded={voiceOpen}
+          >
+            🎙️
+          </button>
         </div>
+      )}
+      {voiceOpen && view.reactions && state.phase !== 'ended' && (
+        <VoicePanel
+          onPick={(key) => {
+            view.reactions!.send(key);
+            setVoiceOpen(false);
+          }}
+          onClose={() => setVoiceOpen(false)}
+        />
       )}
       <main class="game-main">
         {view.online?.paused && <div class="banner warn">{t.paused}</div>}

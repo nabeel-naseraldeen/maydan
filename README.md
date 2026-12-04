@@ -104,4 +104,4 @@ A free Supabase project pauses after a week without activity. The daily cleanup 
 
 Fonts: [Tajawal](public/licenses/Tajawal-OFL.txt) and [Cairo](public/licenses/Cairo-OFL.txt), SIL Open Font License 1.1, self-hosted so the game works offline.
 
-Reaction sounds (`public/sounds/`) were generated with ElevenLabs sound effects.
+Reaction sounds and voice lines (`public/sounds/`) were generated with ElevenLabs. The voices are original designed characters, not imitations of real people.
