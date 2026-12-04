@@ -3,6 +3,7 @@ import type { Bank } from '../content/bank';
 import { recentlySeen } from '../content/seen';
 import { HostEngine, type Intent } from './host';
 import type { NetMessage, RoomBackend, RoomChannel } from '../net/types';
+import { voiceLine } from './voiceLines';
 
 /** How long the host may be gone before the guest is told the match is paused. */
 export const HOST_GRACE_MS = 5000;
@@ -12,6 +13,13 @@ export const MAX_RESENDS = 5;
 /** Quick reactions a player can send, and how often. */
 export const REACTIONS = ['👏', '😂', '😮', '🔥', '😢', '🤔'] as const;
 export const REACTION_GAP_MS = 1000;
+/** Voice lines last up to ~3 s, so they are spaced further apart. */
+export const VOICE_GAP_MS = 2500;
+
+/** An emoji reaction or a voice line key (`v:<id>`). */
+export function isReaction(key: string): boolean {
+  return (REACTIONS as readonly string[]).includes(key) || voiceLine(key) !== null;
+}
 
 export interface Reaction {
   seat: Seat;
@@ -125,9 +133,10 @@ export class OnlineController {
 
   /** Send a quick reaction (at most one per REACTION_GAP_MS); returns false if rate-limited. */
   react(emoji: string): boolean {
-    if (!(REACTIONS as readonly string[]).includes(emoji)) return false;
+    if (!isReaction(emoji)) return false;
     const now = Date.now();
-    if (now - this.lastReaction < REACTION_GAP_MS) return false;
+    const gap = voiceLine(emoji) ? VOICE_GAP_MS : REACTION_GAP_MS;
+    if (now - this.lastReaction < gap) return false;
     this.lastReaction = now;
     this.channel?.send({ t: 'react', seat: this.snap.seat, emoji });
     this.showReaction(this.snap.seat, emoji);
@@ -215,7 +224,7 @@ export class OnlineController {
   private onMessage(m: NetMessage) {
     if (m.t === 'react') {
       const other: Seat = this.snap.seat === 0 ? 1 : 0;
-      if ((REACTIONS as readonly string[]).includes(m.emoji)) this.showReaction(other, m.emoji);
+      if (isReaction(m.emoji)) this.showReaction(other, m.emoji);
       return;
     }
     if (this.engine) {

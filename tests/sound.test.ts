@@ -94,3 +94,17 @@ describe('recorded reaction clips', () => {
     for (const kind of REACTION_KINDS) expect(existsSync(`public/sounds/${kind}.mp3`)).toBe(true);
   });
 });
+
+describe('voice lines', () => {
+  it('has a clip for every line, with unique ids and emojis', async () => {
+    const { existsSync } = await import('node:fs');
+    const { VOICE_LINES, voiceKey, voiceLine } = await import('../src/session/voiceLines');
+    expect(new Set(VOICE_LINES.map((l) => l.id)).size).toBe(VOICE_LINES.length);
+    expect(new Set(VOICE_LINES.map((l) => l.emoji)).size).toBe(VOICE_LINES.length);
+    for (const l of VOICE_LINES) {
+      expect(existsSync(`public/sounds/${l.file}.mp3`)).toBe(true);
+      expect(voiceLine(voiceKey(l.id))).toBe(l);
+    }
+    expect(voiceLine('👏')).toBeNull();
+  });
+});

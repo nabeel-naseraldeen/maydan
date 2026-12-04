@@ -231,4 +231,18 @@ describe('online rooms', () => {
     expect(guest.react('🔥')).toBe(true);
     expect(guest.react('🍕')).toBe(false); // not one of the six
   });
+
+  it('delivers voice lines, spaced further apart, and rejects unknown ones', async () => {
+    const { host, guest } = await pair();
+    const seenByHost: string[] = [];
+    host.subscribeReactions((r) => seenByHost.push(`${r.seat}${r.emoji}`));
+    expect(guest.react('v:yalla')).toBe(true);
+    await vi.advanceTimersByTimeAsync(1001);
+    expect(guest.react('v:bye')).toBe(false); // voice lines wait 2.5 s
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(guest.react('v:bye')).toBe(true);
+    expect(guest.react('v:nope')).toBe(false);
+    await flush();
+    expect(seenByHost).toEqual(['1v:yalla', '1v:bye']);
+  });
 });

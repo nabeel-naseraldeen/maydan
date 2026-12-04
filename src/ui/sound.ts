@@ -1,3 +1,4 @@
+import { VOICE_LINES, voiceLine, type VoiceLine } from '../session/voiceLines';
 import { currentStreak, type GameState, type Lifelines } from '../game';
 
 export type SoundKind =
@@ -59,7 +60,41 @@ export function audio(): AudioContext | null {
 /** Browsers only allow audio after a user gesture: call this from the first tap. */
 export function unlockAudio(): void {
   const ac = audio();
-  if (ac) loadReactionClips(ac);
+  if (!ac) return;
+  loadReactionClips(ac);
+  for (const l of VOICE_LINES) void voiceClip(ac, l.file);
+}
+
+/** Voice-line clips by file, decoded on first use. */
+const voiceClips = new Map<string, Promise<AudioBuffer | null>>();
+
+function voiceClip(ac: AudioContext, file: string): Promise<AudioBuffer | null> {
+  let p = voiceClips.get(file);
+  if (!p) {
+    const base = import.meta.env.BASE_URL ?? '/';
+    p =
+      typeof fetch === 'undefined'
+        ? Promise.resolve(null)
+        : fetch(`${base}sounds/${file}.mp3`)
+            .then((res) =>
+              res.ok ? res.arrayBuffer() : Promise.reject(new Error(String(res.status))),
+            )
+            .then((data) => ac.decodeAudioData(data))
+            .catch(() => {
+              voiceClips.delete(file); // try again next time
+              return null;
+            });
+    voiceClips.set(file, p);
+  }
+  return p;
+}
+
+/** Play a voice line; one that is still loading plays if it arrives within 1.5 s. */
+function playVoice(ac: AudioContext, line: VoiceLine): void {
+  const asked = Date.now();
+  void voiceClip(ac, line.file).then((buf) => {
+    if (buf && Date.now() - asked < 1500) playClip(ac, buf);
+  });
 }
 
 /** Recorded reaction clips (public/sounds), decoded once and kept in memory. */
@@ -263,6 +298,12 @@ function glide(
 
 /** Play the sound for a reaction emoji. */
 export function playReaction(emoji: string): void {
+  const line = voiceLine(emoji);
+  if (line) {
+    const ac = audio();
+    if (ac) playVoice(ac, line);
+    return;
+  }
   const kind = reactionSound(emoji);
   const ac = audio();
   if (!kind || !ac) return;

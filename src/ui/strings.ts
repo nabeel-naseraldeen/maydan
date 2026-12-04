@@ -29,6 +29,8 @@ export const t = {
   modeClassicHint: 'يجيب صاحب الدور، ولخصمه فرصة سرقة إن أخطأ.',
   modeBuzzerHint: 'يجيب اللاعبان معاً، وأول إجابة صحيحة تفوز. الخطأ يُقصي صاحبه من السؤال.',
   reactions: 'تفاعلات سريعة',
+  voiceLines: 'عبارات صوتية',
+  close: 'إغلاق',
   newBadge: 'وسام جديد!',
   badges: 'الأوسمة',
   badgesProgress: (n: string, total: string) => `حصلت على ${n} من ${total}`,
