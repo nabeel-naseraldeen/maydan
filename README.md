@@ -105,3 +105,18 @@ A free Supabase project pauses after a week without activity. The daily cleanup 
 Fonts: [Tajawal](public/licenses/Tajawal-OFL.txt) and [Cairo](public/licenses/Cairo-OFL.txt), SIL Open Font License 1.1, self-hosted so the game works offline.
 
 Reaction sounds and voice lines (`public/sounds/`) were generated with ElevenLabs. The voices are original designed characters, not imitations of real people.
+
+### Voice packs
+
+Players can add their own voice clips without them ever shipping with the app: Settings → «حزمة الأصوات» → «استيراد حزمة», then pick a `.zip` holding a `manifest.json` and audio files. The pack is stored on that device only (IndexedDB) and shows as its own tab in the 🎙️ panel. In a match, the clip's emoji and label are sent; the other player hears the clip only if they imported the same pack, and a stand-in sound otherwise.
+
+```json
+{
+  "id": "my-voices",
+  "name": "حزمتي",
+  "version": 1,
+  "clips": [{ "id": "hi", "emoji": "👋", "label": "أهلين", "file": "clips/hi.mp3" }]
+}
+```
+
+Limits: up to 64 clips, 1 MB per clip, 24 MB per pack; ids are `a-z`, `0-9` and `-`; labels are up to 40 characters.

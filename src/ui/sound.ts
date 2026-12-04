@@ -1,3 +1,5 @@
+import { parsePackKey } from '../session/voicePack';
+import { currentPack, packClip, subscribePack } from '../session/voicePackStore';
 import { VOICE_LINES, voiceLine, type VoiceLine } from '../session/voiceLines';
 import { currentStreak, type GameState, type Lifelines } from '../game';
 
@@ -296,8 +298,41 @@ function glide(
   osc.stop(t + dur + 0.05);
 }
 
-/** Play the sound for a reaction emoji. */
-export function playReaction(emoji: string): void {
+/** Decoded pack clips, per pack key; dropped when the pack changes. */
+let packBuffers = new Map<string, Promise<AudioBuffer | null>>();
+subscribePack(() => {
+  packBuffers = new Map();
+});
+
+function packBuffer(ac: AudioContext, key: string): Promise<AudioBuffer | null> | null {
+  const clip = packClip(key);
+  const bytes = clip && currentPack()?.audio[clip.id];
+  if (!bytes) return null;
+  let p = packBuffers.get(key);
+  if (!p) {
+    // decodeAudioData detaches its buffer, so hand it a copy
+    p = ac.decodeAudioData(bytes.slice().buffer).catch(() => null);
+    packBuffers.set(key, p);
+  }
+  return p;
+}
+
+/**
+ * Play the sound for a reaction. A voice pack clip plays from this device's
+ * pack; without the pack, `icon` picks a stand-in sound.
+ */
+export function playReaction(emoji: string, icon?: string): void {
+  if (parsePackKey(emoji)) {
+    const ac = audio();
+    const p = ac && packBuffer(ac, emoji);
+    if (!ac) return;
+    if (!p) return playReaction(icon && reactionSound(icon) ? icon : '😮');
+    const asked = Date.now();
+    void p.then((buf) => {
+      if (buf && Date.now() - asked < 1500) playClip(ac, buf);
+    });
+    return;
+  }
   const line = voiceLine(emoji);
   if (line) {
     const ac = audio();

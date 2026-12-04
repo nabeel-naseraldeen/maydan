@@ -3,15 +3,17 @@ import { LIFELINE_INFO } from './Lifelines';
 import { STREAK_MIN } from '../sound';
 import { t } from '../strings';
 import { voiceLine } from '../../session/voiceLines';
-import { seatName, useCountUp, useDigits, type GameView } from '../view';
+import { seatName, useCountUp, useDigits, type GameView, type ShownReaction } from '../view';
 
 /** The floating bubble for an emoji reaction or a voice line (emoji plus its words). */
-function ReactionBubble({ reaction }: { reaction: string }) {
-  const line = voiceLine(reaction);
+function ReactionBubble({ reaction }: { reaction: ShownReaction }) {
+  const line = voiceLine(reaction.emoji);
+  const icon = line?.emoji ?? reaction.icon;
+  const text = line?.text ?? reaction.label;
   return (
-    <span class={`reaction-bubble ${line ? 'voice' : ''}`} aria-live="polite">
-      {line ? line.emoji : reaction}
-      {line && <span class="voice-text">{line.text}</span>}
+    <span class={`reaction-bubble ${text ? 'voice' : ''}`} aria-live="polite">
+      {text ? icon : reaction.emoji}
+      {text && <span class="voice-text">{text}</span>}
     </span>
   );
 }
@@ -30,7 +32,7 @@ function ScoreCard({ state, seat, view }: { state: GameState; seat: Seat; view: 
       {view.reactions?.shown[seat] && (
         <ReactionBubble
           key={view.reactions.shown[seat]!.id}
-          reaction={view.reactions.shown[seat]!.emoji}
+          reaction={view.reactions.shown[seat]!}
         />
       )}
       <div class="score-top">

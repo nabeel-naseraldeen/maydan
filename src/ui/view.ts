@@ -20,8 +20,16 @@ export interface GameView {
   /** Online only: send a quick reaction, and the reaction currently shown per seat. */
   reactions?: {
     send: (emoji: string) => void;
-    shown: [{ emoji: string; id: number } | null, { emoji: string; id: number } | null];
+    shown: [ShownReaction | null, ShownReaction | null];
   };
+}
+
+/** A reaction bubble; icon and label are set for voice pack clips. */
+export interface ShownReaction {
+  emoji: string;
+  id: number;
+  icon?: string;
+  label?: string;
 }
 
 export const DigitsContext = createContext<DigitStyle>('arabic');

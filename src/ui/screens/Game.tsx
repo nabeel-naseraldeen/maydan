@@ -62,7 +62,7 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
     // only new reactions: a bubble disappearing must not replay the other one
     if (newest.id <= lastReaction.current) return;
     lastReaction.current = newest.id;
-    playReaction(newest.emoji);
+    playReaction(newest.emoji, newest.icon);
   }, [reactionIds]);
   return (
     <div class="screen game">
