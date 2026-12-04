@@ -3,6 +3,8 @@ import type { Bank } from '../content/bank';
 import { recentlySeen } from '../content/seen';
 import { HostEngine, type Intent } from './host';
 import type { NetMessage, RoomBackend, RoomChannel } from '../net/types';
+import { cleanText, MAX_EMOJI, MAX_LABEL, parsePackKey } from './voicePack';
+import { packClip } from './voicePackStore';
 import { voiceLine } from './voiceLines';
 
 /** How long the host may be gone before the guest is told the match is paused. */
@@ -16,15 +18,22 @@ export const REACTION_GAP_MS = 1000;
 /** Voice lines last up to ~3 s, so they are spaced further apart. */
 export const VOICE_GAP_MS = 2500;
 
-/** An emoji reaction or a voice line key (`v:<id>`). */
+/** An emoji reaction, a voice line key (`v:<id>`) or a voice pack key (`p:<pack>/<clip>`). */
 export function isReaction(key: string): boolean {
-  return (REACTIONS as readonly string[]).includes(key) || voiceLine(key) !== null;
+  return (
+    (REACTIONS as readonly string[]).includes(key) ||
+    voiceLine(key) !== null ||
+    parsePackKey(key) !== null
+  );
 }
 
 export interface Reaction {
   seat: Seat;
   emoji: string;
   id: number;
+  /** Pack clips only: what the bubble shows, so players without the pack see it too. */
+  icon?: string;
+  label?: string;
 }
 
 export interface OnlineSnapshot {
@@ -134,17 +143,20 @@ export class OnlineController {
   /** Send a quick reaction (at most one per REACTION_GAP_MS); returns false if rate-limited. */
   react(emoji: string): boolean {
     if (!isReaction(emoji)) return false;
+    const clip = parsePackKey(emoji) ? packClip(emoji) : null;
+    if (parsePackKey(emoji) && !clip) return false;
     const now = Date.now();
-    const gap = voiceLine(emoji) ? VOICE_GAP_MS : REACTION_GAP_MS;
+    const gap = voiceLine(emoji) || clip ? VOICE_GAP_MS : REACTION_GAP_MS;
     if (now - this.lastReaction < gap) return false;
     this.lastReaction = now;
-    this.channel?.send({ t: 'react', seat: this.snap.seat, emoji });
-    this.showReaction(this.snap.seat, emoji);
+    const meta = clip ? { icon: clip.emoji, label: clip.label } : {};
+    this.channel?.send({ t: 'react', seat: this.snap.seat, emoji, ...meta });
+    this.showReaction(this.snap.seat, emoji, meta);
     return true;
   }
 
-  private showReaction(seat: Seat, emoji: string) {
-    const r = { seat, emoji, id: ++this.reactionId };
+  private showReaction(seat: Seat, emoji: string, meta: { icon?: string; label?: string } = {}) {
+    const r: Reaction = { seat, emoji, id: ++this.reactionId, ...meta };
     for (const fn of this.reactionListeners) fn(r);
   }
 
@@ -224,7 +236,13 @@ export class OnlineController {
   private onMessage(m: NetMessage) {
     if (m.t === 'react') {
       const other: Seat = this.snap.seat === 0 ? 1 : 0;
-      if (isReaction(m.emoji)) this.showReaction(other, m.emoji);
+      if (typeof m.emoji !== 'string' || !isReaction(m.emoji)) return;
+      if (parsePackKey(m.emoji)) {
+        const icon = cleanText(m.icon, MAX_EMOJI);
+        const label = cleanText(m.label, MAX_LABEL);
+        if (!icon || !label) return;
+        this.showReaction(other, m.emoji, { icon, label });
+      } else this.showReaction(other, m.emoji);
       return;
     }
     if (this.engine) {

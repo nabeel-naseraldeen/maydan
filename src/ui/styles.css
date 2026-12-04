@@ -1545,3 +1545,43 @@ a.btn {
   border: 1px solid var(--line);
   white-space: nowrap;
 }
+
+/* voice pack */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+label.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-align: center;
+}
+
+label.btn:focus-within {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+label.btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.voice-tabs {
+  max-width: 640px;
+  margin: 0 auto 10px;
+}
+
+.voice-tabs .btn {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

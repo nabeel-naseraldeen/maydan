@@ -12,7 +12,7 @@ export type NetMessage =
   | { t: 'hello'; name: string; seen: string[] }
   | { t: 'ping'; at: number }
   | { t: 'pong'; at: number; hostAt: number }
-  | { t: 'react'; seat: Seat; emoji: string };
+  | { t: 'react'; seat: Seat; emoji: string; icon?: string; label?: string };
 
 export interface RoomChannel {
   send(msg: NetMessage): void;

@@ -30,7 +30,7 @@ export function useOnlineGame(
     const off = ctl.subscribeReactions((r) => {
       setShown((cur) => {
         const next = [...cur] as typeof cur;
-        next[r.seat] = { emoji: r.emoji, id: r.id };
+        next[r.seat] = { emoji: r.emoji, id: r.id, icon: r.icon, label: r.label };
         return next;
       });
       timers.push(

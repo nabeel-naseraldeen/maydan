@@ -1,3 +1,4 @@
+import { setPackForTest } from '../src/session/voicePackStore';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createGame, type GameState, type Seat } from '../src/game';
 import { buildBank } from '../src/content/bank';
@@ -244,5 +245,23 @@ describe('online rooms', () => {
     expect(guest.react('v:nope')).toBe(false);
     await flush();
     expect(seenByHost).toEqual(['1v:yalla', '1v:bye']);
+  });
+
+  it('sends pack clips with their emoji and label, only from this device pack', async () => {
+    const { host, guest } = await pair();
+    const seen: string[] = [];
+    host.subscribeReactions((r) => seen.push(`${r.emoji} ${r.icon} ${r.label}`));
+    expect(guest.react('p:mine/hi')).toBe(false); // no pack on this device
+    setPackForTest({
+      id: 'mine',
+      name: 'حزمتي',
+      clips: [{ id: 'hi', emoji: '👋', label: 'أهلين', file: 'hi.mp3' }],
+      audio: { hi: new Uint8Array([1]) },
+    });
+    expect(guest.react('p:mine/other')).toBe(false);
+    expect(guest.react('p:mine/hi')).toBe(true);
+    await flush();
+    expect(seen).toEqual(['p:mine/hi 👋 أهلين']);
+    setPackForTest(null);
   });
 });
