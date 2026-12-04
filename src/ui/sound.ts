@@ -58,7 +58,36 @@ export function audio(): AudioContext | null {
 
 /** Browsers only allow audio after a user gesture: call this from the first tap. */
 export function unlockAudio(): void {
-  audio();
+  const ac = audio();
+  if (ac) loadReactionClips(ac);
+}
+
+/** Recorded reaction clips (public/sounds), decoded once and kept in memory. */
+const clips = new Map<ReactionSound, AudioBuffer>();
+let clipsRequested = false;
+
+function loadReactionClips(ac: AudioContext): void {
+  if (clipsRequested || typeof fetch === 'undefined') return;
+  clipsRequested = true;
+  const base = import.meta.env.BASE_URL ?? '/';
+  for (const kind of REACTION_KINDS) {
+    fetch(`${base}sounds/${kind}.mp3`)
+      .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error(String(res.status)))))
+      .then((data) => ac.decodeAudioData(data))
+      .then((buf) => clips.set(kind, buf))
+      .catch(() => {
+        // keep the synthesized sound for this reaction
+      });
+  }
+}
+
+function playClip(ac: AudioContext, buf: AudioBuffer): void {
+  const src = ac.createBufferSource();
+  src.buffer = buf;
+  const g = ac.createGain();
+  g.gain.value = 0.9;
+  src.connect(g).connect(ac.destination);
+  src.start();
 }
 
 export function tone(
@@ -143,6 +172,16 @@ const REACTION_SOUNDS: Record<string, ReactionSound> = {
 };
 
 /** Which sound a reaction emoji plays (null for unknown emoji). */
+/** Every reaction sound, matching the files in public/sounds. */
+export const REACTION_KINDS: readonly ReactionSound[] = [
+  'clap',
+  'laugh',
+  'ooh',
+  'whoosh',
+  'sad',
+  'hmm',
+];
+
 export const reactionSound = (emoji: string): ReactionSound | null =>
   REACTION_SOUNDS[emoji] ?? null;
 
@@ -227,6 +266,9 @@ export function playReaction(emoji: string): void {
   const kind = reactionSound(emoji);
   const ac = audio();
   if (!kind || !ac) return;
+  loadReactionClips(ac);
+  const clip = clips.get(kind);
+  if (clip) return playClip(ac, clip);
   switch (kind) {
     case 'clap':
       // a small round of applause: several sharp hand claps

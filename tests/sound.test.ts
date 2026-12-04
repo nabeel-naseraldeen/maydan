@@ -86,3 +86,11 @@ describe('reaction sounds', () => {
     expect(reactionSound('🍕')).toBeNull();
   });
 });
+
+describe('recorded reaction clips', () => {
+  it('has a file in public/sounds for every reaction sound', async () => {
+    const { existsSync } = await import('node:fs');
+    const { REACTION_KINDS } = await import('../src/ui/sound');
+    for (const kind of REACTION_KINDS) expect(existsSync(`public/sounds/${kind}.mp3`)).toBe(true);
+  });
+});
