@@ -1,5 +1,5 @@
 export type DigitStyle = 'arabic' | 'western';
-export type GameKind = 'quiz' | 'hand';
+export type GameKind = 'quiz' | 'hand' | 'u';
 
 export interface Settings {
   digits: DigitStyle;
@@ -33,7 +33,7 @@ export function loadSettings(): Settings {
       iosGuideDismissed: parsed.iosGuideDismissed === true,
       sound: parsed.sound !== false,
       haptics: parsed.haptics !== false,
-      game: parsed.game === 'hand' ? 'hand' : 'quiz',
+      game: parsed.game === 'hand' || parsed.game === 'u' ? parsed.game : 'quiz',
     };
   } catch {
     return { ...DEFAULTS };

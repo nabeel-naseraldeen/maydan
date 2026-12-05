@@ -74,6 +74,18 @@ All of these values live in `src/hand/rules.ts` (`HAND_RULES`).
 
 **Trust model:** the room creator's device runs the match. The other player's device only ever receives its own cards, the table and card counts, and the snapshot stored in Supabase is that same limited view. The full match, including the creator's hand and the stock order, is kept only on the creator's device (local storage) so it can resume. A creator who reinstalls the app or switches phones loses the match, and both players are offered a new one. The creator's own device can see everything, so this suits matches between friends.
 
+### U
+
+Pick «U» on the home screen, then create a room (2 players online) or play «أبو ميدان», the computer, on your device (works offline). U is a colour-matching card game with original cards drawn in code in Maydan's colours.
+
+- **Cards:** 108 cards in four colours (teal, gold, coral, violet; each also has a glyph ● ▲ ■ ◆ for colour-blind players). Each colour has one 0, two of each 1–9, and two each of skip, reverse and +2. There are also four wild cards and four wild +4 cards. Each player gets 7 cards.
+- **Turns:** play a card that matches the top card's colour, number or symbol, or a wild card and choose the next colour. Otherwise draw one card; if it fits you may play it («العبها») or keep it («احتفظ»).
+- **Action cards (two players):** skip, reverse and +2 all give you another turn; +2 also makes the other player draw two. Wild +4 makes them draw four and may only be played when you hold no card of the colour to match.
+- **«واحدة!»:** call it when you are about to play your second-to-last card. If you play down to one card without calling, the other player can tap «أمسكتك!» before their next move and you draw two.
+- **Scoring:** the player who empties their hand scores the cards left in the other hand (numbers at face value, action cards 20, wild cards 50). The first to 500 wins. Each turn has 30 seconds, after which a card is drawn and the turn passes.
+
+All of these values live in `src/u/rules.ts` (`U_RULES`). U rooms use the same trust model as Saudi Hand.
+
 ## Development (cloud only)
 
 Nothing is built on a personal computer. Work in a cloud environment (Claude Code on the web, or GitHub Codespaces using [`.devcontainer`](.devcontainer/devcontainer.json)); GitHub Actions builds, tests and publishes.
@@ -101,8 +113,9 @@ For local two-window testing without Supabase, open the dev server twice with `?
 
 - `src/game/` – pure, framework-free rules engine (`(state, action) -> state`).
 - `src/hand/` – Saudi Hand rules: cards, melds, the turn checks, scoring, per-seat views and the computer player (`bot.ts`).
+- `src/u/` – U rules: cards, the turn checks, «واحدة!», scoring, per-seat views and the computer player.
 - `src/content/` – question bank loading, validation and board filling.
-- `src/session/` – the host engine (timers, board building) and local/online sessions.
+- `src/session/` – the host engine (timers, board building), local/online sessions, and the card room shared by Saudi Hand and U (`cardRoom.ts`).
 - `src/net/` – room codes and the Supabase realtime backend.
 - `src/ui/` – Preact screens, Arabic strings, RTL styles.
 - `content/` – categories and questions (JSON). `supabase/` – database migration and its tests.
@@ -130,7 +143,7 @@ A free Supabase project pauses after a week without activity. The daily cleanup 
 
 Fonts: [Tajawal](public/licenses/Tajawal-OFL.txt) and [Cairo](public/licenses/Cairo-OFL.txt), SIL Open Font License 1.1, self-hosted so the game works offline.
 
-Reaction sounds, voice lines and card sounds (`public/sounds/`) were generated with ElevenLabs. The voices are original designed characters, not imitations of real people.
+Reaction sounds, voice lines, card sounds and the «واحدة!» call in U (`public/sounds/`) were generated with ElevenLabs. The voices are original designed characters, not imitations of real people.
 
 Reaction pictures (`public/emotes/`) and the joker's jester (`public/cards/joker.webp`) and the computer's picture (`public/avatars/`): [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, MIT License.
 

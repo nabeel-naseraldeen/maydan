@@ -1,3 +1,4 @@
+import { UCardBack } from './u/UCard';
 import { t } from '../strings';
 import { Emote } from './Emote';
 import { useAppUpdate } from '../useAppUpdate';
@@ -103,6 +104,13 @@ export function Home(p: HomeProps) {
               <b>{t.handGame}</b>
               <small>{t.handOnlineOnly}</small>
             </button>
+            <button class="game-tile u" aria-pressed={p.game === 'u'} onClick={() => p.onGame('u')}>
+              <span class="u-tile-card" aria-hidden="true">
+                <UCardBack />
+              </span>
+              <b class="latin">{t.uGame}</b>
+              <small>{t.uGameSub}</small>
+            </button>
           </div>
         </div>
         <div class="game-actions stack">
@@ -120,7 +128,7 @@ export function Home(p: HomeProps) {
           >
             {t.joinRoom}
           </button>
-          {p.game === 'hand' ? (
+          {p.game !== 'quiz' ? (
             <button class="btn secondary" onClick={p.onBot}>
               🧔🏽 {t.handVsBot}
             </button>
