@@ -77,8 +77,15 @@ describe('card sounds', () => {
     // a new round is dealt with the shuffle sound
     expect(handSoundEvents(same0(), v({ turn: 0, event: { kind: 'deal' } }))).toEqual([
       'cardShuffle',
+      'cardDeal',
       'turn',
     ]);
+    // the very first deal of a match is heard too
+    expect(handSoundEvents(null, v({ event: { kind: 'deal' } }))).toEqual([
+      'cardShuffle',
+      'cardDeal',
+    ]);
+    expect(handSoundEvents(null, same0())).toEqual([]);
     // the same event again (a re-sent view) is silent
     const same = v({ event: { kind: 'draw', seat: 1, from: 'stock' } });
     expect(handSoundEvents(same, v({ event: { kind: 'draw', seat: 1, from: 'stock' } }))).toEqual(
