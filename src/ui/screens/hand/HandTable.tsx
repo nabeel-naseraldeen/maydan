@@ -1,6 +1,7 @@
 import { useContext, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Seat } from '../../../game';
 import {
+  bestPlan,
   emptyStage,
   HAND_RULES,
   isJoker,
@@ -57,10 +58,12 @@ const byRank = (a: CardId, b: CardId) =>
 function HandRow({
   cards,
   sel,
+  hints,
   onToggle,
 }: {
   cards: CardId[];
   sel: CardId[];
+  hints: Map<CardId, number>;
   onToggle: (c: CardId) => void;
 }) {
   return (
@@ -74,7 +77,13 @@ function HandRow({
       }}
     >
       {cards.map((c) => (
-        <Card key={c} id={c} selected={sel.includes(c)} onClick={() => onToggle(c)} />
+        <Card
+          key={c}
+          id={c}
+          selected={sel.includes(c)}
+          hint={hints.get(c)}
+          onClick={() => onToggle(c)}
+        />
       ))}
     </div>
   );
@@ -150,6 +159,14 @@ export function HandTable({
       // order is a convenience
     }
   }, [order, v.hand]);
+
+  // hint: the melds the player could lay from their hand, each in its own colour
+  const hints = useMemo(() => {
+    const m = new Map<CardId, number>();
+    if (!playing) return m;
+    bestPlan(hand).melds.forEach((cards, i) => cards.forEach((c) => m.set(c, i)));
+    return m;
+  }, [hand, playing]);
 
   // where a card that just appeared comes from
   const root = useRef<HTMLDivElement>(null);
@@ -472,7 +489,7 @@ export function HandTable({
         onPointerCancel={onPointerUp}
       >
         {rows.map((r, i) => (
-          <HandRow key={i} cards={r} sel={sel} onToggle={onCardTap} />
+          <HandRow key={i} cards={r} sel={sel} hints={hints} onToggle={onCardTap} />
         ))}
       </div>
 
@@ -501,11 +518,12 @@ export function HandTable({
         </div>
         <div class="hand-tools">
           <button
-            class="hand-icon-btn"
+            class="hand-icon-btn hand-sort-btn"
             onClick={sortHand}
             aria-label={sortMode === 'suit' ? t.handSortRank : t.handSortSuit}
           >
-            {sortMode === 'suit' ? '٧٨' : '♠♥'}
+            <span aria-hidden="true">⇅</span>
+            <small>{sortMode === 'suit' ? t.handSortByRank : t.handSortBySuit}</small>
           </button>
           {myTurn && (!stageIsEmpty(stage) || v.taken !== null) && (
             <button class="hand-icon-btn" onClick={onUndo} aria-label={t.handUndo}>

@@ -11,7 +11,7 @@ describe('picture reactions', () => {
   });
 
   it('has a picture for every emoji the app shows', () => {
-    const all = [...REACTIONS, ...STICKERS, ...VOICE_LINES.map((l) => l.emoji), '🤖'];
+    const all = [...REACTIONS, ...STICKERS, ...VOICE_LINES.map((l) => l.emoji), '🤖', '🎙️', '🧠', '🃏'];
     const missing = all.filter((e) => !existsSync(`public/emotes/${emoteFile(e)}.webp`));
     expect(missing).toEqual([]);
   });

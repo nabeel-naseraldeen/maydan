@@ -59,7 +59,7 @@ export function ReactionBar({
           aria-label={t.reactions}
           aria-expanded={open}
         >
-          <Emote emoji="😂" size={30} />
+          <Emote emoji="🎙️" size={30} />
         </button>
         {panel}
       </>

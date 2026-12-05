@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 
 /** A card whose copy is still flying: keep the place it is heading to. */
-const moving = (el: HTMLElement) => el.style.visibility === 'hidden';
+const moving = (el: HTMLElement) =>
+  el.style.visibility === 'hidden' ||
+  (typeof el.getAnimations === 'function' &&
+    el.getAnimations().some((a) => a.playState === 'running'));
 
 /**
  * Animate a copy of the card in a fixed layer above everything, so scrolling
@@ -16,12 +19,31 @@ function fly(
   scale: number,
   tilt: number,
   delay: number,
+  cw: string,
 ) {
+  const frames = [
+    { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale}) rotate(${tilt}deg)` },
+    { transform: 'translate3d(0, 0, 0)' },
+  ];
+  const timing: KeyframeAnimationOptions = {
+    duration: 320,
+    delay,
+    easing: 'cubic-bezier(.22,.8,.3,1)',
+    fill: 'backwards',
+  };
+  // outside the scrolling meld areas nothing clips the card: move the card itself
+  if (!card.closest('.felt-melds')) {
+    card.style.zIndex = '30';
+    const a = card.animate(frames, timing);
+    const reset = () => (card.style.zIndex = '');
+    a.onfinish = reset;
+    a.oncancel = reset;
+    return;
+  }
   const ghost = card.cloneNode(true) as HTMLElement;
   ghost.classList.remove('selected');
   ghost.removeAttribute('data-card');
   ghost.setAttribute('aria-hidden', 'true');
-  const cw = getComputedStyle(card).getPropertyValue('--cw');
   Object.assign(ghost.style, {
     position: 'fixed',
     left: `${to.left}px`,
@@ -35,13 +57,7 @@ function fly(
   if (cw) ghost.style.setProperty('--cw', cw);
   root.appendChild(ghost);
   card.style.visibility = 'hidden';
-  const anim = ghost.animate(
-    [
-      { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale}) rotate(${tilt}deg)` },
-      { transform: 'translate3d(0, 0, 0)' },
-    ],
-    { duration: 340, delay, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' },
-  );
+  const anim = ghost.animate(frames, timing);
   const done = () => {
     ghost.remove();
     card.style.visibility = '';
@@ -90,6 +106,8 @@ export function useCardMotion(
     const cards = el.querySelectorAll<HTMLElement>('[data-card]');
     let spawned = 0;
     const first = rects.current.size === 0;
+    // read every position first, then write: no layout thrashing
+    const jobs: [HTMLElement, DOMRect, number, number, number, number, number, string][] = [];
     cards.forEach((card) => {
       const id = Number(card.dataset.card);
       if (moving(card)) {
@@ -116,8 +134,14 @@ export function useCardMotion(
       const scale = from.width && now.width ? from.width / now.width : 1;
       // a small tilt that settles, like a card sliding across felt
       const tilt = Math.max(-14, Math.min(14, dx / 25));
-      fly(el, card, now, dx, dy, scale, tilt, delay);
+      jobs.push([card, now, dx, dy, scale, tilt, delay, '']);
     });
+    for (const j of jobs) {
+      if (j[0].closest('.felt-melds')) j[7] = getComputedStyle(j[0]).getPropertyValue('--cw');
+    }
+    for (const [card, now, dx, dy, scale, tilt, delay, cw] of jobs) {
+      fly(el, card, now, dx, dy, scale, tilt, delay, cw);
+    }
     rects.current = next;
   }, deps);
   return { remember: (id, rect) => rects.current.set(id, rect) };

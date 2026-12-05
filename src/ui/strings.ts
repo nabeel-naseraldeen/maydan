@@ -185,6 +185,8 @@ export const t = {
   handHintPlay: 'نزّل ٣ أوراق أو أكثر، أو اضغط مجموعة لتركّب عليها، ثم ارمِ ورقة',
   handSortSuit: 'رتّب حسب النوع',
   handSortRank: 'رتّب حسب الرقم',
+  handSortByRank: 'بالرقم',
+  handSortBySuit: 'بالنوع',
   handMoveLeft: 'حرّك يساراً',
   handMoveRight: 'حرّك يميناً',
   handStock: 'الكومة',
