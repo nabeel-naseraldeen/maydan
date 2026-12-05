@@ -22,4 +22,4 @@
 
 ## 4. Release
 - [x] 4.1 README section
-- [ ] 4.2 Apply the migration to the Supabase project after merge
+- [x] 4.2 Apply the migration to the Supabase project after merge
