@@ -17,7 +17,16 @@ import { Result } from './Result';
 import { Scores } from './Scores';
 import { useConfirmLeave } from './ConfirmLeave';
 
-export function Game({ view, onLeave }: { view: GameView; onLeave: () => void }) {
+export function Game({
+  view,
+  onLeave,
+  room = null,
+}: {
+  view: GameView;
+  onLeave: () => void;
+  /** The online room, to add the other player as a friend. */
+  room?: string | null;
+}) {
   const leave = useConfirmLeave(onLeave);
   const { state } = view;
   const soundOn = useContext(SoundContext);
@@ -83,7 +92,7 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
         {(state.phase === 'categories' || state.phase === 'building') && <Categories view={view} />}
         {state.phase === 'board' && <Board view={view} />}
         {(state.phase === 'question' || state.phase === 'reveal') && <Question view={view} />}
-        {state.phase === 'ended' && <Result view={view} onHome={onLeave} />}
+        {state.phase === 'ended' && <Result view={view} onHome={onLeave} room={room} />}
         {leave.dialog}
       </main>
     </div>

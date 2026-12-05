@@ -1,5 +1,6 @@
 import type { Seat } from '../../../game';
 import { U_RULES, uPoints, type UView } from '../../../u';
+import { AddFriendButton } from '../InviteFriends';
 import { t } from '../../strings';
 import { useDigits } from '../../view';
 import { Points } from '../table/Points';
@@ -10,10 +11,13 @@ export function UResults({
   view: v,
   onRematch,
   onLeave,
+  room = null,
 }: {
   view: UView;
   onRematch: () => void;
   onLeave: () => void;
+  /** The online room, to add the other player as a friend. */
+  room?: string | null;
 }) {
   const { num } = useDigits();
   const r = v.results[v.results.length - 1];
@@ -97,6 +101,7 @@ export function UResults({
             <button class="btn secondary" onClick={onLeave}>
               {t.home}
             </button>
+            <AddFriendButton room={room} />
           </>
         ) : (
           <p class="muted">{t.handNextRound}</p>

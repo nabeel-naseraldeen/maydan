@@ -7,6 +7,7 @@ import { t } from '../strings';
 import { Emote } from './Emote';
 import { useAppUpdate } from '../useAppUpdate';
 import type { GameKind } from '../settings';
+import type { Invite } from '../../net/types';
 import { Greeting } from './Greeting';
 
 export interface HomeProps {
@@ -33,7 +34,20 @@ export interface HomeProps {
   uRounds: number;
   /** The last إنسان حيوان settings. */
   words: { rounds: number; cats: CatId[] };
+  /** Friends (absent without an online backend). */
+  onFriends?: () => void;
+  friendsOnline: number;
+  invites: Invite[];
+  onAcceptInvite: (i: Invite) => void;
+  onDismissInvite: (i: Invite) => void;
 }
+
+const GAME_NAMES: Record<Invite['game'], string> = {
+  quiz: t.quizGame,
+  hand: t.handGame,
+  u: t.uGame,
+  words: t.wGame,
+};
 
 export function Home(p: HomeProps) {
   const update = useAppUpdate();
@@ -71,6 +85,19 @@ export function Home(p: HomeProps) {
           </div>
         )}
         {!p.canPlay && <div class="banner warn">{t.noCategories}</div>}
+        {p.invites.slice(0, 2).map((i) => (
+          <div key={i.id} class="banner invite stack" style={{ maxWidth: 'none' }} role="status">
+            <span>{t.invitedYou(i.fromName || t.noName, GAME_NAMES[i.game])}</span>
+            <div class="row" style={{ justifyContent: 'center' }}>
+              <button class="btn" disabled={p.busy} onClick={() => p.onAcceptInvite(i)}>
+                {t.acceptInvite}
+              </button>
+              <button class="btn secondary" onClick={() => p.onDismissInvite(i)}>
+                {t.dismissInvite}
+              </button>
+            </div>
+          </div>
+        ))}
         {p.rejoin && (
           <div class="banner stack" style={{ maxWidth: 'none' }}>
             <span>
@@ -163,7 +190,13 @@ export function Home(p: HomeProps) {
             </button>
           )}
         </div>
-        <div class="home-footer">
+        <div class={`home-footer ${p.onFriends ? 'three' : ''}`}>
+          {p.onFriends && (
+            <button class="btn secondary small friends-btn" onClick={p.onFriends}>
+              👥 {t.friends}
+              {p.friendsOnline > 0 && <span class="friends-dot">{p.friendsOnline}</span>}
+            </button>
+          )}
           <button class="btn secondary small" onClick={p.onBadges}>
             🏅 {t.badges}
           </button>

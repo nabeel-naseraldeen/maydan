@@ -49,6 +49,8 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -q -f supabase/tests/rooms_test.sql | grep "rooms checks passed"
       - name: Learned words checks
         run: psql -v ON_ERROR_STOP=1 -q -f supabase/tests/words_test.sql | grep "learned words checks passed"
+      - name: Friends checks
+        run: psql -v ON_ERROR_STOP=1 -q -f supabase/tests/friends_test.sql | grep "friends checks passed"
 
   android:
     runs-on: ubuntu-latest

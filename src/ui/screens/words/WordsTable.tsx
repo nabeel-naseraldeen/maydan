@@ -313,7 +313,12 @@ export function WordsTable({
       </div>
 
       {results && (
-        <WordsResults view={v} onRematch={() => g.send({ type: 'rematch' })} onLeave={onLeave} />
+        <WordsResults
+          view={v}
+          room={bot ? null : code}
+          onRematch={() => g.send({ type: 'rematch' })}
+          onLeave={onLeave}
+        />
       )}
       {leave.dialog}
     </div>
