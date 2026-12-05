@@ -108,13 +108,20 @@ export function checkAnswer(cat: CatId, letter: string, answer: string | undefin
   return resolveWord(cat, answer) !== null ? 'ok' : 'ask';
 }
 
-/** Has `seat` nothing (left) to decide on the other player's words? */
-const nothingToJudge = (s: WordsState, seat: Seat): boolean => {
+/** What the app's check suggests for an answer: accept known and unknown words, reject a wrong letter. */
+export const suggested = (check: Check | undefined): boolean | null =>
+  !check || check === 'empty' ? null : check !== 'letter';
+
+/** Does the other player have anything for `seat` to review? */
+const nothingToReview = (s: WordsState, seat: Seat): boolean => {
   const o = other(seat);
-  return s.cats.every((c) => s.checks[o][c] !== 'ask' || !!s.judged[o][c]);
+  return s.cats.every((c) => s.checks[o][c] === 'empty');
 };
 
-/** Writing is over: check every answer, then let each player decide on the other's unknown words. */
+/**
+ * Writing is over: the app checks every answer, then each player reviews all
+ * of the other's answers, with the app's check shown beside each one.
+ */
 export function enterReview(s: WordsState, now: number): WordsState {
   const checks: WordsState['checks'] = [{}, {}];
   for (const seat of [0, 1] as Seat[])
@@ -126,26 +133,37 @@ export function enterReview(s: WordsState, now: number): WordsState {
     judged: [{}, {}],
     deadline: now + WORDS_RULES.reviewMs,
   };
-  st = { ...st, done: [nothingToJudge(st, 0), nothingToJudge(st, 1)] };
+  st = { ...st, done: [nothingToReview(st, 0), nothingToReview(st, 1)] };
   if (st.done[0] && st.done[1]) return scoreRound(st, now);
   return withEvent(st, { kind: 'review' });
 }
 
+/** The player's decision counts; where they did not decide, the app's check does. */
 function finalOf(s: WordsState, seat: Seat, c: CatId): Final {
   const check = s.checks[seat][c];
-  if (check === 'empty') return 'empty';
-  if (check === 'letter') return 'letter';
-  if (check === 'ask' && s.judged[seat][c] === 'no') return 'rejected';
-  return 'unique';
+  if (!check || check === 'empty') return 'empty';
+  const j = s.judged[seat][c];
+  if (j === 'no') return check === 'letter' ? 'letter' : 'rejected';
+  if (j === 'yes' || j === 'auto') return 'unique';
+  return check === 'letter' ? 'letter' : 'unique';
 }
 
 /** Score the round: 10 for a unique answer, 5 when both wrote the same, and the «ستوب!» bonus. */
 export function scoreRound(s: WordsState, now: number): WordsState {
   const judged: WordsState['judged'] = [{ ...s.judged[0] }, { ...s.judged[1] }];
-  // anything still undecided is accepted
+  // unknown words nobody decided on are accepted
   for (const seat of [0, 1] as Seat[])
     for (const c of s.cats)
       if (s.checks[seat][c] === 'ask' && !judged[seat][c]) judged[seat][c] = 'auto';
+  // where the player's decision differs from the app's check
+  const overruled: WordsRoundResult['overruled'] = [{}, {}];
+  for (const seat of [0, 1] as Seat[])
+    for (const c of s.cats) {
+      const j = judged[seat][c];
+      const app = suggested(s.checks[seat][c]);
+      if ((j === 'yes' || j === 'no') && app !== null && app !== (j === 'yes'))
+        overruled[seat][c] = true;
+    }
   const st = { ...s, judged };
   const final: WordsRoundResult['final'] = [{}, {}];
   const points: WordsRoundResult['points'] = [{}, {}];
@@ -171,13 +189,15 @@ export function scoreRound(s: WordsState, now: number): WordsState {
   const learned: WordsRoundResult['learned'] = [];
   for (const seat of [0, 1] as Seat[])
     for (const c of s.cats)
-      if (judged[seat][c] === 'yes') learned.push({ cat: c, word: s.answers[seat][c]! });
+      if (judged[seat][c] === 'yes' && s.checks[seat][c] === 'ask')
+        learned.push({ cat: c, word: s.answers[seat][c]! });
   const result: WordsRoundResult = {
     letter: s.letter,
     answers: s.answers,
     final,
     points,
     stopBy: s.stopBy,
+    overruled,
     bonus,
     scores,
     learned,
@@ -227,16 +247,13 @@ export function applyWordsIntent(
       if (s.stage !== 'review') return no('stage');
       const o = other(seat);
       const c = intent.cat;
-      if (!isCat(c) || !s.cats.includes(c) || s.checks[o][c] !== 'ask' || s.judged[o][c])
-        return no('cannot_judge');
+      // any non-empty answer of the other player, and it may be changed until «تم»
+      if (!isCat(c) || !s.cats.includes(c) || s.done[seat]) return no('cannot_judge');
+      const check = s.checks[o][c];
+      if (!check || check === 'empty') return no('cannot_judge');
       const j: Judgement = intent.ok ? (intent.auto ? 'auto' : 'yes') : 'no';
       const judged = setSeat(s.judged, o, { ...s.judged[o], [c]: j });
-      let st: WordsState = withEvent(
-        { ...s, judged },
-        { kind: 'judge', seat, cat: c, ok: !!intent.ok },
-      );
-      if (nothingToJudge(st, seat)) st = { ...st, done: setSeat(st.done, seat, true) };
-      return ok(st.done[0] && st.done[1] ? scoreRound(st, now) : st);
+      return ok(withEvent({ ...s, judged }, { kind: 'judge', seat, cat: c, ok: !!intent.ok }));
     }
     case 'done': {
       if (s.stage !== 'review') return no('stage');

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines how a match of «إنسان، حيوان، نبات، جماد» is played between two players: the setup, the letter, writing and «ستوب!», the app's checking, the other player's decision on unknown words, scoring and learned words.
+Defines how a match of «إنسان، حيوان، نبات، جماد» is played between two players: the setup, the letter, writing and «ستوب!», the app's checking, the players' review of each other's answers, scoring and learned words.
 
 ## ADDED Requirements
 
@@ -28,11 +28,22 @@ A player whose every box holds a word starting with the letter SHALL be able to 
 - **THEN** writing ends 5 seconds later for both players
 
 ### Requirement: Checking answers
-When writing ends, the app SHALL check each answer: empty, wrong letter, known (in the word list or the learned words, allowing one spelling slip in words of four letters or more and ignoring أ/إ/ا, ة/ه, ى/ي and «ال»), or unknown. The other player SHALL accept or reject each unknown word within 25 seconds; undecided words SHALL be accepted. No AI service SHALL be used.
+When writing ends, the app SHALL check each answer: empty, wrong letter, known (in the word list or the learned words, allowing one spelling slip in words of four letters or more and ignoring أ/إ/ا, ة/ه, ى/ي and «ال»), or unknown. No AI service SHALL be used.
+
+#### Scenario: Wrong letter
+- **WHEN** the letter is ب and a player wrote «تفاح»
+- **THEN** the app marks it as the wrong letter
+
+### Requirement: Reviewing answers
+After the app's check, each player SHALL review all of the other player's answers within 40 seconds, marking each one correct or wrong, with the app's check shown beside each answer for verification. A player's mark SHALL decide the answer, even against the app's check; an answer the player did not mark SHALL follow the app's check, and an unknown word nobody marked SHALL be accepted. The round result SHALL show which answers a player decided against the app.
 
 #### Scenario: Unknown word rejected
 - **WHEN** the other player rejects an unknown word
 - **THEN** it scores 0
+
+#### Scenario: Player overrules the app
+- **WHEN** the app accepts a known word but the other player marks it wrong
+- **THEN** it scores 0 and the result marks it as the player's decision
 
 ### Requirement: Scoring
 A scoring answer SHALL earn 10 points, or 5 when both players wrote the same word. Empty, wrong-letter and rejected answers SHALL earn 0. The player who called «ستوب!» SHALL earn 5 more if all their answers scored. The highest total after the last letter SHALL win; equal totals are a draw.

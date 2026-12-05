@@ -4,8 +4,8 @@ export const WORDS_RULES = {
   writeMs: 90_000,
   /** After «ستوب!» the other player has this long to finish. */
   stopGraceMs: 5_000,
-  /** Time to accept or reject the other player's unknown words. */
-  reviewMs: 25_000,
+  /** Time to review the other player's answers. */
+  reviewMs: 40_000,
   /** Pause on the round result before the next letter. */
   roundEndMs: 10_000,
   unique: 10,

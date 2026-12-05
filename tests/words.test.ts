@@ -97,6 +97,8 @@ describe('a round', () => {
     expect(s.stopBy).toBe(0);
     expect(s.deadline).toBe(1000 + WORDS_RULES.stopGraceMs);
     s = timeoutWords(s, r, 7000);
+    expect(s.stage).toBe('review');
+    s = timeoutWords(s, r, 50_000); // nobody marked anything: the app's check stands
     expect(s.phase).toBe('roundEnd');
     const res = s.results[0];
     expect(res.final[0].animal).toBe('same');
@@ -113,18 +115,46 @@ describe('a round', () => {
     s = timeoutWords(s, r, 1);
     expect(s.stage).toBe('review');
     expect(s.checks[0].person).toBe('ask');
-    expect(s.done).toEqual([true, false]);
-    expect(applyWordsIntent(s, 0, { type: 'judge', cat: 'person', ok: true }, r, 0).ok).toBe(false);
-    const yes = step(s, 1, { type: 'judge', cat: 'person', ok: true });
+    // both review: each has something of the other's to look at
+    expect(s.done).toEqual([false, false]);
+    const finish = (st: WordsState) => step(step(st, 0, { type: 'done' }), 1, { type: 'done' });
+    const yes = finish(step(s, 1, { type: 'judge', cat: 'person', ok: true }));
     expect(yes.phase).toBe('roundEnd');
     expect(yes.results[0].points[0].person).toBe(10);
     expect(yes.results[0].learned).toEqual([{ cat: 'person', word: 'بزبوز' }]);
-    const nope = step(s, 1, { type: 'judge', cat: 'person', ok: false });
+    expect(yes.results[0].overruled[0]).toEqual({});
+    const nope = finish(step(s, 1, { type: 'judge', cat: 'person', ok: false }));
     expect(nope.results[0].final[0].person).toBe('rejected');
+    expect(nope.results[0].overruled[0].person).toBe(true);
     // time runs out: accepted, but not learned
     const late = timeoutWords(s, r, 99);
     expect(late.results[0].points[0].person).toBe(10);
     expect(late.results[0].learned).toEqual([]);
+  });
+
+  it('lets each player mark any of the other answers, overruling the app', () => {
+    let s = at('ب');
+    s = step(s, 0, { type: 'write', answers: { animal: 'بطة', plant: 'تفاح' } });
+    s = step(s, 1, { type: 'write', answers: { animal: 'بلبل' } });
+    s = timeoutWords(s, r, 1);
+    expect(s.checks[0].animal).toBe('ok');
+    expect(s.checks[0].plant).toBe('letter');
+    // empty answers and your own answers cannot be marked
+    expect(applyWordsIntent(s, 1, { type: 'judge', cat: 'thing', ok: true }, r, 0).ok).toBe(false);
+    // a mark can change until «تم»
+    s = step(s, 1, { type: 'judge', cat: 'animal', ok: true });
+    s = step(s, 1, { type: 'judge', cat: 'animal', ok: false });
+    s = step(s, 1, { type: 'judge', cat: 'plant', ok: true });
+    s = step(s, 1, { type: 'done' });
+    expect(applyWordsIntent(s, 1, { type: 'judge', cat: 'animal', ok: true }, r, 0).ok).toBe(false);
+    s = step(s, 0, { type: 'done' });
+    const res = s.results[0];
+    expect(res.final[0].animal).toBe('rejected');
+    expect(res.final[0].plant).toBe('unique');
+    expect(res.overruled[0]).toEqual({ animal: true, plant: true });
+    expect(res.learned).toEqual([]);
+    // unmarked answers follow the app
+    expect(res.final[1].animal).toBe('unique');
   });
 
   it('ends after the chosen number of letters, and a rematch starts over', () => {

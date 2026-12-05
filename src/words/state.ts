@@ -6,7 +6,7 @@ export type Answers = Partial<Record<CatId, string>>;
 /** The app's check of one answer once writing ends. */
 export type Check = 'ok' | 'empty' | 'letter' | 'ask';
 
-/** The other player's decision on an unknown word; 'auto' = accepted without a person deciding. */
+/** The other player's decision on an answer; 'auto' = accepted without a person deciding. */
 export type Judgement = 'yes' | 'no' | 'auto';
 
 /** How one answer scored. */
@@ -18,6 +18,8 @@ export interface WordsRoundResult {
   final: [Partial<Record<CatId, Final>>, Partial<Record<CatId, Final>>];
   points: [Partial<Record<CatId, number>>, Partial<Record<CatId, number>>];
   stopBy: Seat | null;
+  /** Answers where the other player's decision differed from the app's check. */
+  overruled: [Partial<Record<CatId, true>>, Partial<Record<CatId, true>>];
   /** The «ستوب!» bonus each player got. */
   bonus: [number, number];
   scores: [number, number];
@@ -52,9 +54,9 @@ export interface WordsState {
   stopBy: Seat | null;
   /** Set when writing ends. */
   checks: [Partial<Record<CatId, Check>>, Partial<Record<CatId, Check>>];
-  /** judged[s][cat]: the other player's decision on seat s's unknown word. */
+  /** judged[s][cat]: the other player's decision on seat s's answer (none: the app's check stands). */
   judged: [Partial<Record<CatId, Judgement>>, Partial<Record<CatId, Judgement>>];
-  /** Finished deciding on the other player's unknown words. */
+  /** Finished reviewing the other player's answers («تم»). */
   done: [boolean, boolean];
   totals: [number, number];
   results: WordsRoundResult[];

@@ -58,6 +58,11 @@ export function WordsResults({
                     <td key={s} class={`w-res ${f}`}>
                       <span class="w-res-word">{r.answers[s][c] || t.wEmpty}</span>{' '}
                       <small>{f && f !== 'empty' ? t.wFinal[f] : ''}</small>
+                      {r.overruled?.[s]?.[c] && (
+                        <span class="w-human" title={t.wOverruled} aria-label={t.wOverruled}>
+                          👤
+                        </span>
+                      )}
                     </td>
                   );
                 })}

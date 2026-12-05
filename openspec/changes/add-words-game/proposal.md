@@ -9,7 +9,7 @@ The owner asked for an energetic two-player game. Of the options reviewed, «إ�
 - Add **«إنسان حيوان»** as a fourth game; the home screen shows four game tiles in two rows.
 - **Setup:** 3, 5 or 7 letters, and the categories (إنسان، حيوان، نبات، جماد، بلاد, optional أكلة; at least three). The last choice is remembered.
 - **A round:** a random letter; both players write at once for 90 s; answers are hidden until writing ends; «ستوب!» (all boxes filled on the letter) leaves the other player 5 s.
-- **Checking without AI:** a built-in word list per category with spelling forgiveness. Unknown words go to the other player to accept or reject (25 s; undecided are accepted).
+- **Checking without AI:** a built-in word list per category with spelling forgiveness. After writing, each player reviews all of the other's answers and marks each correct or wrong (40 s), with the app's check shown beside each for verification. The players' marks decide; unmarked answers follow the app's check.
 - **Scoring:** 10 unique, 5 same, 0 empty/wrong letter/rejected, +5 «ستوب!» bonus when all the caller's answers scored.
 - **Learned words:** accepted unknown words get one vote from the room creator; three different hosts make a word valid for everyone (Supabase table and functions).
 - **Everything else like Hand and U:** online rooms, أبو ميدان offline, the computer standing in for a guest who left, reactions and voice packs, the confirmation before leaving, sounds for the letter, «ستوب!» and the last seconds.

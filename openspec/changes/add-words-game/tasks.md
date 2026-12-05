@@ -19,6 +19,7 @@
 - [x] 3.3 Review screen with accept/reject, and round/match results
 - [x] 3.4 Sounds (letter, «ستوب!», ticks), stand-in banner, reactions
 - [x] 3.5 Browser checks: bot match, two-player room, stand-in, home at small sizes
+- [x] 3.6 Players review all answers (✓/✗ beside the app's check), marks decide, result shows overrules
 
 ## 4. Release
 - [x] 4.1 README section
