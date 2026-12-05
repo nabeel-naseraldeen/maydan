@@ -1,7 +1,7 @@
 import { Backdrop } from './screens/Backdrop';
 import { Splash } from './screens/Splash';
 import { useFitScreen } from './fit';
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { bank } from '../content/shipped';
 import { createGame, type GameConfig } from '../game';
 import { categoriesFor } from '../content/bank';
@@ -32,6 +32,10 @@ import { useUGame } from '../session/useU';
 import { useBotU } from '../session/useBotU';
 import { UTable } from './screens/u/UTable';
 import { newULobby, uViewFor } from '../u';
+import { newWordsLobby, wordsViewFor, type CatId, type WordsView } from '../words';
+import { useBotWords, useWordsGame } from '../session/useWords';
+import { WordsTable } from './screens/words/WordsTable';
+import { loadLearnedWords, voteLearnedWords } from '../session/learnedWords';
 import { useBotHand } from '../session/useBotHand';
 import { newLobby, viewFor } from '../hand';
 import { loadSettings, saveSettings, type Settings } from './settings';
@@ -51,9 +55,10 @@ type Screen =
   | { name: 'local'; names: [string, string]; config: GameConfig }
   | { name: 'join'; error?: string }
   | { name: 'online'; room: RoomEntry }
-  | { name: 'bot'; game: 'hand' | 'u'; rounds?: number };
+  | { name: 'bot'; game: 'hand' | 'u' | 'words'; rounds?: number; cats?: CatId[] };
 
 const backend: RoomBackend | null = getBackend();
+loadLearnedWords(backend);
 
 export function useOnline(): boolean {
   const [online, setOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
@@ -190,6 +195,61 @@ function UBotMatch({
   return <UTable g={g} code={g.snap.code} onLeave={onLeave} bot />;
 }
 
+function WordsMatch({
+  room,
+  name,
+  onLeave,
+}: {
+  room: RoomEntry;
+  name: string;
+  onLeave: () => void;
+}) {
+  const g = useWordsGame(backend!, room, name);
+  const v = g.view as WordsView | null;
+  // the room creator sends one vote for each new word a player accepted
+  const voted = useRef<number | null>(null);
+  useEffect(() => {
+    if (!v || g.snap.seat !== 0) return;
+    // rounds finished before this screen opened (a resumed match) were voted on then
+    if (voted.current === null || voted.current > v.results.length)
+      voted.current = v.results.length;
+    while (voted.current < v.results.length)
+      voteLearnedWords(backend!, g.snap.code, v.results[voted.current++]);
+  }, [v?.results.length]);
+  if (g.snap.error) {
+    return (
+      <div class="screen center">
+        <div class="banner error" role="alert">
+          {failureMessage(g.snap.error)}
+        </div>
+        <button class="btn secondary" onClick={onLeave}>
+          {t.home}
+        </button>
+      </div>
+    );
+  }
+  if (!g.view) return <div class="screen center">{t.connecting}</div>;
+  if (g.view.phase === 'lobby' && !g.snap.lost)
+    return <Lobby code={g.snap.code} onLeave={onLeave} />;
+  return <WordsTable g={g} code={g.snap.code} onLeave={onLeave} />;
+}
+
+function WordsBotMatch({
+  name,
+  rounds,
+  cats,
+  onLeave,
+}: {
+  name: string;
+  rounds: number;
+  cats: CatId[];
+  onLeave: () => void;
+}) {
+  const g = useBotWords(name, t.handBotName, rounds, cats);
+  if (!g.view || g.view.phase === 'lobby') return <div class="screen center">{t.connecting}</div>;
+  return <WordsTable g={g} code={g.snap.code} onLeave={onLeave} bot />;
+}
+
 function OnlineGame({
   view,
   code,
@@ -225,6 +285,13 @@ export function App() {
     saveSettings(next);
   };
   const home = () => setScreen({ name: 'home' });
+  /** Keep the match settings just chosen for next time. */
+  const remember = (rounds?: number, cats?: CatId[]) => {
+    if (rounds === undefined) return;
+    if (settings.game === 'words')
+      update({ wordsRounds: rounds, wordsCats: cats ?? settings.wordsCats });
+    else update({ uRounds: rounds });
+  };
   const categories = useMemo(() => bank.categories, []);
   const [iosGuide, setIosGuide] = useState(() => shouldShowIosGuide(settings.iosGuideDismissed));
   // New versions are applied only outside a match (home or settings screens).
@@ -262,7 +329,7 @@ export function App() {
   };
 
   /** A Hand or U room: its stored state is the guest's view of an empty lobby. */
-  const createCardRoom = async (game: 'hand' | 'u', rounds = 0) => {
+  const createCardRoom = async (game: 'hand' | 'u' | 'words', rounds = 0, cats?: CatId[]) => {
     const blocked = onlineBlocker();
     if (blocked) return setScreen({ name: 'home', notice: blocked });
     setBusy(true);
@@ -270,7 +337,9 @@ export function App() {
       const state =
         game === 'u'
           ? uViewFor(newULobby([playerName, ''], rounds), 1)
-          : viewFor(newLobby([playerName, '']), 1);
+          : game === 'words'
+            ? wordsViewFor(newWordsLobby([playerName, ''], rounds, cats), 1)
+            : viewFor(newLobby([playerName, '']), 1);
       const code = await createWithUniqueCode((c) => backend!.createRoom(c, state));
       setScreen({ name: 'online', room: { code, seat: 0, state, version: 1 } });
     } catch (err) {
@@ -369,7 +438,14 @@ export function App() {
       break;
     case 'bot':
       body =
-        screen.game === 'u' ? (
+        screen.game === 'words' ? (
+          <WordsBotMatch
+            name={playerName}
+            rounds={screen.rounds ?? 5}
+            cats={screen.cats ?? settings.wordsCats}
+            onLeave={home}
+          />
+        ) : screen.game === 'u' ? (
           <UBotMatch name={playerName} rounds={screen.rounds ?? 0} onLeave={home} />
         ) : (
           <BotMatch name={playerName} onLeave={home} />
@@ -382,6 +458,9 @@ export function App() {
           break;
         case 'u':
           body = <UMatch room={screen.room} name={playerName} onLeave={leaveOnline} />;
+          break;
+        case 'words':
+          body = <WordsMatch room={screen.room} name={playerName} onLeave={leaveOnline} />;
           break;
         case 'unknown':
           body = <NeedsUpdate onHome={leaveOnline} />;
@@ -408,11 +487,11 @@ export function App() {
           }}
           game={settings.game}
           onGame={(game) => update({ game })}
-          onCreate={(rounds) => {
-            if (rounds !== undefined) update({ uRounds: rounds });
+          onCreate={(rounds, cats) => {
+            remember(rounds, cats);
             const blocked = onlineBlocker();
             if (!blocked && settings.game !== 'quiz')
-              return void createCardRoom(settings.game, rounds ?? 0);
+              return void createCardRoom(settings.game, rounds ?? 0, cats);
             setScreen(
               blocked ? { name: 'home', notice: blocked } : { name: 'setup', online: true },
             );
@@ -422,11 +501,13 @@ export function App() {
             setScreen(blocked ? { name: 'home', notice: blocked } : { name: 'join' });
           }}
           onLocal={() => setScreen({ name: 'setup', online: false })}
-          onBot={(rounds) => {
-            if (rounds !== undefined) update({ uRounds: rounds });
-            setScreen({ name: 'bot', game: settings.game === 'u' ? 'u' : 'hand', rounds });
+          onBot={(rounds, cats) => {
+            remember(rounds, cats);
+            const game = settings.game === 'quiz' ? 'hand' : settings.game;
+            setScreen({ name: 'bot', game, rounds, cats });
           }}
           uRounds={settings.uRounds}
+          words={{ rounds: settings.wordsRounds, cats: settings.wordsCats }}
           onSettings={() => setScreen({ name: 'settings' })}
           onBadges={() => setScreen({ name: 'badges' })}
         />

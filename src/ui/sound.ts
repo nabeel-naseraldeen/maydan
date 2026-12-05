@@ -28,7 +28,10 @@ export type SoundKind =
   | 'handWin'
   // U
   | 'uHit'
-  | 'uCall';
+  | 'uCall'
+  // إنسان حيوان
+  | 'wLetter'
+  | 'wStop';
 
 /** Streak length from which a streak is celebrated. */
 export const STREAK_MIN = 3;
@@ -315,6 +318,18 @@ export function playSound(kind: SoundKind, secondsLeft = 5): void {
       break;
     case 'uCall':
       playCall(ac);
+      break;
+    case 'wLetter':
+      // a quick drum roll, then the letter pops up
+      for (let i = 0; i < 8; i++) burst(ac, i * 0.045, 0.04, 'lowpass', 900, 0.35);
+      [523, 784, 1047].forEach((f, i) => tone(ac, f, 0.38 + i * 0.07, 0.2, 'triangle'));
+      break;
+    case 'wStop':
+      // «ستوب!»: a referee's whistle and a hit
+      tone(ac, 2100, 0, 0.18, 'square', 0.08);
+      tone(ac, 2300, 0.2, 0.32, 'square', 0.08);
+      tone(ac, 120, 0, 0.3, 'sine', 0.3);
+      burst(ac, 0, 0.12, 'lowpass', 1200, 0.6);
       break;
     case 'handWin':
       // «هاند»: a bigger fanfare

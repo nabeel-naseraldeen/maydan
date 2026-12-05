@@ -1,6 +1,7 @@
 import { uRounds } from '../u/rules';
+import { wordsCats, wordsRounds, type CatId } from '../words/rules';
 export type DigitStyle = 'arabic' | 'western';
-export type GameKind = 'quiz' | 'hand' | 'u';
+export type GameKind = 'quiz' | 'hand' | 'u' | 'words';
 
 export interface Settings {
   digits: DigitStyle;
@@ -13,6 +14,9 @@ export interface Settings {
   game: GameKind;
   /** The last U match length chosen (rounds, or 0 for first to 500). */
   uRounds: number;
+  /** The last إنسان حيوان settings: letters per match and categories. */
+  wordsRounds: number;
+  wordsCats: CatId[];
 }
 
 const KEY = 'maydan.settings';
@@ -24,6 +28,8 @@ const DEFAULTS: Settings = {
   haptics: true,
   game: 'quiz',
   uRounds: 3,
+  wordsRounds: 5,
+  wordsCats: wordsCats(null),
 };
 
 export function loadSettings(): Settings {
@@ -37,8 +43,12 @@ export function loadSettings(): Settings {
       iosGuideDismissed: parsed.iosGuideDismissed === true,
       sound: parsed.sound !== false,
       haptics: parsed.haptics !== false,
-      game: parsed.game === 'hand' || parsed.game === 'u' ? parsed.game : 'quiz',
+      game: (['hand', 'u', 'words'] as const).includes(parsed.game as never)
+        ? (parsed.game as GameKind)
+        : 'quiz',
       uRounds: parsed.uRounds === undefined ? DEFAULTS.uRounds : uRounds(parsed.uRounds),
+      wordsRounds: wordsRounds(parsed.wordsRounds),
+      wordsCats: wordsCats(parsed.wordsCats),
     };
   } catch {
     return { ...DEFAULTS };

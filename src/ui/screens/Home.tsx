@@ -1,6 +1,8 @@
 import { useState } from 'preact/hooks';
 import { UCardBack } from './u/UCard';
 import { URoundsDialog } from './u/URoundsDialog';
+import { WordsSetup } from './words/WordsSetup';
+import type { CatId } from '../../words/rules';
 import { t } from '../strings';
 import { Emote } from './Emote';
 import { useAppUpdate } from '../useAppUpdate';
@@ -13,11 +15,11 @@ export interface HomeProps {
   online: boolean;
   onlineConfigured: boolean;
   canPlay: boolean;
-  /** Create a room; for U with the chosen number of rounds. */
-  onCreate: (rounds?: number) => void;
+  /** Create a room; for U with the chosen number of rounds, for إنسان حيوان also the categories. */
+  onCreate: (rounds?: number, cats?: CatId[]) => void;
   onJoin: () => void;
   onLocal: () => void;
-  onBot: (rounds?: number) => void;
+  onBot: (rounds?: number, cats?: CatId[]) => void;
   onSettings: () => void;
   onBadges: () => void;
   notice?: string;
@@ -29,14 +31,17 @@ export interface HomeProps {
   onGame: (g: GameKind) => void;
   /** The last U match length chosen. */
   uRounds: number;
+  /** The last إنسان حيوان settings. */
+  words: { rounds: number; cats: CatId[] };
 }
 
 export function Home(p: HomeProps) {
   const update = useAppUpdate();
   // U asks how many rounds before the room or the match against the computer starts
   const [askRounds, setAskRounds] = useState<'create' | 'bot' | null>(null);
-  const create = () => (p.game === 'u' ? setAskRounds('create') : p.onCreate());
-  const bot = () => (p.game === 'u' ? setAskRounds('bot') : p.onBot());
+  const asks = p.game === 'u' || p.game === 'words';
+  const create = () => (asks ? setAskRounds('create') : p.onCreate());
+  const bot = () => (asks ? setAskRounds('bot') : p.onBot());
   return (
     <div class="screen center">
       <div class="brand">
@@ -120,6 +125,17 @@ export function Home(p: HomeProps) {
               <b class="latin">{t.uGame}</b>
               <small>{t.uGameSub}</small>
             </button>
+            <button
+              class="game-tile words"
+              aria-pressed={p.game === 'words'}
+              onClick={() => p.onGame('words')}
+            >
+              <span class="w-tile-letter" aria-hidden="true">
+                ب
+              </span>
+              <b>{t.wGame}</b>
+              <small>{t.wGameSub}</small>
+            </button>
           </div>
         </div>
         <div class="game-actions stack">
@@ -157,7 +173,19 @@ export function Home(p: HomeProps) {
         </div>
         {!p.onlineConfigured && <small class="muted">{t.onlineUnavailable}</small>}
       </div>
-      {askRounds && (
+      {askRounds && p.game === 'words' && (
+        <WordsSetup
+          current={p.words}
+          onCancel={() => setAskRounds(null)}
+          onPick={({ rounds, cats }) => {
+            const action = askRounds;
+            setAskRounds(null);
+            if (action === 'create') p.onCreate(rounds, cats);
+            else p.onBot(rounds, cats);
+          }}
+        />
+      )}
+      {askRounds && p.game === 'u' && (
         <URoundsDialog
           current={p.uRounds}
           onCancel={() => setAskRounds(null)}
