@@ -46,7 +46,7 @@
 
 ## 5. Docs and release
 
-- [ ] 5.1 README section on Saudi Hand: the rules summary, the rule constants, and the trust model (the host device holds the full match); verify the README rules match `HAND_RULES`
+- [x] 5.1 README section on Saudi Hand: the rules summary, the rule constants, and the trust model (the host device holds the full match); verify the README rules match `HAND_RULES`
 - [ ] 5.2 Lint, typecheck, all tests, the build and CI green; merge to `main`, confirm the Pages deploy, ask the owner to publish the new APK release, then verify the APK contents, version and signing certificate
 - [ ] 5.3 On-device check by the owner: a full 5-round match between two Android phones (the APK and/or the PWA), including a reconnect mid-round and voice reactions; record the result here
 

@@ -49,6 +49,31 @@ A two-player Arabic trivia game. Challenge a friend on a category board, each on
 
 There is also a single-device "pass the phone" mode.
 
+### Saudi Hand (هاند سعودي)
+
+Pick «هاند سعودي» on the home screen, create a room and share the code (2 players, online only).
+
+- **Cards:** two decks plus 2 jokers (106 cards). Each player gets 14 cards; the starting player gets 15 and only discards on the first turn. The starting player alternates each round.
+- **Turns:** draw from the stock («سحب») or take the top discard («خذ الأرض»), lay down sets and runs, then discard one card («ارمِ»).
+  - A taken discard must be used in the same turn.
+  - Before opening, you may take it only to open with it.
+- **Melds:**
+  - A set is 3–4 cards of one rank, all different suits.
+  - A run is 3 or more cards of one suit in a row, ace low or high, never wrapping.
+  - A meld may hold one joker and needs at least two natural cards.
+  - After opening you may swap a joker on the table for the card it stands for, and must use that joker in the same turn.
+- **Opening:** your first melds must total at least 51 points (ace 11, or 1 in A‑2‑3; J, Q and K 10; jokers count as the card they stand for). Only then can you lay off on any meld.
+- **Winning a round:** empty your hand. Going out in one turn without having opened before is a «هاند».
+- **Scoring:**
+  - The winner gets −30, or −60 on a «هاند».
+  - The other player gets the cards left in their hand (ace 11, joker 15), or 100 if they never opened.
+  - Everything is doubled on a «هاند».
+- **Match:** 5 rounds; the lower total wins. Each turn has 60 seconds, after which a card is drawn and discarded automatically.
+
+All of these values live in `src/hand/rules.ts` (`HAND_RULES`).
+
+**Trust model:** the room creator's device runs the match. The other player's device only ever receives its own cards, the table and card counts, and the snapshot stored in Supabase is that same limited view. The full match, including the creator's hand and the stock order, is kept only on the creator's device (local storage) so it can resume. A creator who reinstalls the app or switches phones loses the match, and both players are offered a new one. The creator's own device can see everything, so this suits matches between friends.
+
 ## Development (cloud only)
 
 Nothing is built on a personal computer. Work in a cloud environment (Claude Code on the web, or GitHub Codespaces using [`.devcontainer`](.devcontainer/devcontainer.json)); GitHub Actions builds, tests and publishes.
@@ -75,6 +100,7 @@ For local two-window testing without Supabase, open the dev server twice with `?
 ### Project layout
 
 - `src/game/` – pure, framework-free rules engine (`(state, action) -> state`).
+- `src/hand/` – Saudi Hand rules: cards, melds, the turn checks, scoring and per-seat views.
 - `src/content/` – question bank loading, validation and board filling.
 - `src/session/` – the host engine (timers, board building) and local/online sessions.
 - `src/net/` – room codes and the Supabase realtime backend.
