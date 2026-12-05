@@ -56,8 +56,8 @@ export function WordsResults({
                   const f = r.final[s][c];
                   return (
                     <td key={s} class={`w-res ${f}`}>
-                      <span class="w-res-word">{r.answers[s][c] || t.wEmpty}</span>
-                      <small>{f ? t.wFinal[f] : ''}</small>
+                      <span class="w-res-word">{r.answers[s][c] || t.wEmpty}</span>{' '}
+                      <small>{f && f !== 'empty' ? t.wFinal[f] : ''}</small>
                     </td>
                   );
                 })}
