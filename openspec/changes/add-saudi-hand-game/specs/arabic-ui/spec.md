@@ -24,14 +24,14 @@ Each card SHALL show its rank and suit symbol with enough contrast to read at ar
 - **THEN** it is visibly different from every natural card
 
 ### Requirement: Selecting and playing cards
-The player SHALL select cards by tapping them, and selected cards SHALL be raised. One main button labelled in Arabic SHALL follow the turn: «سحب» (draw) before drawing, «نزّل» (meld) with three or more cards selected, «ارمِ» (discard) with one, and «أنهِ الجولة» when no cards are left. The player SHALL also be able to tap the stock to draw, tap the discard to take it (before drawing) or to discard the one selected card (after drawing), tap a meld to lay the selection off on it, and undo the current turn's unconfirmed plays.
+The player SHALL select cards by tapping them, and selected cards SHALL be raised. One main button labelled in Arabic SHALL follow the turn: «سحب» (draw) before drawing, «نزّل» (meld) with three or more cards selected, «ارمِ» (discard) with one, and «أنهِ الجولة» when no cards are left. The player SHALL also be able to tap the stock to draw, tap the discard to take it (before drawing) or to discard the one selected card (after drawing), tap a meld to lay the selection off on it, double-tap a card to discard it after drawing, and undo the current turn's unconfirmed plays.
 
 #### Scenario: Not the player's turn
 - **WHEN** it is the opponent's turn
 - **THEN** no main button is shown, the piles cannot be used, and the player can still select and sort cards
 
 ### Requirement: Sorting the hand
-The player SHALL be able to sort their hand by suit or by rank and to move a card to another position. The order SHALL be kept on that device only.
+The player SHALL be able to sort their hand by suit or by rank and to drag any card to any position in the hand. The order SHALL be kept on that device only.
 
 #### Scenario: Sort by suit
 - **WHEN** the player taps sort by suit
@@ -52,7 +52,7 @@ After each round the screen SHALL show both players' round scores, totals, and w
 - **THEN** both players see the round scores and totals before the next round starts
 
 ### Requirement: Green-felt table layout
-The Hand table SHALL use Maydan's own layout: a top bar with the round and both totals, the opponent's round avatar with fanned card backs and a name chip, a large rounded green felt holding the melds with the stock and discard in its centre, the player's hand in up to two rows of large overlapping cards, and a bottom bar with the player's avatar, a turn-timer ring, the reactions button and the opening sum (x/51). It SHALL NOT copy another app's characters, art or branding.
+The Hand table SHALL use Maydan's own layout: a top bar with the round and both totals, the opponent's round avatar with fanned card backs and a name chip, a large rounded green felt with the stock and discard in its centre and each player's melds on their own side (the opponent's above, the player's below), the player's hand in up to two rows of large overlapping cards, and a bottom bar with the player's avatar, a turn-timer ring, the reactions button and the opening sum (x/51). It SHALL NOT copy another app's characters, art or branding.
 
 #### Scenario: Turn timer
 - **WHEN** it is a player's turn

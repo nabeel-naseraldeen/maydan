@@ -1,4 +1,5 @@
 import { t } from '../strings';
+import { Emote } from './Emote';
 import { useAppUpdate } from '../useAppUpdate';
 import type { GameKind } from '../settings';
 
@@ -32,8 +33,8 @@ export function Home(p: HomeProps) {
           class="brand-mark"
           src={`${import.meta.env.BASE_URL}icon.svg`}
           alt=""
-          width={88}
-          height={88}
+          width={64}
+          height={64}
         />
         <h1 class="logo display">{t.appName}</h1>
       </div>
@@ -80,43 +81,62 @@ export function Home(p: HomeProps) {
             onInput={(e) => p.onName((e.target as HTMLInputElement).value)}
           />
         </label>
-        <div class="stack" style={{ gap: '6px' }}>
-          <span>{t.chooseGame}</span>
-          <div class="toggle" role="group" aria-label={t.chooseGame}>
-            <button class="btn" aria-pressed={p.game === 'quiz'} onClick={() => p.onGame('quiz')}>
-              {t.quizGame}
+        <div class="stack" style={{ gap: '8px' }}>
+          <span class="home-label">{t.chooseGame}</span>
+          <div class="game-tiles" role="group" aria-label={t.chooseGame}>
+            <button
+              class="game-tile quiz"
+              aria-pressed={p.game === 'quiz'}
+              onClick={() => p.onGame('quiz')}
+            >
+              <Emote emoji="🧠" size={52} />
+              <b>{t.quizGame}</b>
+              <small>{t.quizGameSub}</small>
             </button>
-            <button class="btn" aria-pressed={p.game === 'hand'} onClick={() => p.onGame('hand')}>
-              🃏 {t.handGame}
+            <button
+              class="game-tile hand"
+              aria-pressed={p.game === 'hand'}
+              onClick={() => p.onGame('hand')}
+            >
+              <Emote emoji="🃏" size={52} />
+              <b>{t.handGame}</b>
+              <small>{t.handOnlineOnly}</small>
             </button>
           </div>
-          {p.game === 'hand' && <small class="muted">{t.handOnlineOnly}</small>}
         </div>
-        <button
-          class="btn"
-          disabled={(p.game === 'quiz' && !p.canPlay) || p.busy}
-          onClick={p.onCreate}
-        >
-          {p.busy ? t.connecting : t.createRoom}
-        </button>
-        <button class="btn" disabled={!p.canPlay && p.game === 'quiz'} onClick={p.onJoin}>
-          {t.joinRoom}
-        </button>
-        {p.game === 'hand' ? (
-          <button class="btn secondary" onClick={p.onBot}>
-            🤖 {t.handVsBot}
+        <div class="game-actions stack">
+          <button
+            class="btn"
+            disabled={(p.game === 'quiz' && !p.canPlay) || p.busy}
+            onClick={p.onCreate}
+          >
+            {p.busy ? t.connecting : t.createRoom}
           </button>
-        ) : (
-          <button class="btn secondary" disabled={!p.canPlay} onClick={p.onLocal}>
-            {t.localPlay}
+          <button
+            class="btn secondary"
+            disabled={!p.canPlay && p.game === 'quiz'}
+            onClick={p.onJoin}
+          >
+            {t.joinRoom}
           </button>
-        )}
-        <button class="btn secondary" onClick={p.onBadges}>
-          🏅 {t.badges}
-        </button>
-        <button class="btn secondary" onClick={p.onSettings}>
-          {t.settings}
-        </button>
+          {p.game === 'hand' ? (
+            <button class="btn secondary" onClick={p.onBot}>
+              🤖 {t.handVsBot}
+            </button>
+          ) : (
+            <button class="btn secondary" disabled={!p.canPlay} onClick={p.onLocal}>
+              {t.localPlay}
+            </button>
+          )}
+        </div>
+        <div class="home-footer">
+          <button class="btn secondary small" onClick={p.onBadges}>
+            🏅 {t.badges}
+          </button>
+          <button class="btn secondary small" onClick={p.onSettings}>
+            ⚙️ {t.settings}
+          </button>
+        </div>
         {!p.onlineConfigured && <small class="muted">{t.onlineUnavailable}</small>}
       </div>
     </div>
