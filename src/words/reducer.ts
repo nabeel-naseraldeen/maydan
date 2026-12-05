@@ -73,10 +73,18 @@ export function cleanAnswers(cats: CatId[], raw: unknown): Answers {
 export const readyToStop = (cats: CatId[], letter: string, a: Answers): boolean =>
   cats.every((c) => !!a[c] && startsWithLetter(a[c]!, letter));
 
-/** The next letter, never one already used in this match. */
+/**
+ * The next letter: one not dealt recently. `used` runs across matches, so every
+ * letter comes up once before any letter comes again.
+ */
 export function dealWordsRound(s: WordsState, random: () => number, now: number): WordsState {
-  let pool: string[] = WORDS_LETTERS.filter((l) => !s.used.includes(l));
-  if (!pool.length) pool = [...WORDS_LETTERS];
+  let used = s.used;
+  let pool: string[] = WORDS_LETTERS.filter((l) => !used.includes(l));
+  if (!pool.length) {
+    // the whole alphabet came up: start again, but not with the letter just played
+    used = [];
+    pool = WORDS_LETTERS.filter((l) => l !== s.used[s.used.length - 1]);
+  }
   const letter = pool[Math.floor(random() * pool.length)];
   return withEvent(
     {
@@ -85,7 +93,7 @@ export function dealWordsRound(s: WordsState, random: () => number, now: number)
       stage: 'write',
       round: s.round + 1,
       letter,
-      used: [...s.used, letter],
+      used: [...used, letter],
       deadline: now + WORDS_RULES.writeMs,
       answers: [{}, {}],
       stopBy: null,
@@ -98,8 +106,15 @@ export function dealWordsRound(s: WordsState, random: () => number, now: number)
   );
 }
 
+/**
+ * A new match keeps the letters dealt recently (so they do not come straight back),
+ * but forgets the oldest ones when needed so this match never repeats a letter.
+ */
 export function startWordsMatch(s: WordsState, random: () => number, now: number): WordsState {
-  return dealWordsRound({ ...s, round: 0, used: [], totals: [0, 0], results: [] }, random, now);
+  const letters: readonly string[] = WORDS_LETTERS;
+  const keep = letters.length - s.rounds;
+  const used = s.used.filter((l) => letters.includes(l)).slice(-keep);
+  return dealWordsRound({ ...s, round: 0, used, totals: [0, 0], results: [] }, random, now);
 }
 
 export function checkAnswer(cat: CatId, letter: string, answer: string | undefined): Check {

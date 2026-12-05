@@ -157,6 +157,25 @@ describe('a round', () => {
     expect(res.final[1].animal).toBe('unique');
   });
 
+  it('goes through the whole alphabet before a letter comes again, across matches', () => {
+    let s = newWordsLobby(['a', 'b'], 7);
+    const seen: string[] = [];
+    for (let m = 0; m < 4; m++) {
+      s = startWordsMatch({ ...s, phase: 'ended' }, Math.random, 0);
+      const inMatch = [s.letter];
+      for (let i = 1; i < 7; i++) {
+        s = dealWordsRound(s, Math.random, 0);
+        inMatch.push(s.letter);
+      }
+      expect(new Set(inMatch).size).toBe(7); // never twice in one match
+      seen.push(...inMatch);
+    }
+    // the first 28 letters dealt are the whole alphabet
+    expect(new Set(seen.slice(0, 28)).size).toBe(WORDS_LETTERS.length);
+    // and the next cycle does not open with the letter that closed the last
+    expect(seen[28]).not.toBe(seen[27]);
+  });
+
   it('ends after the chosen number of letters, and a rematch starts over', () => {
     let s = startWordsMatch(newWordsLobby(['a', 'b'], 3), r, 0);
     for (let i = 0; i < 3; i++) {

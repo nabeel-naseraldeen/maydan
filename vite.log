@@ -1,0 +1,12 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/question-bank-plugin" without a file extension (vite.config.ts:5:30). Add the file extension
+  - import "../src/content/bank" without a file extension (scripts/question-bank-plugin.ts:3:27). Add the file extension
+  - import "./content-files" without a file extension (scripts/question-bank-plugin.ts:5:32). Add the file extension
+  - import "./map-ids" without a file extension (scripts/question-bank-plugin.ts:6:25). Add the file extension
+  - import "../game/types" without a file extension (src/content/bank.ts:1:55). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+  VITE v8.4.0  ready in 526 ms
+
+  ➜  Local:   http://localhost:5173/maydan/
+  ➜  Network: use --host to expose

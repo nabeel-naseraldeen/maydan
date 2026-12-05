@@ -3442,6 +3442,15 @@ span.pcard {
   line-height: 1;
 }
 
+.w-letter.spinning {
+  animation: none;
+  filter: saturate(0.6);
+}
+
+.w-letter.spinning .w-letter-char {
+  opacity: 0.75;
+}
+
 .w-letter.stopped {
   animation: w-shake 0.5s ease both;
   box-shadow:
