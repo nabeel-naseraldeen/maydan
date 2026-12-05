@@ -5,8 +5,10 @@ import { initPwa } from './pwa';
 import { unlockAudio } from './ui/sound';
 import { initVoicePack } from './session/voicePackStore';
 import { blockClipboard } from './noCopy';
+import { lockAppGestures } from './appFeel';
 
 blockClipboard();
+lockAppGestures();
 render(<App />, document.getElementById('app')!);
 initPwa();
 void initVoicePack();

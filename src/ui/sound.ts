@@ -68,6 +68,9 @@ export function audio(): AudioContext | null {
     window.AudioContext ??
     (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctor) return null;
+  // iPhone: play game sounds even with the silent switch on (Safari 17+)
+  const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+  if (session && session.type !== 'playback') session.type = 'playback';
   ctx ??= new Ctor();
   if (ctx.state === 'suspended') void ctx.resume();
   return ctx;
