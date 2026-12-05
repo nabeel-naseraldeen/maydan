@@ -20,7 +20,7 @@
 ## 3. Online U rooms and the local match
 
 - [ ] 3.1 U game definition (`uView`, `uIntent`, `uReject`, `uLost`, `uHello`, `maydan.u.`), `isURoom`, creating a U room with a lobby state, and routing joins by `game`; verify card-room tests with the local backend for a full U match between two controllers, resend of a lost intent, rejoin of the guest, and `uLost` when the host has no full state
-- [ ] 3.2 Hidden cards: verify a test that records every message and the stored snapshot during a U match and finds none of the host's cards or the stock order
+- [x] 3.2 Hidden cards: verify a test that records every message and the stored snapshot during a U match and finds none of the host's cards or the stock order
 - [ ] 3.3 U against أبو ميدان with `useBotTable` (think delay, auto rematch, bot reactions, catching the player 70% of the time after 0.8–2 s); verify a unit test with fake timers that the bot catches an uncalled last card and a browser check of a match to the first round end
 
 ## 4. U cards and table
