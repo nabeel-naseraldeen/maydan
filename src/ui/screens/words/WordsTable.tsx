@@ -5,6 +5,7 @@ import {
   readyToStop,
   suggested,
   showLetter,
+  WORDS_LETTERS,
   WORDS_RULES,
   type Answers,
   type CatId,
@@ -34,6 +35,26 @@ function useSecondsLeft(deadline: number, now: () => number): number {
     return () => clearInterval(id);
   }, [deadline]);
   return s;
+}
+
+/** Letters flash by for a moment before the round's letter lands, like a draw. */
+function useLetterSpin(letter: string, round: number, active: boolean): string {
+  const [shown, setShown] = useState(letter);
+  useEffect(() => {
+    const still =
+      typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!active || still || !letter) return setShown(letter);
+    let n = 0;
+    const id = setInterval(() => {
+      n++;
+      if (n >= 12) {
+        clearInterval(id);
+        setShown(letter);
+      } else setShown(WORDS_LETTERS[Math.floor(Math.random() * WORDS_LETTERS.length)]);
+    }, 70);
+    return () => clearInterval(id);
+  }, [round]);
+  return shown;
 }
 
 export function WordsTable({
@@ -105,6 +126,10 @@ export function WordsTable({
   }, [reject?.id]);
 
   const secs = useSecondsLeft(v.deadline, g.hostNow);
+  // spin only for a letter just dealt, not when coming back to a round in progress
+  const fresh = writing && v.deadline - g.hostNow() > WORDS_RULES.writeMs - 3000;
+  const shownLetter = useLetterSpin(v.letter, v.round, fresh);
+  const spinning = shownLetter !== v.letter;
   // the last seconds of writing tick
   useEffect(() => {
     if (writing && secs > 0 && secs <= 5 && soundOn) playSound('tick');
@@ -171,11 +196,11 @@ export function WordsTable({
           )}
         </div>
         <div
-          class={`w-letter ${v.stopBy !== null && writing ? 'stopped' : ''}`}
+          class={`w-letter ${v.stopBy !== null && writing ? 'stopped' : ''} ${spinning ? 'spinning' : ''}`}
           aria-label={`${t.wLetterIs} ${showLetter(v.letter)}`}
           key={v.round}
         >
-          <span class="w-letter-char">{showLetter(v.letter)}</span>
+          <span class="w-letter-char">{showLetter(shownLetter)}</span>
           {playing && <span class={`w-secs latin ${secs <= 10 ? 'low' : ''}`}>{num(secs)}</span>}
         </div>
       </div>

@@ -14,7 +14,7 @@ Before a match the creator SHALL choose 3, 5 or 7 letters and at least three of 
 - **THEN** the match cannot start
 
 ### Requirement: Letter and writing
-Each round SHALL use a random letter not used earlier in the match, from all 28 letters of the Arabic alphabet. Both players SHALL write one answer per category at the same time for at most 90 seconds. A device SHALL NOT receive the other player's answers while writing, only how many boxes are filled.
+Each round SHALL use a random letter not used earlier in the match, from all 28 letters of the Arabic alphabet. The dealing device SHALL deal every letter once before any letter comes again, across matches. Both players SHALL write one answer per category at the same time for at most 90 seconds. A device SHALL NOT receive the other player's answers while writing, only how many boxes are filled.
 
 #### Scenario: Hidden answers
 - **WHEN** the other player has written two answers

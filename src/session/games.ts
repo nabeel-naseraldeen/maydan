@@ -11,6 +11,7 @@ import {
   type HandView,
   type RejectReason,
 } from '../hand';
+import { recentLetters, rememberLetter } from './letterHistory';
 import {
   applyUIntent,
   dealURound,
@@ -77,16 +78,26 @@ export const U_GAME: CardGame<UState, UView, UIntent, URejectReason> = {
   fromView: (v) => ({ rounds: uRounds(v.rounds) }),
 };
 
+/** Remember a newly dealt letter on this device (see letterHistory). */
+function noteLetter(before: WordsState, after: WordsState): WordsState {
+  if (after.letter && (after.round !== before.round || after.letter !== before.letter))
+    rememberLetter(after.letter);
+  return after;
+}
+
 /** إنسان، حيوان، نبات، جماد: both players write at once; the room creator's device judges. */
 export const WORDS_GAME: CardGame<WordsState, WordsView, WordsIntent, WordsRejectReason> = {
   tag: 'words',
   msg: { view: 'wView', intent: 'wIntent', reject: 'wReject', lost: 'wLost', hello: 'wHello' },
   store: 'maydan.words.',
-  newLobby: (names) => newWordsLobby(names),
-  start: startWordsMatch,
-  apply: applyWordsIntent,
+  newLobby: (names) => ({ ...newWordsLobby(names), used: recentLetters() }),
+  start: (s, random, now) => noteLetter(s, startWordsMatch(s, random, now)),
+  apply: (s, seat, intent, random, now) => {
+    const r = applyWordsIntent(s, seat, intent, random, now);
+    return r.ok ? { ...r, state: noteLetter(s, r.state) } : r;
+  },
   timeout: timeoutWords,
-  nextRound: dealWordsRound,
+  nextRound: (s, random, now) => noteLetter(s, dealWordsRound(s, random, now)),
   viewFor: wordsViewFor,
   random: cryptoRandom,
   bot: () => makeWordsBrain(),
