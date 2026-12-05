@@ -15,8 +15,8 @@
 
 ## 2. Shared reactions
 
-- [ ] 2.1 Extract the reaction logic (`isReaction`, the rate limits, pack metadata cleaning and listeners) and host clock sync out of `OnlineController` into shared helpers used by the quiz controller; verify the existing `online.test.ts` reaction, voice-line and pack tests still pass unchanged
-- [ ] 2.2 Extract `ReactionBar` (the emojis, the 🎙️ toggle, `VoicePanel` and newest-reaction playback) and `ReactionBubble` into shared components and use them in the quiz screens; verify the quiz browser check at 360×640 still shows the bar, the panel and bubbles, with no overflow
+- [x] 2.1 Extract the reaction logic (`isReaction`, the rate limits, pack metadata cleaning and listeners) out of `OnlineController` into a shared `ReactionHub` used by the quiz controller (host clock sync stays in each controller to keep the quiz untouched); verify the existing `online.test.ts` reaction, voice-line and pack tests still pass unchanged
+- [x] 2.2 Extract `ReactionBar` (the emojis, the 🎙️ toggle, `VoicePanel` and newest-reaction playback) and `ReactionBubble` into shared components and use them in the quiz screens; verify the quiz browser check at 360×640 still shows the bar, the panel and bubbles, with no overflow
 
 ## 3. Online Hand rooms
 
