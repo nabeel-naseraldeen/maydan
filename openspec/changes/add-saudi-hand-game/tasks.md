@@ -2,16 +2,16 @@
 
 ## 1. Rules engine (`src/hand/`)
 
-- [ ] 1.1 Cards and shuffle: 106 cards with ids 0–105, point values (ace 11 or 1 in A‑2‑3, K/Q/J 10, joker by stand‑in), shuffle with an injectable RNG, and the `HAND_RULES` constants; verify unit tests for deck composition (2×52 + 2 jokers) and value rules
-- [ ] 1.2 Meld validation: sets (3–4, distinct suits), runs (3+, one suit, ace low/high, no wrap), at most one joker and at least two naturals, with joker assignment stored in the meld; verify unit tests covering every scenario in the `hand-game` spec "Valid melds" and "Jokers"
-- [ ] 1.3 Lay-off and joker swap: extend sets and runs at either end and replace a joker with its natural card; verify unit tests for adding to the opponent's run, a lay-off past a joker, and an invalid lay-off rejected
-- [ ] 1.4 Reducer for deal, turns and the `endTurn` check:
+- [x] 1.1 Cards and shuffle: 106 cards with ids 0–105, point values (ace 11 or 1 in A‑2‑3, K/Q/J 10, joker by stand‑in), shuffle with an injectable RNG, and the `HAND_RULES` constants; verify unit tests for deck composition (2×52 + 2 jokers) and value rules
+- [x] 1.2 Meld validation: sets (3–4, distinct suits), runs (3+, one suit, ace low/high, no wrap), at most one joker and at least two naturals, with joker assignment stored in the meld; verify unit tests covering every scenario in the `hand-game` spec "Valid melds" and "Jokers"
+- [x] 1.3 Lay-off and joker swap: extend sets and runs at either end and replace a joker with its natural card; verify unit tests for adding to the opponent's run, a lay-off past a joker, and an invalid lay-off rejected
+- [x] 1.4 Reducer for deal, turns and the `endTurn` check:
   - the 14/15 deal, the starting player and alternation;
   - draw from the stock or the discard, and `undoTake`;
   - the atomic `endTurn` check: the 51‑point opening, the taken discard used, a swapped joker used, and the discard required unless the hand is empty;
   - verify unit tests for each scenario in "Deck and deal", "Turn order", "Taking the discard" and "Opening with 51 points"
-- [ ] 1.5 Round end, «هاند», empty-stock reshuffle, scoring and match end: −30/−60, leftovers with ace 11 and joker 15, 100 for never opening, doubled on «هاند», 5 rounds, draw on equal totals, and rematch; verify unit tests for each scenario in "Winning a round", "Going out with «هاند»", "Empty stock", "Round scoring", "Match length and winner" and "Rematch"
-- [ ] 1.6 Per-seat view `viewFor(state, seat)`; verify a test that serialises the guest view and finds none of the host's card ids or the stock order in it
+- [x] 1.5 Round end, «هاند», empty-stock reshuffle, scoring and match end: −30/−60, leftovers with ace 11 and joker 15, 100 for never opening, doubled on «هاند», 5 rounds, draw on equal totals, and rematch; verify unit tests for each scenario in "Winning a round", "Going out with «هاند»", "Empty stock", "Round scoring", "Match length and winner" and "Rematch"
+- [x] 1.6 Per-seat view `viewFor(state, seat)`; verify a test that serialises the guest view and finds none of the host's card ids or the stock order in it
 
 ## 2. Shared reactions
 
