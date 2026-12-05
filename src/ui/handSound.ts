@@ -27,7 +27,7 @@ export function handSoundEvents(prev: HandView | null, next: HandView): SoundKin
       if (next.phase === 'ended') out.push('end');
       break;
     case 'deal':
-      out.push('cardDraw');
+      out.push('cardShuffle');
       if (next.turn === me) out.push('turn');
       break;
   }

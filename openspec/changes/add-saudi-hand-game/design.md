@@ -28,8 +28,9 @@
 
 **Non-Goals:**
 - Protection against a cheating host. The host's device runs the match and sees all cards, so this release trusts friends. Server-side dealing is a later step.
-- Local pass-and-play, 3–4 players, teams, a computer opponent, and player-chosen rule variants.
+- Local pass-and-play, 3–4 players, teams, and player-chosen rule variants.
 - Drag-and-drop between the hand and the table. Tapping is enough for this release, though reordering cards inside the hand is supported.
+- A strong computer player. The bot is a fair casual opponent, not an expert.
 
 ## Decisions
 
@@ -116,6 +117,21 @@
 
 ### 10. Rule constants in one place
 `HAND_RULES = { rounds: 5, openPoints: 51, win: -30, handWin: -60, neverOpened: 100, jokerLeft: 15, aceLeft: 11, maxJokersPerMeld: 1, turnMs: 60000 }`. The engine and the spec tests read from it, so a confirmed variant changes one object plus the matching spec lines.
+
+### 11. Computer opponent on the device
+- `src/hand/bot.ts` is pure and tested: it finds the best disjoint melds (sets and runs, one joker each) by a bounded search, takes the discard only when it can use it this turn (and open with it if not yet opened), opens only with 51 or more, lays off greedily once opened, and discards the card least likely to make a meld (never a joker).
+- `useBotHand` runs the same `HandHostEngine` locally with seat 1 as the bot. The bot "thinks" for about a second per step so its moves can be followed. It never needs the network, so the match works offline. If the rules ever refuse its plan, it falls back to a plain discard so a match cannot stall.
+- Self-play tests run whole matches bot against bot with no refused move.
+
+### 12. Card motion and table layout
+- Every card on screen carries `data-card`. After each render a FLIP hook glides cards that moved (hand → table, hand → discard, table → hand) and flies new cards in from where they came from: the stock or discard for the player's draws, the opponent's fanned hand for their discards and melds. A new round deals card by card. It uses the Web Animations API, about 380 ms with a slight tilt, and is skipped with reduced motion.
+- Cards still moving are not re-measured, so the turn clock's re-renders cannot restart an animation.
+- One main button follows the turn («سحب», then «نزّل» with 3+ cards selected, «ارمِ» with one, «أنهِ الجولة» with none left). The stock and discard piles can also be tapped, and tapping a meld with cards selected lays them off.
+- Card sounds are short recordings made for Maydan (ElevenLabs sound effects), with the synthesized sounds kept as a fallback until they load.
+
+### 13. Picture reactions
+- Pictures are Microsoft Fluent Emoji (MIT), rendered to small WebP files in `public/emotes/` and precached for offline use. A missing picture falls back to the text emoji.
+- The panel has tabs for the imported pack, Maydan's voice lines and silent faces; the Hand table shows a single round button instead of the emoji row. New silent faces are accepted as reactions; older app versions simply ignore them.
 
 ## Risks / Trade-offs
 

@@ -24,6 +24,7 @@ import { useProgress } from './useProgress';
 import { SettingsScreen } from './screens/Settings';
 import { HandTable } from './screens/hand/HandTable';
 import { useHandGame } from '../session/useHand';
+import { useBotHand } from '../session/useBotHand';
 import { newLobby, viewFor } from '../hand';
 import { loadSettings, saveSettings, type Settings } from './settings';
 import {
@@ -41,7 +42,8 @@ type Screen =
   | { name: 'badges' }
   | { name: 'local'; names: [string, string]; config: GameConfig }
   | { name: 'join'; error?: string }
-  | { name: 'online'; room: RoomEntry };
+  | { name: 'online'; room: RoomEntry }
+  | { name: 'bot' };
 
 const backend: RoomBackend | null = getBackend();
 
@@ -138,6 +140,12 @@ function HandMatch({
   if (g.view.phase === 'lobby' && !g.snap.lost)
     return <Lobby code={g.snap.code} onLeave={onLeave} />;
   return <HandTable g={g} code={g.snap.code} onLeave={onLeave} />;
+}
+
+function BotMatch({ name, onLeave }: { name: string; onLeave: () => void }) {
+  const g = useBotHand(name, t.handBotName);
+  if (!g.view || g.view.phase === 'lobby') return <div class="screen center">{t.connecting}</div>;
+  return <HandTable g={g} code={g.snap.code} onLeave={onLeave} bot />;
 }
 
 function OnlineGame({
@@ -311,6 +319,9 @@ export function App() {
         />
       );
       break;
+    case 'bot':
+      body = <BotMatch name={playerName} onLeave={home} />;
+      break;
     case 'online':
       body = isHandRoom(screen.room.state) ? (
         <HandMatch room={screen.room} name={playerName} onLeave={leaveOnline} />
@@ -348,6 +359,7 @@ export function App() {
             setScreen(blocked ? { name: 'home', notice: blocked } : { name: 'join' });
           }}
           onLocal={() => setScreen({ name: 'setup', online: false })}
+          onBot={() => setScreen({ name: 'bot' })}
           onSettings={() => setScreen({ name: 'settings' })}
           onBadges={() => setScreen({ name: 'badges' })}
         />

@@ -45,17 +45,28 @@ export function Card({
     <>
       <span class="pc-rank">{RANK_LABEL[rankOf(id)]}</span>
       <span class="pc-suit">{SUIT_SYMBOL[suit!]}</span>
+      {!small && (
+        <span class="pc-pip" aria-hidden="true">
+          {SUIT_SYMBOL[suit!]}
+        </span>
+      )}
     </>
   );
   if (!onClick) {
     return (
-      <span class={cls} role="img" aria-label={label}>
+      <span class={cls} role="img" aria-label={label} data-card={id}>
         {face}
       </span>
     );
   }
   return (
-    <button class={cls} onClick={onClick} aria-pressed={!!selected} aria-label={label}>
+    <button
+      class={cls}
+      onClick={onClick}
+      aria-pressed={!!selected}
+      aria-label={label}
+      data-card={id}
+    >
       {face}
     </button>
   );

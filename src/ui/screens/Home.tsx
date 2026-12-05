@@ -11,6 +11,7 @@ export interface HomeProps {
   onCreate: () => void;
   onJoin: () => void;
   onLocal: () => void;
+  onBot: () => void;
   onSettings: () => void;
   onBadges: () => void;
   notice?: string;
@@ -101,13 +102,15 @@ export function Home(p: HomeProps) {
         <button class="btn" disabled={!p.canPlay && p.game === 'quiz'} onClick={p.onJoin}>
           {t.joinRoom}
         </button>
-        <button
-          class="btn secondary"
-          disabled={!p.canPlay || p.game === 'hand'}
-          onClick={p.onLocal}
-        >
-          {t.localPlay}
-        </button>
+        {p.game === 'hand' ? (
+          <button class="btn secondary" onClick={p.onBot}>
+            🤖 {t.handVsBot}
+          </button>
+        ) : (
+          <button class="btn secondary" disabled={!p.canPlay} onClick={p.onLocal}>
+            {t.localPlay}
+          </button>
+        )}
         <button class="btn secondary" onClick={p.onBadges}>
           🏅 {t.badges}
         </button>

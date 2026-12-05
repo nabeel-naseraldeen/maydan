@@ -50,6 +50,14 @@
 - [ ] 5.2 Lint, typecheck, all tests, the build and CI green; merge to `main`, confirm the Pages deploy, ask the owner to publish the new APK release, then verify the APK contents, version and signing certificate
 - [ ] 5.3 On-device check by the owner: a full 5-round match between two Android phones (the APK and/or the PWA), including a reconnect mid-round and voice reactions; record the result here
 
+## 6. Table redesign, card motion, computer opponent, picture reactions
+
+- [x] 6.1 Card sounds: draw, place and shuffle recordings in `public/sounds/cards/`, preloaded on the first tap, with the synthesized sounds as fallback; verify the unit test that a dealt round plays the shuffle and a browser check that the recordings play
+- [x] 6.2 Picture reactions: Fluent Emoji WebP files in `public/emotes/`, the picture panel (pack, «عبارات ميدان», «وجوه»), silent faces accepted as reactions, pictures precached; verify unit tests that every shown emoji has a picture and that faces are reactions, and a two-player check that a face and a pack clip reach the other device
+- [x] 6.3 Computer opponent: `src/hand/bot.ts` and `useBotHand`, the «العب ضد الكمبيوتر» home button, bot reactions and rematch; verify unit tests for planning, taking the discard, not opening below 51, and whole bot-vs-bot matches with no refused move
+- [x] 6.4 Green-felt table: avatars with the timer ring, fanned opponent cards, felt with centre piles, a two-row hand, the bottom bar with the sum and one main button, tap-to-draw/discard on the piles; verify browser checks at 360×640 and 390×844 with no page scroll or horizontal overflow
+- [x] 6.5 Card motion: FLIP glides, deal animation, reduced motion; verify a browser check that an opponent's discard glides from their hand to the pile without restarting
+
 ## Workflow follow-up
 
 - Archive the change after the owner confirms the on-device match.

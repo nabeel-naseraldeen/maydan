@@ -7,7 +7,9 @@ Maydan players come back for a match with friends, but a quiz runs out of fresh 
 ## What Changes
 
 - Add **Saudi Hand** as a second game, next to the quiz («تحدي المعرفة»). The home screen lets players pick the game before creating a room.
-- **2 players, online only** in this first step, using the same room codes, Supabase connection, rejoin and expiry rules as the quiz. Local pass-and-play, 3–4 players, teams and a computer opponent are out of scope.
+- **2 players online**, using the same room codes, Supabase connection, rejoin and expiry rules as the quiz, **or one player against the computer** on the device (works offline). Local pass-and-play, 3–4 players and teams are out of scope.
+- **A green-felt table with real card motion**: an original layout (opponent avatar with fanned card backs, a large felt table, stock and discard in the centre, the hand in two rows, a turn-timer ring), cards that glide between hand, table and piles, and recorded card sounds.
+- **Picture reactions**: the 🎙️ panel becomes a bottom sheet of pictures (Fluent Emoji, MIT) for the voice pack, Maydan's voice lines and silent faces, with no chat.
 - Rules (summarised; full detail in the spec):
   - two 52-card decks plus 2 jokers (106 cards);
   - 14 cards each, with the starting player getting 15;

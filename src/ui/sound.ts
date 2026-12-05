@@ -19,6 +19,8 @@ export type SoundKind =
   | 'cardDraw'
   | 'cardMeld'
   | 'cardDiscard'
+  | 'cardPlace'
+  | 'cardShuffle'
   | 'reject'
   | 'roundWin'
   | 'roundLose'
@@ -72,6 +74,7 @@ export function unlockAudio(): void {
   const ac = audio();
   if (!ac) return;
   loadReactionClips(ac);
+  for (const f of CARD_FILES) void voiceClip(ac, `cards/${f}`).then((b) => b && decoded.set(f, b));
   for (const l of VOICE_LINES) void voiceClip(ac, l.file);
 }
 
@@ -155,11 +158,45 @@ export function tone(
   osc.stop(ac.currentTime + start + dur + 0.05);
 }
 
+/** Recorded card sounds (public/sounds/cards). */
+const CARD_FILES = ['draw', 'place', 'shuffle'] as const;
+type CardFile = (typeof CARD_FILES)[number];
+const CARD_SOUND: Partial<Record<SoundKind, { file: CardFile; at: number[] }>> = {
+  cardDraw: { file: 'draw', at: [0] },
+  cardDiscard: { file: 'place', at: [0] },
+  cardPlace: { file: 'place', at: [0] },
+  cardMeld: { file: 'place', at: [0, 0.09, 0.18] },
+  cardShuffle: { file: 'shuffle', at: [0] },
+};
+
+/** Play a recorded card sound, or the synthesized stand-in until it has loaded. */
+function playCard(ac: AudioContext, kind: SoundKind): boolean {
+  const c = CARD_SOUND[kind];
+  if (!c) return false;
+  const buf = decoded.get(c.file);
+  if (!buf) {
+    void voiceClip(ac, `cards/${c.file}`).then((b) => b && decoded.set(c.file, b));
+    return false;
+  }
+  for (const t of c.at) {
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    src.playbackRate.value = 0.94 + Math.random() * 0.12; // no two cards sound the same
+    const g = ac.createGain();
+    g.gain.value = 0.8;
+    src.connect(g).connect(ac.destination);
+    src.start(ac.currentTime + t);
+  }
+  return true;
+}
+const decoded = new Map<CardFile, AudioBuffer>();
+
 /** Short synthesized effects: no audio files, so they work offline and in the APK.
  * For 'tick', `secondsLeft` raises the pitch as time runs out. */
 export function playSound(kind: SoundKind, secondsLeft = 5): void {
   const ac = audio();
   if (!ac) return;
+  if (playCard(ac, kind)) return;
   switch (kind) {
     case 'correct':
       tone(ac, 660, 0, 0.15, 'triangle');
@@ -208,7 +245,11 @@ export function playSound(kind: SoundKind, secondsLeft = 5): void {
       tone(ac, 700, 0.1, 0.12, 'triangle', 0.06);
       break;
     case 'cardDiscard':
+    case 'cardPlace':
       burst(ac, 0, 0.07, 'lowpass', 1400, 0.5);
+      break;
+    case 'cardShuffle':
+      for (let i = 0; i < 10; i++) burst(ac, i * 0.05, 0.05, 'bandpass', 2600, 0.25);
       break;
     case 'reject':
       tone(ac, 300, 0, 0.1, 'square', 0.06);
