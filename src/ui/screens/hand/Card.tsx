@@ -53,8 +53,8 @@ export function Card({
       />
       {as && (
         <span class={`pc-as ${isRed(as.suit) ? 'red' : ''}`}>
-          {RANK_LABEL[as.rank]}
-          {SUIT_SYMBOL[as.suit]}
+          <span>{RANK_LABEL[as.rank]}</span>
+          <span>{SUIT_SYMBOL[as.suit]}</span>
         </span>
       )}
     </>
@@ -62,11 +62,9 @@ export function Card({
     <>
       <span class="pc-rank">{RANK_LABEL[rankOf(id)]}</span>
       <span class="pc-suit">{SUIT_SYMBOL[suit!]}</span>
-      {!small && (
-        <span class="pc-pip" aria-hidden="true">
-          {SUIT_SYMBOL[suit!]}
-        </span>
-      )}
+      <span class="pc-pip" aria-hidden="true">
+        {SUIT_SYMBOL[suit!]}
+      </span>
     </>
   );
   if (!onClick) {

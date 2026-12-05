@@ -2053,7 +2053,7 @@ label.btn.disabled {
 }
 
 .meld .pcard + .pcard {
-  margin-left: -15px;
+  margin-left: -13px;
 }
 
 .meld-tag {
@@ -2317,10 +2317,40 @@ span.pcard {
   line-height: 1;
 }
 
-.pcard.small .pc-suit {
-  align-self: flex-end;
-  margin-top: auto;
+.pcard.small .pc-rank {
   font-size: calc(var(--cw, 46px) * 0.42);
+}
+
+.pcard.small .pc-pip {
+  right: 10%;
+  bottom: 6%;
+  font-size: calc(var(--cw, 46px) * 0.55);
+}
+
+/* small cards overlap on the table: rank and suit stay together in the visible corner */
+.pcard.small .pc-suit {
+  margin-top: 1px;
+  font-size: calc(var(--cw, 46px) * 0.4);
+}
+
+.pcard.small.joker .pc-jester {
+  position: absolute;
+  right: 1px;
+  bottom: 2px;
+  width: 78%;
+}
+
+.pcard.small .pc-as {
+  top: 2px;
+  bottom: auto;
+  left: 1px;
+  right: auto;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1px;
+  font-size: calc(var(--cw, 46px) * 0.36);
 }
 
 .pcard.red {
@@ -2844,4 +2874,9 @@ span.pcard {
   .splash {
     animation: splash-out 0.3s ease-in 0.6s forwards;
   }
+}
+
+/* only the top card of a meld shows its big suit; the others would peek out */
+.meld .pcard:not(:last-child) .pc-pip {
+  display: none;
 }
