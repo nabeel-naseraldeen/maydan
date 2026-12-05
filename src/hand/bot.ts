@@ -130,6 +130,31 @@ function layoffs(table: Meld[], hand: CardId[]): { meld: number; cards: CardId[]
   return out;
 }
 
+/**
+ * Can a player use this discard in the turn if they take it? Taking it is
+ * final (it must be laid this turn), so it is offered only when it fits:
+ * in a new meld (reaching the opening points if not yet opened), or, once
+ * opened, onto a meld on the table.
+ */
+export function canUseDiscard(
+  hand: CardId[],
+  top: CardId | null | undefined,
+  table: Meld[],
+  opened: boolean,
+): boolean {
+  if (top === null || top === undefined) return false;
+  const all = [...hand, top];
+  const withTop = candidateMelds(all).filter((c) => c.cards.includes(top));
+  if (opened) {
+    if (withTop.length) return true;
+    return table.some((m) => layOff(m, [top]) !== null);
+  }
+  return withTop.some((c) => {
+    const rest = all.filter((x) => !c.cards.includes(x));
+    return c.points + bestPlan(rest).points >= HAND_RULES.openPoints;
+  });
+}
+
 /** Should the bot take the top discard? Only when it can use it this turn. */
 export function botDraw(s: HandState, seat: Seat): HandIntent {
   const top = s.discard[s.discard.length - 1];

@@ -2,12 +2,12 @@ import { useContext, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Seat } from '../../../game';
 import {
   bestPlan,
+  canUseDiscard,
   emptyStage,
   HAND_RULES,
   isJoker,
   preview,
   rankOf,
-  stageIsEmpty,
   stageMeld,
   stageOnto,
   suitOf,
@@ -24,6 +24,7 @@ import { vibrate } from '../../haptics';
 import { playSound } from '../../sound';
 import { t } from '../../strings';
 import { HapticsContext, SoundContext, useDigits } from '../../view';
+import { useConfirmLeave } from '../ConfirmLeave';
 import { ReactionBar, ReactionBubble } from '../ReactionBar';
 import { Avatar, type TurnClock } from './Avatar';
 import { Card, CardBack, Points } from './Card';
@@ -116,6 +117,7 @@ export function HandTable({
   const [order, setOrder] = useState<CardId[]>(() => loadOrder(code));
   const [msg, setMsg] = useState<string | null>(null);
   const [sortMode, setSortMode] = useState<'suit' | 'rank'>('suit');
+  const leave = useConfirmLeave(onLeave);
 
   // a new turn or round starts clean
   useEffect(() => {
@@ -139,6 +141,9 @@ export function HandTable({
   const reject = g.snap.reject;
   useEffect(() => {
     if (!reject) return;
+    // a refused turn starts its plan again (nothing can be taken back once played)
+    setStage(emptyStage());
+    setSel([]);
     setMsg(t.handReasons[reject.reason]);
     if (soundOn) playSound('reject');
   }, [reject?.id]);
@@ -288,13 +293,6 @@ export function HandTable({
     if (typeof r === 'string') return fail(r);
     staged(r);
   };
-  const onUndo = () => {
-    setMsg(null);
-    if (!stageIsEmpty(stage)) {
-      setStage(emptyStage());
-      setSel([]);
-    } else if (v.taken !== null) g.send({ type: 'undoTake' });
-  };
   const onDiscard = () => {
     if (hand.length === 0) return g.send({ type: 'endTurn', ...toPlay(stage, null) });
     if (sel.length !== 1) return fail('must_discard');
@@ -306,7 +304,10 @@ export function HandTable({
   const onDiscardPile = () => {
     if (!myTurn) return;
     if (!v.drawn) {
-      if (v.discardTop !== null) g.send({ type: 'draw', from: 'discard' });
+      if (v.discardTop === null) return;
+      // taking the ground card is final: only when it can be laid this turn
+      if (!canUseDiscard(v.hand, v.discardTop, v.table, v.opened[me])) return fail('take_useless');
+      g.send({ type: 'draw', from: 'discard' });
     } else if (sel.length === 1) onDiscard();
   };
 
@@ -346,7 +347,7 @@ export function HandTable({
   return (
     <div class="screen game hand-screen" ref={root}>
       <div class="hand-top">
-        <button class="hand-icon-btn" onClick={onLeave} aria-label={t.leave}>
+        <button class="hand-icon-btn" onClick={leave.ask} aria-label={t.leave}>
           ✕
         </button>
         <div class="hand-score" aria-label={t.handTotal}>
@@ -525,11 +526,6 @@ export function HandTable({
             <span aria-hidden="true">⇅</span>
             <small>{sortMode === 'suit' ? t.handSortByRank : t.handSortBySuit}</small>
           </button>
-          {myTurn && (!stageIsEmpty(stage) || v.taken !== null) && (
-            <button class="hand-icon-btn" onClick={onUndo} aria-label={t.handUndo}>
-              ↶
-            </button>
-          )}
         </div>
         {primary && (
           <button class="btn hand-primary" disabled={primary.disabled} onClick={primary.run}>
@@ -541,6 +537,7 @@ export function HandTable({
       {results && (
         <HandResults view={v} onRematch={() => g.send({ type: 'rematch' })} onLeave={onLeave} />
       )}
+      {leave.dialog}
     </div>
   );
 }

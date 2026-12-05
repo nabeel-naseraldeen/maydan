@@ -31,6 +31,17 @@ body {
   background: var(--bg);
   color: #fff;
   -webkit-tap-highlight-color: transparent;
+  /* no copying in the app: no selection, no long-press menu */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* typing needs a caret (Safari will not focus an unselectable field) */
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 body {
@@ -1950,6 +1961,13 @@ label.btn.disabled {
   background: var(--p1);
 }
 
+.avatar-img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  margin-top: 8%;
+}
+
 .avatar-face .emote {
   width: 78%;
   height: 78%;
@@ -2539,4 +2557,18 @@ span.pcard {
   .hand-primary {
     min-height: 40px;
   }
+}
+
+/* asking before leaving a match */
+.confirm-leave {
+  z-index: 80;
+}
+
+.confirm-actions {
+  justify-content: center;
+  gap: 10px;
+}
+
+.confirm-actions .btn {
+  flex: 1;
 }

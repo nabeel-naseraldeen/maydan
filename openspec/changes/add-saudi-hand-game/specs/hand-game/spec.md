@@ -32,7 +32,7 @@ Players SHALL take turns. On each turn the player SHALL first draw one card (fro
 - **THEN** no draw is offered and the player only melds (if able) and discards
 
 ### Requirement: Taking the discard
-A player who takes the top card of the discard pile SHALL use that card in a meld or lay-off during the same turn. A player who has not opened MAY take it only if they open in that turn using it. If the player cannot complete such a play, the take SHALL be undone and the player SHALL draw from the stock instead.
+A player who takes the top card of the discard pile SHALL use that card in a meld or lay-off during the same turn. A player who has not opened MAY take it only if they open in that turn using it. The player's app SHALL offer the take only when such a play exists. If the turn runs out first, the take SHALL be undone and the player SHALL draw from the stock instead.
 
 #### Scenario: Discard taken but not used
 - **WHEN** player A takes the discard and tries to end the turn without using it

@@ -4,7 +4,9 @@ import { App } from './ui/App';
 import { initPwa } from './pwa';
 import { unlockAudio } from './ui/sound';
 import { initVoicePack } from './session/voicePackStore';
+import { blockClipboard } from './noCopy';
 
+blockClipboard();
 render(<App />, document.getElementById('app')!);
 initPwa();
 void initVoicePack();

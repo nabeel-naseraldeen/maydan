@@ -24,7 +24,7 @@ Each card SHALL show its rank and suit symbol with enough contrast to read at ar
 - **THEN** it is visibly different from every natural card
 
 ### Requirement: Selecting and playing cards
-The player SHALL select cards by tapping them, and selected cards SHALL be raised. One main button labelled in Arabic SHALL follow the turn: «سحب» (draw) before drawing, «نزّل» (meld) with three or more cards selected, «ارمِ» (discard) with one, and «أنهِ الجولة» when no cards are left. The player SHALL also be able to tap the stock to draw, tap the discard to take it (before drawing) or to discard the one selected card (after drawing), tap a meld to lay the selection off on it, double-tap a card to discard it after drawing, and undo the current turn's unconfirmed plays.
+The player SHALL select cards by tapping them, and selected cards SHALL be raised. One main button labelled in Arabic SHALL follow the turn: «سحب» (draw) before drawing, «نزّل» (meld) with three or more cards selected, «ارمِ» (discard) with one, and «أنهِ الجولة» when no cards are left. The player SHALL also be able to tap the stock to draw, tap the discard to take it (before drawing) or to discard the one selected card (after drawing), tap a meld to lay the selection off on it, double-tap a card to discard it after drawing. There SHALL be no undo button: once taken or played, a card stays. Tapping the discard SHALL take it only when the player can use it this turn; otherwise an Arabic message SHALL tell them to draw from the stock. Leaving a match SHALL ask for confirmation first. Text in the app SHALL NOT be selectable, and copy, cut, paste and the long-press menu SHALL be blocked everywhere, input fields included.
 
 #### Scenario: Not the player's turn
 - **WHEN** it is the opponent's turn
@@ -66,7 +66,7 @@ Cards SHALL move smoothly between the hand, the table and the piles: a drawn car
 - **THEN** the card glides from the opponent's hand to the discard pile on the player's screen
 
 ### Requirement: Play against the computer
-When Hand is selected, the home screen SHALL offer «العب ضد الكمبيوتر». The match SHALL run entirely on the device, work without internet, use the same rules, timer, results and rematch as an online match, and show the computer as «ميدو» with a robot avatar.
+When Hand is selected, the home screen SHALL offer «العب ضد الكمبيوتر». The match SHALL run entirely on the device, work without internet, use the same rules, timer, results and rematch as an online match, and show the computer as «أبو ميدان» with its own picture.
 
 #### Scenario: Offline match
 - **WHEN** the device is offline and the player starts a match against the computer

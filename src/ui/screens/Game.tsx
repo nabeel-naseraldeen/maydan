@@ -15,8 +15,10 @@ import { Loadout } from './Loadout';
 import { Question } from './Question';
 import { Result } from './Result';
 import { Scores } from './Scores';
+import { useConfirmLeave } from './ConfirmLeave';
 
 export function Game({ view, onLeave }: { view: GameView; onLeave: () => void }) {
+  const leave = useConfirmLeave(onLeave);
   const { state } = view;
   const soundOn = useContext(SoundContext);
   const hapticsOn = useContext(HapticsContext);
@@ -52,7 +54,7 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
   return (
     <div class="screen game">
       <div class="row spread game-top">
-        <button class="btn secondary small" onClick={onLeave}>
+        <button class="btn secondary small" onClick={state.phase === 'ended' ? onLeave : leave.ask}>
           {view.mode === 'online' ? t.leave : t.home}
         </button>
         {view.online && (
@@ -82,6 +84,7 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
         {state.phase === 'board' && <Board view={view} />}
         {(state.phase === 'question' || state.phase === 'reveal') && <Question view={view} />}
         {state.phase === 'ended' && <Result view={view} onHome={onLeave} />}
+        {leave.dialog}
       </main>
     </div>
   );

@@ -102,12 +102,32 @@ function voiceClip(ac: AudioContext, file: string): Promise<AudioBuffer | null> 
   return p;
 }
 
-/** Play a voice line; one that is still loading plays if it arrives within 1.5 s. */
-function playVoice(ac: AudioContext, line: VoiceLine): void {
+/** Voices never overlap: each starts at least this long after the previous one. */
+export const VOICE_SPACING_MS = 2500;
+let voiceFreeAt = 0;
+
+/** When the next voice may start (ms from now), or -1 if the queue is already too long. */
+export function voiceSlot(now = Date.now()): number {
+  const start = Math.max(now, voiceFreeAt);
+  if (start - now > VOICE_SPACING_MS * 2) return -1;
+  voiceFreeAt = start + VOICE_SPACING_MS;
+  return start - now;
+}
+
+/** Play a voice clip in its slot; one still loading plays if it arrives within 1.5 s. */
+function playQueued(ac: AudioContext, clip: Promise<AudioBuffer | null>): void {
   const asked = Date.now();
-  void voiceClip(ac, line.file).then((buf) => {
-    if (buf && Date.now() - asked < 1500) playClip(ac, buf);
+  const wait = voiceSlot(asked);
+  if (wait < 0) return;
+  void clip.then((buf) => {
+    const late = Date.now() - asked;
+    if (!buf || late - wait > 1500) return;
+    setTimeout(() => playClip(ac, buf), Math.max(0, wait - late));
   });
+}
+
+function playVoice(ac: AudioContext, line: VoiceLine): void {
+  playQueued(ac, voiceClip(ac, line.file));
 }
 
 /** Recorded reaction clips (public/sounds), decoded once and kept in memory. */
@@ -402,10 +422,7 @@ export function playReaction(emoji: string, icon?: string): void {
     const p = ac && packBuffer(ac, emoji);
     if (!ac) return;
     if (!p) return playReaction(icon && reactionSound(icon) ? icon : '😮');
-    const asked = Date.now();
-    void p.then((buf) => {
-      if (buf && Date.now() - asked < 1500) playClip(ac, buf);
-    });
+    playQueued(ac, p);
     return;
   }
   const line = voiceLine(emoji);

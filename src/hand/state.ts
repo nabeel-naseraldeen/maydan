@@ -79,6 +79,7 @@ export type RejectReason =
   | 'not_opened'
   | 'opening_short'
   | 'take_unused'
+  | 'take_useless'
   | 'joker_unused'
   | 'must_discard'
   | 'no_discard_needed';
