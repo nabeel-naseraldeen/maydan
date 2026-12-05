@@ -58,6 +58,14 @@
 - [x] 6.4 Green-felt table: avatars with the timer ring, fanned opponent cards, felt with centre piles, a two-row hand, the bottom bar with the sum and one main button, tap-to-draw/discard on the piles; verify browser checks at 360×640 and 390×844 with no page scroll or horizontal overflow
 - [x] 6.5 Card motion: FLIP glides, deal animation, reduced motion; verify a browser check that an opponent's discard glides from their hand to the pile without restarting
 
+## 7. Owner feedback on the table
+
+- [x] 7.1 Smoother motion: cards fly as copies in a top layer (no clipping), motion runs only when cards move, and the turn ring is a single CSS animation instead of re-rendering the table; verify frame times stay near 16 ms while the computer plays
+- [x] 7.2 Drag a card anywhere in the hand to reorder it (the ◀ ▶ buttons are gone); double-tap a card to discard it; verify browser checks for both
+- [x] 7.3 Each player's melds on their own side of the felt, the piles in the middle; verify a screenshot with the computer's melds on its side
+- [x] 7.4 A voice-pack reaction shows its picture and label, never its key; verify a browser check against the computer
+- [x] 7.5 Home page as a games hub: game tiles for «تحدي المعرفة» and «هاند سعودي», the actions for the chosen game, and a general tagline
+
 ## Workflow follow-up
 
 - Archive the change after the owner confirms the on-device match.

@@ -1,6 +1,8 @@
 import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 import { REACTIONS } from '../../session/reactions';
 import { voiceLine } from '../../session/voiceLines';
+import { parsePackKey } from '../../session/voicePack';
+import { packClip } from '../../session/voicePackStore';
 import { playReaction } from '../sound';
 import { t } from '../strings';
 import { SoundContext, type ShownReaction } from '../view';
@@ -88,12 +90,22 @@ export function ReactionBar({
 /** A player's current reaction: an emoji, or a voice line / pack clip with its text. */
 export function ReactionBubble({ reaction }: { reaction: ShownReaction }) {
   const line = voiceLine(reaction.emoji);
-  const icon = line?.emoji ?? reaction.icon;
-  const text = line?.text ?? reaction.label;
+  const pack = parsePackKey(reaction.emoji);
+  // a pack clip carries its emoji and label; look them up if they are missing
+  const clip = pack && !reaction.label ? packClip(reaction.emoji) : null;
+  const icon = line?.emoji ?? reaction.icon ?? clip?.emoji ?? (pack ? '🎙️' : undefined);
+  const text = line?.text ?? reaction.label ?? clip?.label;
+  if (pack || line || text) {
+    return (
+      <span class="reaction-bubble voice" aria-live="polite">
+        <Emote emoji={icon ?? reaction.emoji} size={34} />
+        {text && <span class="voice-text">{text}</span>}
+      </span>
+    );
+  }
   return (
-    <span class={`reaction-bubble ${text ? 'voice' : ''}`} aria-live="polite">
-      <Emote emoji={(text ? icon : reaction.emoji) ?? reaction.emoji} size={text ? 34 : 40} />
-      {text && <span class="voice-text">{text}</span>}
+    <span class="reaction-bubble" aria-live="polite">
+      <Emote emoji={reaction.emoji} size={40} />
     </span>
   );
 }

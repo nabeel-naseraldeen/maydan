@@ -3,6 +3,9 @@ import type { Seat } from '../game';
 import { botDraw, botTurn, newLobby, viewFor, type HandIntent, type HandState } from '../hand';
 import type { ShownReaction } from '../ui/view';
 import { HandHostEngine } from './handHost';
+import { isReaction } from './reactions';
+import { parsePackKey } from './voicePack';
+import { packClip } from './voicePackStore';
 import type { HandSnapshot } from './handOnline';
 import type { HandGameView } from './useHand';
 
@@ -46,10 +49,12 @@ export function useBotHand(name: string, botName: string): HandGameView {
   const later = (fn: () => void, ms: number) => timers.current.push(setTimeout(fn, ms));
 
   const show = (seat: Seat, emoji: string) => {
+    if (!isReaction(emoji)) return;
+    const clip = parsePackKey(emoji) ? packClip(emoji) : null;
     const id = ++reactId.current;
     setShown((cur) => {
       const next = [...cur] as typeof cur;
-      next[seat] = { emoji, id };
+      next[seat] = clip ? { emoji, id, icon: clip.emoji, label: clip.label } : { emoji, id };
       return next;
     });
     later(

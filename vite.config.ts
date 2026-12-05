@@ -28,7 +28,7 @@ export default defineConfig({
         id: base,
         name: 'ميدان',
         short_name: 'ميدان',
-        description: 'لعبة أسئلة عربية لشخصين',
+        description: 'ألعاب عربية لشخصين: تحدي المعرفة وهاند سعودي',
         lang: 'ar',
         dir: 'rtl',
         start_url: base,

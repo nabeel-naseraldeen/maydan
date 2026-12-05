@@ -1,7 +1,7 @@
 /** All user-facing text. Arabic only (room codes and URLs excepted). */
 export const t = {
   appName: 'ميدان',
-  tagline: 'تحدَّ صديقك في أسئلة الثقافة العامة',
+  tagline: 'ألعاب عربية تتحدّى فيها أصحابك',
   createRoom: 'إنشاء غرفة',
   joinRoom: 'الانضمام إلى غرفة',
   localPlay: 'اللعب على جهاز واحد',
@@ -166,6 +166,7 @@ export const t = {
   // Saudi Hand
   chooseGame: 'اختر اللعبة',
   quizGame: 'تحدي المعرفة',
+  quizGameSub: 'أسئلة ثقافة عامة لشخصين',
   handGame: 'هاند سعودي',
   handOnlineOnly: 'لاعبان عبر الإنترنت، أو ضد الكمبيوتر',
   handVsBot: 'العب ضد الكمبيوتر',
@@ -178,6 +179,8 @@ export const t = {
   handFinish: 'أنهِ الجولة',
   handUndo: 'تراجع',
   handSum: 'النزول',
+  handTheirMelds: (name: string) => `مجموعات ${name}`,
+  handMyMelds: 'مجموعاتك',
   handHintDraw: 'اسحب من الكومة، أو خذ ورقة الأرض',
   handHintPlay: 'نزّل ٣ أوراق أو أكثر، أو اضغط مجموعة لتركّب عليها، ثم ارمِ ورقة',
   handSortSuit: 'رتّب حسب النوع',

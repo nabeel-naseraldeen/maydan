@@ -600,6 +600,66 @@ input {
   box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
 }
 
+/* Home: games hub */
+.home-label {
+  font-weight: 700;
+  text-align: start;
+}
+
+.game-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.game-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 132px;
+  padding: 12px 8px;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: linear-gradient(180deg, #23406b, var(--bg-2));
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    border-color 0.12s;
+}
+
+.game-tile.hand {
+  background: linear-gradient(180deg, #1d6b48, #0e4f33);
+}
+
+.game-tile b {
+  font-size: 17px;
+}
+
+.game-tile small {
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgb(255 255 255 / 75%);
+}
+
+.game-tile[aria-pressed='true'] {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgb(232 182 76 / 30%);
+  transform: translateY(-2px);
+}
+
+.game-tile:active {
+  transform: scale(0.97);
+}
+
+.home-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
 /* Feedback animations */
 @keyframes pop-in {
   from {
@@ -1817,13 +1877,12 @@ label.btn.disabled {
 
 .avatar {
   --size: 58px;
-  --ring: 0deg;
   position: relative;
   display: grid;
   place-items: center;
   width: var(--size);
   height: var(--size);
-  padding: 3px;
+  padding: 4px;
   border-radius: 50%;
   background: var(--line);
 }
@@ -1832,12 +1891,46 @@ label.btn.disabled {
   --size: 46px;
 }
 
-.avatar.on-turn {
-  background: conic-gradient(var(--gold) var(--ring), rgb(255 255 255 / 12%) 0);
+.avatar-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
 }
 
-.avatar.on-turn.low {
-  background: conic-gradient(var(--bad) var(--ring), rgb(255 255 255 / 12%) 0);
+.avatar-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.ring-track {
+  stroke: rgb(255 255 255 / 15%);
+}
+
+.ring-run {
+  stroke: var(--gold);
+  stroke-dasharray: 100;
+  stroke-linecap: round;
+  animation-name: ring-run;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes ring-run {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  80% {
+    stroke: var(--gold);
+  }
+
+  to {
+    stroke-dashoffset: 100;
+    stroke: var(--bad);
+  }
 }
 
 .avatar-face {
@@ -1879,7 +1972,7 @@ label.btn.disabled {
 }
 
 .felt-melds {
-  flex: 1;
+  flex: 1 1 0;
   min-height: 0;
   overflow-y: auto;
   display: flex;
@@ -1888,6 +1981,16 @@ label.btn.disabled {
   justify-content: center;
   gap: 8px 6px;
   padding: 12px 10px 4px;
+}
+
+.felt-melds.opp {
+  align-content: flex-start;
+  border-bottom: 1px dashed rgb(255 255 255 / 12%);
+}
+
+.felt-melds.mine {
+  align-content: flex-end;
+  border-top: 1px dashed rgb(255 255 255 / 12%);
 }
 
 .felt-empty {
@@ -1953,7 +2056,7 @@ label.btn.disabled {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  padding: 6px 0 12px;
+  padding: 8px 0;
 }
 
 .pile {
@@ -2043,6 +2146,19 @@ label.btn.disabled {
 
 .hand-row .pcard {
   width: var(--cw);
+}
+
+.hand-cards {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pcard.dragging {
+  transition: none;
+  z-index: 20;
+  box-shadow: 0 10px 18px rgb(0 0 0 / 45%);
+  cursor: grabbing;
 }
 
 .hand-bar {
@@ -2160,7 +2276,6 @@ label.btn.disabled {
   box-shadow: -2px 2px 4px rgb(0 0 0 / 30%);
   transition: transform 0.15s ease-out;
   cursor: pointer;
-  will-change: transform;
 }
 
 span.pcard {

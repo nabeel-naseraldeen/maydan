@@ -1,9 +1,54 @@
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 
-/** A card still gliding: its box includes the animation, so it must not be re-measured. */
-const moving = (el: HTMLElement) =>
-  typeof el.getAnimations === 'function' &&
-  el.getAnimations().some((a) => a.playState === 'running' || a.pending);
+/** A card whose copy is still flying: keep the place it is heading to. */
+const moving = (el: HTMLElement) => el.style.visibility === 'hidden';
+
+/**
+ * Animate a copy of the card in a fixed layer above everything, so scrolling
+ * areas cannot clip it; the real card stays hidden until the copy lands.
+ */
+function fly(
+  root: HTMLElement,
+  card: HTMLElement,
+  to: DOMRect,
+  dx: number,
+  dy: number,
+  scale: number,
+  tilt: number,
+  delay: number,
+) {
+  const ghost = card.cloneNode(true) as HTMLElement;
+  ghost.classList.remove('selected');
+  ghost.removeAttribute('data-card');
+  ghost.setAttribute('aria-hidden', 'true');
+  const cw = getComputedStyle(card).getPropertyValue('--cw');
+  Object.assign(ghost.style, {
+    position: 'fixed',
+    left: `${to.left}px`,
+    top: `${to.top}px`,
+    width: `${to.width}px`,
+    height: `${to.height}px`,
+    margin: '0',
+    zIndex: '60',
+    pointerEvents: 'none',
+  });
+  if (cw) ghost.style.setProperty('--cw', cw);
+  root.appendChild(ghost);
+  card.style.visibility = 'hidden';
+  const anim = ghost.animate(
+    [
+      { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale}) rotate(${tilt}deg)` },
+      { transform: 'translate3d(0, 0, 0)' },
+    ],
+    { duration: 340, delay, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' },
+  );
+  const done = () => {
+    ghost.remove();
+    card.style.visibility = '';
+  };
+  anim.onfinish = done;
+  anim.oncancel = done;
+}
 
 /**
  * Card motion by FLIP: every card on screen carries `data-card="<id>"`.
@@ -16,7 +61,9 @@ export function useCardMotion(
   root: { current: HTMLElement | null },
   /** Where a new card comes from (a selector), or null to just appear; `first` on the first render. */
   origin: (id: number, first: boolean) => string | null,
-): void {
+  /** Re-run only when the cards' places may have changed (not on every render). */
+  deps: unknown[],
+): { remember: (id: number, rect: DOMRect) => void } {
   const rects = useRef(new Map<number, DOMRect>());
   // scrolling the table moves cards without a move: re-measure so they do not glide
   useEffect(() => {
@@ -69,21 +116,9 @@ export function useCardMotion(
       const scale = from.width && now.width ? from.width / now.width : 1;
       // a small tilt that settles, like a card sliding across felt
       const tilt = Math.max(-14, Math.min(14, dx / 25));
-      card.animate(
-        [
-          {
-            transform: `translate(${dx}px, ${dy}px) scale(${scale}) rotate(${tilt}deg)`,
-            zIndex: 50,
-          },
-          {
-            transform: `translate(${dx * 0.15}px, ${dy * 0.15 - 6}px) rotate(${-tilt / 4}deg)`,
-            offset: 0.8,
-          },
-          { transform: 'none' },
-        ],
-        { duration: 380, delay, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' },
-      );
+      fly(el, card, now, dx, dy, scale, tilt, delay);
     });
     rects.current = next;
-  });
+  }, deps);
+  return { remember: (id, rect) => rects.current.set(id, rect) };
 }
