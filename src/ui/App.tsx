@@ -1,3 +1,4 @@
+import { useFitScreen } from './fit';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { bank } from '../content/shipped';
 import { createGame, type GameConfig } from '../game';
@@ -172,6 +173,7 @@ const JOIN_ERRORS = { not_found: t.roomNotFound, full: t.roomFull, expired: t.ro
 export function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
+  useFitScreen();
   const online = useOnline();
   // the shortest match needs 4 categories
   const canPlay = categoriesFor(bank, 3).length >= 4;
