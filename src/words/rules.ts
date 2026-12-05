@@ -19,21 +19,25 @@ export const WORDS_CATEGORIES = ['person', 'animal', 'plant', 'thing', 'country'
 export type CatId = (typeof WORDS_CATEGORIES)[number];
 export const DEFAULT_CATEGORIES: CatId[] = ['person', 'animal', 'plant', 'thing', 'country'];
 
-/** Letters a round can use; ث ذ ض ظ are left out (too few words in some categories). */
+/** Letters a round can use: the whole Arabic alphabet. */
 export const WORDS_LETTERS = [
   'ا',
   'ب',
   'ت',
+  'ث',
   'ج',
   'ح',
   'خ',
   'د',
+  'ذ',
   'ر',
   'ز',
   'س',
   'ش',
   'ص',
+  'ض',
   'ط',
+  'ظ',
   'ع',
   'غ',
   'ف',
