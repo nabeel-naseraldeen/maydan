@@ -5,7 +5,7 @@ import type { Answers, WordsIntent, WordsState } from './state';
 
 /** How often the computer cannot think of a word for a category. */
 export const BOT_MISS_RATE = 0.15;
-/** How often it accepts the other player's unknown word. */
+/** How often it accepts the other player's unknown word (known words it accepts, a wrong letter it rejects). */
 export const BOT_ACCEPT_RATE = 0.8;
 
 export interface WordsBotPlan {

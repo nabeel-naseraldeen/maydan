@@ -3593,7 +3593,7 @@ span.pcard {
 .w-review-head,
 .w-review-row {
   display: grid;
-  grid-template-columns: 74px 1fr 1fr;
+  grid-template-columns: 66px minmax(0, 0.8fr) minmax(0, 1.3fr);
   align-items: center;
   gap: 6px;
 }
@@ -3639,8 +3639,8 @@ span.pcard {
 }
 
 .w-judge button {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 10px;
   border: none;
   color: #fff;
@@ -3649,12 +3649,41 @@ span.pcard {
   cursor: pointer;
 }
 
-.w-yes {
-  background: #2f9e62;
+.w-judge button {
+  background: rgb(255 255 255 / 12%);
+  color: rgb(255 255 255 / 55%);
 }
 
-.w-no {
+.w-yes.on {
+  background: #2f9e62;
+  color: #fff;
+}
+
+.w-no.on {
   background: #d24a3a;
+  color: #fff;
+}
+
+.w-judge button:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+/* the app's own check, small: for verification only */
+.w-app .w-mark {
+  width: 16px;
+  height: 16px;
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.w-mark.human {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.w-human {
+  font-size: 11px;
+  margin-inline-start: 2px;
 }
 
 .w-result-letter {

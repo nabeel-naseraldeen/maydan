@@ -34,3 +34,21 @@ export function AnswerMark({ check, judged }: { check?: Check; judged?: Judgemen
     </span>
   );
 }
+
+/**
+ * The mark after an answer in the review: the player's ✓/✗ where they marked
+ * it (ringed, since a person decided), else the app's own check.
+ */
+export function ReviewMark({ check, judged }: { check?: Check; judged?: Judgement }) {
+  if (!check || check === 'empty') return null;
+  if (judged === 'yes' || judged === 'no')
+    return (
+      <span
+        class={`w-mark human ${judged === 'yes' ? 'ok' : 'bad'}`}
+        aria-label={judged === 'yes' ? t.wAccepted : t.wFinal.rejected}
+      >
+        {judged === 'yes' ? '✓' : '✗'}
+      </span>
+    );
+  return <AnswerMark check={check} judged={judged} />;
+}

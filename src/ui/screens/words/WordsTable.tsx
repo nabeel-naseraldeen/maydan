@@ -3,6 +3,7 @@ import type { Seat } from '../../../game';
 import {
   checkAnswer,
   readyToStop,
+  suggested,
   showLetter,
   WORDS_RULES,
   type Answers,
@@ -20,7 +21,7 @@ import { useConfirmLeave } from '../ConfirmLeave';
 import { ReactionBar, ReactionBubble } from '../ReactionBar';
 import { Avatar, type TurnClock } from '../table/Avatar';
 import { MySeat, RoomBanners, TableTop } from '../table/TableChrome';
-import { AnswerMark } from './marks';
+import { AnswerMark, ReviewMark } from './marks';
 import { WordsResults } from './WordsResults';
 
 /** Seconds left on the host's clock, updated four times a second. */
@@ -125,16 +126,14 @@ export function WordsTable({
       }
     : null;
   const results = v.phase === 'roundEnd' || v.phase === 'ended';
-  const theirAsks = v.cats.filter((c) => v.checks[opp][c] === 'ask' && !v.judged[opp][c]);
-  const myAsks = v.cats.filter((c) => v.checks[me][c] === 'ask' && !v.judged[me][c]);
 
   let status: string | null = null;
   if (writing && v.stopBy !== null)
     status = v.stopBy === me ? t.wYouStopped : `${t.wStopped(v.names[opp])} ${t.wHurry}`;
   else if (reviewing)
-    status = theirAsks.length
+    status = !v.done[me]
       ? t.wReviewHint(v.names[opp])
-      : myAsks.length
+      : !v.done[opp]
         ? t.wReviewWait(v.names[opp])
         : null;
 
@@ -238,38 +237,52 @@ export function WordsTable({
             <b>{v.names[opp]}</b>
           </div>
           {v.cats.map((c) => {
-            const ask = v.checks[opp][c] === 'ask' && !v.judged[opp][c];
+            const check = v.checks[opp][c];
+            // pressed: the player's own mark, else what the app suggests; a new word starts unmarked
+            const j = v.judged[opp][c];
+            const shown = !!check && check !== 'empty';
+            const pick = j === 'no' ? false : j ? true : check === 'ask' ? null : suggested(check);
+            const open = shown && !v.done[me];
+            const mark = (ok: boolean) =>
+              open && pick !== ok && g.send({ type: 'judge', cat: c, ok });
             return (
-              <div key={c} class={`w-review-row ${ask ? 'asking' : ''}`}>
+              <div key={c} class={`w-review-row ${check === 'ask' && !j ? 'asking' : ''}`}>
                 <span class="w-cat">
                   <span aria-hidden="true">{t.wCatIcons[c]}</span>
                   {t.wCats[c]}
                 </span>
                 <span class="w-ans">
                   <span>{v.answers[me][c] || t.wEmpty}</span>
-                  <AnswerMark check={v.checks[me][c]} judged={v.judged[me][c]} />
+                  <ReviewMark check={v.checks[me][c]} judged={v.judged[me][c]} />
                 </span>
                 <span class="w-ans">
                   <span>{v.answers[opp][c] || t.wEmpty}</span>
-                  {ask ? (
-                    <span class="w-judge">
-                      <button
-                        class="w-yes"
-                        aria-label={`${t.wAccept}: ${v.answers[opp][c]}`}
-                        onClick={() => g.send({ type: 'judge', cat: c, ok: true })}
-                      >
-                        ✓
-                      </button>
-                      <button
-                        class="w-no"
-                        aria-label={`${t.wReject}: ${v.answers[opp][c]}`}
-                        onClick={() => g.send({ type: 'judge', cat: c, ok: false })}
-                      >
-                        ✗
-                      </button>
-                    </span>
-                  ) : (
-                    <AnswerMark check={v.checks[opp][c]} judged={v.judged[opp][c]} />
+                  {shown && (
+                    <>
+                      <span class="w-app" title={t.wAppSays}>
+                        <AnswerMark check={check} />
+                      </span>
+                      <span class="w-judge">
+                        <button
+                          class={`w-yes ${pick === true ? 'on' : ''}`}
+                          aria-pressed={pick === true}
+                          disabled={!open}
+                          aria-label={`${t.wAccept}: ${v.answers[opp][c]}`}
+                          onClick={() => mark(true)}
+                        >
+                          ✓
+                        </button>
+                        <button
+                          class={`w-no ${pick === false ? 'on' : ''}`}
+                          aria-pressed={pick === false}
+                          disabled={!open}
+                          aria-label={`${t.wReject}: ${v.answers[opp][c]}`}
+                          onClick={() => mark(false)}
+                        >
+                          ✗
+                        </button>
+                      </span>
+                    </>
                   )}
                 </span>
               </div>
