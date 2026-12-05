@@ -149,4 +149,16 @@ describe('online Saudi Hand', () => {
     await flush();
     expect(seen).toEqual(['1v:yalla']);
   });
+
+  it('keeps Hand’s original message names on the wire', async () => {
+    const { bus, guest } = await pair();
+    const card = guest.snap.view!.hand[0];
+    guest.send({ type: 'endTurn', melds: [], layoffs: [], swaps: [], discard: card });
+    await flush();
+    const names = new Set(bus.log.map((m) => m.t));
+    expect(names.has('handHello')).toBe(true);
+    expect(names.has('handView')).toBe(true);
+    expect(names.has('handIntent') || names.has('handReject')).toBe(true);
+    expect([...names].some((n) => n.startsWith('u'))).toBe(false);
+  });
 });

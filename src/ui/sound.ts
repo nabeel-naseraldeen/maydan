@@ -25,7 +25,10 @@ export type SoundKind =
   | 'reject'
   | 'roundWin'
   | 'roundLose'
-  | 'handWin';
+  | 'handWin'
+  // U
+  | 'uHit'
+  | 'uCall';
 
 /** Streak length from which a streak is celebrated. */
 export const STREAK_MIN = 3;
@@ -65,6 +68,9 @@ export function audio(): AudioContext | null {
     window.AudioContext ??
     (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctor) return null;
+  // iPhone: play game sounds even with the silent switch on (Safari 17+)
+  const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+  if (session && session.type !== 'playback') session.type = 'playback';
   ctx ??= new Ctor();
   if (ctx.state === 'suspended') void ctx.resume();
   return ctx;
@@ -125,6 +131,19 @@ function playQueued(ac: AudioContext, clip: Promise<AudioBuffer | null>): void {
     if (!buf || late - wait > 1500) return;
     setTimeout(() => playClip(ac, buf), Math.max(0, wait - late));
   });
+}
+
+/** The «واحدة!» call: a recorded voice in its slot, or two rising notes while it is not available. */
+function playCall(ac: AudioContext): void {
+  const wait = voiceSlot();
+  if (wait < 0) return;
+  void voiceClip(ac, 'u/wahida').then((buf) =>
+    setTimeout(() => {
+      if (buf) return playClip(ac, buf);
+      tone(ac, 660, 0, 0.14, 'triangle', 0.16);
+      tone(ac, 990, 0.13, 0.22, 'triangle', 0.16);
+    }, wait),
+  );
 }
 
 function playVoice(ac: AudioContext, line: VoiceLine): void {
@@ -287,6 +306,15 @@ export function playSound(kind: SoundKind, secondsLeft = 5): void {
       break;
     case 'roundLose':
       [392, 330, 262].forEach((f, i) => tone(ac, f, i * 0.12, 0.25, 'sine', 0.1));
+      break;
+    case 'uHit':
+      // +2 or +4 lands: a heavy thud and the cards slapping down
+      tone(ac, 110, 0, 0.28, 'sine', 0.3);
+      tone(ac, 82, 0.05, 0.3, 'triangle', 0.18);
+      [0.04, 0.12, 0.2].forEach((t) => burst(ac, t, 0.06, 'lowpass', 1100, 0.55));
+      break;
+    case 'uCall':
+      playCall(ac);
       break;
     case 'handWin':
       // «هاند»: a bigger fanfare

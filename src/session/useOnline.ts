@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import type { Seat } from '../game';
+import type { GameState, Seat } from '../game';
 import type { Bank } from '../content/bank';
-import { isHandRoom, type RoomBackend, type RoomState } from '../net/types';
+import { isHandRoom, isURoom, type RoomBackend, type RoomState } from '../net/types';
 import type { GameView } from '../ui/view';
 import { OnlineController, saveRoom, type OnlineSnapshot } from './online';
 
@@ -24,7 +24,7 @@ export function useOnlineGame(
         backend,
         room.code,
         room.seat,
-        isHandRoom(room.state) ? null : room.state,
+        isHandRoom(room.state) || isURoom(room.state) ? null : (room.state as GameState | null),
         room.version,
         { bank, name },
       ),

@@ -9,7 +9,8 @@ import { getBackend } from '../net/backend';
 import { createWithUniqueCode } from '../net/code';
 import { forgetRoom, roomLikelyExpired, savedRoom } from '../session/online';
 import { useOnlineGame, type RoomEntry } from '../session/useOnline';
-import { isHandRoom, type RoomBackend } from '../net/types';
+import { roomGame, type RoomBackend } from '../net/types';
+import { NeedsUpdate } from './screens/NeedsUpdate';
 import { Join } from './screens/Join';
 import { Lobby } from './screens/Lobby';
 import { t } from './strings';
@@ -27,6 +28,10 @@ import { useProgress } from './useProgress';
 import { SettingsScreen } from './screens/Settings';
 import { HandTable } from './screens/hand/HandTable';
 import { useHandGame } from '../session/useHand';
+import { useUGame } from '../session/useU';
+import { useBotU } from '../session/useBotU';
+import { UTable } from './screens/u/UTable';
+import { newULobby, uViewFor } from '../u';
 import { useBotHand } from '../session/useBotHand';
 import { newLobby, viewFor } from '../hand';
 import { loadSettings, saveSettings, type Settings } from './settings';
@@ -46,7 +51,7 @@ type Screen =
   | { name: 'local'; names: [string, string]; config: GameConfig }
   | { name: 'join'; error?: string }
   | { name: 'online'; room: RoomEntry }
-  | { name: 'bot' };
+  | { name: 'bot'; game: 'hand' | 'u' };
 
 const backend: RoomBackend | null = getBackend();
 
@@ -151,6 +156,32 @@ function BotMatch({ name, onLeave }: { name: string; onLeave: () => void }) {
   return <HandTable g={g} code={g.snap.code} onLeave={onLeave} bot />;
 }
 
+function UMatch({ room, name, onLeave }: { room: RoomEntry; name: string; onLeave: () => void }) {
+  const g = useUGame(backend!, room, name);
+  if (g.snap.error) {
+    return (
+      <div class="screen center">
+        <div class="banner error" role="alert">
+          {failureMessage(g.snap.error)}
+        </div>
+        <button class="btn secondary" onClick={onLeave}>
+          {t.home}
+        </button>
+      </div>
+    );
+  }
+  if (!g.view) return <div class="screen center">{t.connecting}</div>;
+  if (g.view.phase === 'lobby' && !g.snap.lost)
+    return <Lobby code={g.snap.code} onLeave={onLeave} />;
+  return <UTable g={g} code={g.snap.code} onLeave={onLeave} />;
+}
+
+function UBotMatch({ name, onLeave }: { name: string; onLeave: () => void }) {
+  const g = useBotU(name, t.handBotName);
+  if (!g.view || g.view.phase === 'lobby') return <div class="screen center">{t.connecting}</div>;
+  return <UTable g={g} code={g.snap.code} onLeave={onLeave} bot />;
+}
+
 function OnlineGame({
   view,
   code,
@@ -222,12 +253,16 @@ export function App() {
     }
   };
 
-  const createHandRoom = async () => {
+  /** A Hand or U room: its stored state is the guest's view of an empty lobby. */
+  const createCardRoom = async (game: 'hand' | 'u') => {
     const blocked = onlineBlocker();
     if (blocked) return setScreen({ name: 'home', notice: blocked });
     setBusy(true);
     try {
-      const state = viewFor(newLobby([playerName, '']), 1);
+      const state =
+        game === 'u'
+          ? uViewFor(newULobby([playerName, '']), 1)
+          : viewFor(newLobby([playerName, '']), 1);
       const code = await createWithUniqueCode((c) => backend!.createRoom(c, state));
       setScreen({ name: 'online', room: { code, seat: 0, state, version: 1 } });
     } catch (err) {
@@ -325,14 +360,27 @@ export function App() {
       );
       break;
     case 'bot':
-      body = <BotMatch name={playerName} onLeave={home} />;
+      body =
+        screen.game === 'u' ? (
+          <UBotMatch name={playerName} onLeave={home} />
+        ) : (
+          <BotMatch name={playerName} onLeave={home} />
+        );
       break;
     case 'online':
-      body = isHandRoom(screen.room.state) ? (
-        <HandMatch room={screen.room} name={playerName} onLeave={leaveOnline} />
-      ) : (
-        <OnlineMatch room={screen.room} name={playerName} onLeave={leaveOnline} />
-      );
+      switch (roomGame(screen.room.state)) {
+        case 'hand':
+          body = <HandMatch room={screen.room} name={playerName} onLeave={leaveOnline} />;
+          break;
+        case 'u':
+          body = <UMatch room={screen.room} name={playerName} onLeave={leaveOnline} />;
+          break;
+        case 'unknown':
+          body = <NeedsUpdate onHome={leaveOnline} />;
+          break;
+        default:
+          body = <OnlineMatch room={screen.room} name={playerName} onLeave={leaveOnline} />;
+      }
       break;
     default:
       body = (
@@ -354,7 +402,7 @@ export function App() {
           onGame={(game) => update({ game })}
           onCreate={() => {
             const blocked = onlineBlocker();
-            if (!blocked && settings.game === 'hand') return void createHandRoom();
+            if (!blocked && settings.game !== 'quiz') return void createCardRoom(settings.game);
             setScreen(
               blocked ? { name: 'home', notice: blocked } : { name: 'setup', online: true },
             );
@@ -364,7 +412,7 @@ export function App() {
             setScreen(blocked ? { name: 'home', notice: blocked } : { name: 'join' });
           }}
           onLocal={() => setScreen({ name: 'setup', online: false })}
-          onBot={() => setScreen({ name: 'bot' })}
+          onBot={() => setScreen({ name: 'bot', game: settings.game === 'u' ? 'u' : 'hand' })}
           onSettings={() => setScreen({ name: 'settings' })}
           onBadges={() => setScreen({ name: 'badges' })}
         />
