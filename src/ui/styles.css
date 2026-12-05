@@ -1203,6 +1203,8 @@ a.btn {
   /* pinned to the screen: iOS home-screen apps size 100dvh wrongly under the status bar */
   position: fixed;
   inset: 0;
+  /* above the on-screen keyboard (see followKeyboard in appFeel.ts) */
+  bottom: var(--kb, 0px);
   height: auto;
   min-height: 0;
   overflow: hidden; /* an app: nothing scrolls (menus that do not fit are zoomed out, see fit.ts) */
@@ -3733,4 +3735,146 @@ span.pcard {
   width: 40px;
   height: 40px;
   font-size: 24px;
+}
+
+/* إنسان حيوان: fit small phones and an open keyboard */
+.w-results .hand-results-card {
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+}
+
+.w-result-table th,
+.w-result-table td {
+  padding-block: 5px;
+}
+
+.w-res-word {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 88px;
+}
+
+.w-res small {
+  white-space: nowrap;
+}
+
+@media (max-height: 720px) {
+  .w-letter {
+    width: 64px;
+    height: 64px;
+  }
+
+  .w-letter-char {
+    font-size: 36px;
+  }
+
+  .w-sheet,
+  .w-review {
+    gap: 6px;
+  }
+
+  .w-input .field {
+    min-height: 40px;
+    padding-block: 6px;
+    font-size: 17px;
+  }
+
+  .w-review-row {
+    min-height: 38px;
+  }
+
+  .w-results .hand-results-card {
+    gap: 6px;
+    padding-block: 12px;
+  }
+
+  .w-results .hand-results-card h2 {
+    font-size: 18px;
+    margin: 0;
+  }
+
+  .w-result-letter {
+    width: 36px;
+    height: 36px;
+    font-size: 21px;
+  }
+
+  .w-result-table th,
+  .w-result-table td {
+    padding-block: 3px;
+    font-size: 14px;
+  }
+}
+
+/* the keyboard is open (or the screen is very short): keep the boxes in view,
+   drop the scoreboard for now */
+:root.kb-open .w-screen .hand-top {
+  display: none;
+}
+
+:root.kb-open .w-screen {
+  gap: 4px;
+}
+
+:root.kb-open .w-letter {
+  width: 46px;
+  height: 46px;
+}
+
+:root.kb-open .w-letter-char {
+  font-size: 26px;
+}
+
+:root.kb-open .w-screen .hand-status:empty {
+  display: none;
+}
+
+@media (max-height: 520px) {
+  .w-screen .hand-top {
+    display: none;
+  }
+
+  .w-screen {
+    gap: 4px;
+  }
+
+  .w-letter {
+    width: 46px;
+    height: 46px;
+  }
+
+  .w-letter-char {
+    font-size: 26px;
+  }
+
+  .w-secs {
+    font-size: 12px;
+    bottom: -4px;
+  }
+
+  .w-screen .hand-status:empty {
+    display: none;
+  }
+
+  .w-screen .avatar.small {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* small letter: the seconds sit beside it instead of over it */
+:root.kb-open .w-secs {
+  bottom: 50%;
+  left: auto;
+  right: -40px;
+  transform: translateY(50%);
+}
+
+@media (max-height: 520px) {
+  .w-secs {
+    bottom: 50%;
+    left: auto;
+    right: -40px;
+    transform: translateY(50%);
+  }
 }
