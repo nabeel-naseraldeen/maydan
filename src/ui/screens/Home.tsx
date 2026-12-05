@@ -1,5 +1,6 @@
 import { t } from '../strings';
 import { useAppUpdate } from '../useAppUpdate';
+import type { GameKind } from '../settings';
 
 export interface HomeProps {
   name: string;
@@ -17,6 +18,8 @@ export interface HomeProps {
   rejoin: string | null;
   onRejoin: () => void;
   onForget: () => void;
+  game: GameKind;
+  onGame: (g: GameKind) => void;
 }
 
 export function Home(p: HomeProps) {
@@ -76,13 +79,33 @@ export function Home(p: HomeProps) {
             onInput={(e) => p.onName((e.target as HTMLInputElement).value)}
           />
         </label>
-        <button class="btn" disabled={!p.canPlay || p.busy} onClick={p.onCreate}>
+        <div class="stack" style={{ gap: '6px' }}>
+          <span>{t.chooseGame}</span>
+          <div class="toggle" role="group" aria-label={t.chooseGame}>
+            <button class="btn" aria-pressed={p.game === 'quiz'} onClick={() => p.onGame('quiz')}>
+              {t.quizGame}
+            </button>
+            <button class="btn" aria-pressed={p.game === 'hand'} onClick={() => p.onGame('hand')}>
+              🃏 {t.handGame}
+            </button>
+          </div>
+          {p.game === 'hand' && <small class="muted">{t.handOnlineOnly}</small>}
+        </div>
+        <button
+          class="btn"
+          disabled={(p.game === 'quiz' && !p.canPlay) || p.busy}
+          onClick={p.onCreate}
+        >
           {p.busy ? t.connecting : t.createRoom}
         </button>
-        <button class="btn" disabled={!p.canPlay} onClick={p.onJoin}>
+        <button class="btn" disabled={!p.canPlay && p.game === 'quiz'} onClick={p.onJoin}>
           {t.joinRoom}
         </button>
-        <button class="btn secondary" disabled={!p.canPlay} onClick={p.onLocal}>
+        <button
+          class="btn secondary"
+          disabled={!p.canPlay || p.game === 'hand'}
+          onClick={p.onLocal}
+        >
           {t.localPlay}
         </button>
         <button class="btn secondary" onClick={p.onBadges}>

@@ -3,38 +3,21 @@ import type { Bank } from '../content/bank';
 import { recentlySeen } from '../content/seen';
 import { HostEngine, type Intent } from './host';
 import type { NetMessage, RoomBackend, RoomChannel } from '../net/types';
-import { cleanText, MAX_EMOJI, MAX_LABEL, parsePackKey } from './voicePack';
-import { packClip } from './voicePackStore';
-import { voiceLine } from './voiceLines';
+import {
+  REACTIONS,
+  REACTION_GAP_MS,
+  ReactionHub,
+  VOICE_GAP_MS,
+  isReaction,
+  type Reaction,
+} from './reactions';
 
 /** How long the host may be gone before the guest is told the match is paused. */
 export const HOST_GRACE_MS = 5000;
 /** How long the guest waits for the host to reflect a move before sending it again. */
 export const RESEND_MS = 1500;
 export const MAX_RESENDS = 5;
-/** Quick reactions a player can send, and how often. */
-export const REACTIONS = ['👏', '😂', '😮', '🔥', '😢', '🤔'] as const;
-export const REACTION_GAP_MS = 1000;
-/** Voice lines last up to ~3 s, so they are spaced further apart. */
-export const VOICE_GAP_MS = 2500;
-
-/** An emoji reaction, a voice line key (`v:<id>`) or a voice pack key (`p:<pack>/<clip>`). */
-export function isReaction(key: string): boolean {
-  return (
-    (REACTIONS as readonly string[]).includes(key) ||
-    voiceLine(key) !== null ||
-    parsePackKey(key) !== null
-  );
-}
-
-export interface Reaction {
-  seat: Seat;
-  emoji: string;
-  id: number;
-  /** Pack clips only: what the bubble shows, so players without the pack see it too. */
-  icon?: string;
-  label?: string;
-}
+export { REACTIONS, REACTION_GAP_MS, VOICE_GAP_MS, isReaction, type Reaction };
 
 export interface OnlineSnapshot {
   state: GameState | null;
@@ -63,9 +46,10 @@ export class OnlineController {
   private bestRtt = Infinity;
   /** Best estimate of host clock minus local clock (midpoint of the fastest ping). */
   private midOffset = 0;
-  private reactionListeners = new Set<(r: Reaction) => void>();
-  private lastReaction = 0;
-  private reactionId = 0;
+  private reactions = new ReactionHub(
+    () => this.snap.seat,
+    (m) => this.channel?.send(m),
+  );
   /** Guest move not yet reflected in a newer host state. */
   private pending: { intent: Intent; version: number; tries: number } | null = null;
   private resendTimer: ReturnType<typeof setTimeout> | null = null;
@@ -136,28 +120,12 @@ export class OnlineController {
   fairNow = (): number => Date.now() + (this.snap.seat === 0 ? 0 : this.midOffset);
 
   subscribeReactions(fn: (r: Reaction) => void): () => void {
-    this.reactionListeners.add(fn);
-    return () => this.reactionListeners.delete(fn);
+    return this.reactions.subscribe(fn);
   }
 
-  /** Send a quick reaction (at most one per REACTION_GAP_MS); returns false if rate-limited. */
+  /** Send a quick reaction (rate-limited); returns false if it was not sent. */
   react(emoji: string): boolean {
-    if (!isReaction(emoji)) return false;
-    const clip = parsePackKey(emoji) ? packClip(emoji) : null;
-    if (parsePackKey(emoji) && !clip) return false;
-    const now = Date.now();
-    const gap = voiceLine(emoji) || clip ? VOICE_GAP_MS : REACTION_GAP_MS;
-    if (now - this.lastReaction < gap) return false;
-    this.lastReaction = now;
-    const meta = clip ? { icon: clip.emoji, label: clip.label } : {};
-    this.channel?.send({ t: 'react', seat: this.snap.seat, emoji, ...meta });
-    this.showReaction(this.snap.seat, emoji, meta);
-    return true;
-  }
-
-  private showReaction(seat: Seat, emoji: string, meta: { icon?: string; label?: string } = {}) {
-    const r: Reaction = { seat, emoji, id: ++this.reactionId, ...meta };
-    for (const fn of this.reactionListeners) fn(r);
+    return this.reactions.react(emoji);
   }
 
   send(seat: Seat, intent: Intent): void {
@@ -210,7 +178,7 @@ export class OnlineController {
     this.engine?.dispose();
     this.channel?.close();
     this.listeners.clear();
-    this.reactionListeners.clear();
+    this.reactions.clear();
   }
 
   private set(patch: Partial<OnlineSnapshot>) {
@@ -235,14 +203,7 @@ export class OnlineController {
 
   private onMessage(m: NetMessage) {
     if (m.t === 'react') {
-      const other: Seat = this.snap.seat === 0 ? 1 : 0;
-      if (typeof m.emoji !== 'string' || !isReaction(m.emoji)) return;
-      if (parsePackKey(m.emoji)) {
-        const icon = cleanText(m.icon, MAX_EMOJI);
-        const label = cleanText(m.label, MAX_LABEL);
-        if (!icon || !label) return;
-        this.showReaction(other, m.emoji, { icon, label });
-      } else this.showReaction(other, m.emoji);
+      this.reactions.receive(m);
       return;
     }
     if (this.engine) {

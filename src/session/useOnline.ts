@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import type { GameState, Seat } from '../game';
+import type { Seat } from '../game';
 import type { Bank } from '../content/bank';
-import type { RoomBackend } from '../net/types';
+import { isHandRoom, type RoomBackend, type RoomState } from '../net/types';
 import type { GameView } from '../ui/view';
 import { OnlineController, saveRoom, type OnlineSnapshot } from './online';
 
 export interface RoomEntry {
   code: string;
   seat: Seat;
-  state: GameState | null;
+  state: RoomState | null;
   version: number;
 }
 
@@ -20,7 +20,14 @@ export function useOnlineGame(
 ): { view: GameView | null; snap: OnlineSnapshot } {
   const ctl = useMemo(
     () =>
-      new OnlineController(backend, room.code, room.seat, room.state, room.version, { bank, name }),
+      new OnlineController(
+        backend,
+        room.code,
+        room.seat,
+        isHandRoom(room.state) ? null : room.state,
+        room.version,
+        { bank, name },
+      ),
     [backend, room],
   );
   const [snap, setSnap] = useState(ctl.snap);

@@ -2,10 +2,9 @@ import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 import type { GameState, Seat } from '../../game';
 import { COMEBACK, comebackSeat, pickPhrase } from '../phrases';
 import { seatName } from '../view';
-import { playReaction, playSound, soundEvents } from '../sound';
+import { playSound, soundEvents } from '../sound';
 import { t } from '../strings';
-import { REACTIONS } from '../../session/online';
-import { VoicePanel } from './VoicePanel';
+import { ReactionBar } from './ReactionBar';
 import { HapticsContext, SoundContext } from '../view';
 import { hapticFor, vibrate } from '../haptics';
 import { outcome } from '../../game';
@@ -38,7 +37,6 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
     }
     prev.current = state;
   }, [state, soundOn, hapticsOn]);
-  // a soft pop when a reaction appears
   // comeback message: once per match, for the trailing player, for a few seconds
   const [comeback, setComeback] = useState<Seat | null>(null);
   const comebackShown = useRef(-1);
@@ -51,19 +49,6 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
     const id = setTimeout(() => setComeback(null), 4500);
     return () => clearTimeout(id);
   }, [trailing, state.round]);
-  const [voiceOpen, setVoiceOpen] = useState(false);
-  const lastReaction = useRef(0);
-  const reactionIds = view.reactions?.shown.map((r) => r?.id ?? 0).join(',');
-  useEffect(() => {
-    // play the sound of the newest reaction
-    const shown = view.reactions?.shown.filter((r) => r !== null) ?? [];
-    if (!soundOn || !shown.length) return;
-    const newest = shown.reduce((a, b) => (b!.id > a!.id ? b : a))!;
-    // only new reactions: a bubble disappearing must not replay the other one
-    if (newest.id <= lastReaction.current) return;
-    lastReaction.current = newest.id;
-    playReaction(newest.emoji, newest.icon);
-  }, [reactionIds]);
   return (
     <div class="screen game">
       <div class="row spread game-top">
@@ -77,30 +62,11 @@ export function Game({ view, onLeave }: { view: GameView; onLeave: () => void })
         )}
       </div>
       <Scores view={view} />
-      {view.reactions && state.phase !== 'ended' && (
-        <div class="reactions" role="group" aria-label={t.reactions}>
-          {REACTIONS.map((e) => (
-            <button key={e} onClick={() => view.reactions!.send(e)} aria-label={e}>
-              {e}
-            </button>
-          ))}
-          <button
-            class="voice-toggle"
-            onClick={() => setVoiceOpen((o) => !o)}
-            aria-label={t.voiceLines}
-            aria-expanded={voiceOpen}
-          >
-            🎙️
-          </button>
-        </div>
-      )}
-      {voiceOpen && view.reactions && state.phase !== 'ended' && (
-        <VoicePanel
-          onPick={(key) => {
-            view.reactions!.send(key);
-            setVoiceOpen(false);
-          }}
-          onClose={() => setVoiceOpen(false)}
+      {view.reactions && (
+        <ReactionBar
+          send={view.reactions.send}
+          shown={view.reactions.shown}
+          enabled={state.phase !== 'ended'}
         />
       )}
       <main class="game-main">

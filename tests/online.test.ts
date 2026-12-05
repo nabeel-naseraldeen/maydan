@@ -4,13 +4,7 @@ import { createGame, type GameState, type Seat } from '../src/game';
 import { buildBank } from '../src/content/bank';
 import type { RawQuestion } from '../src/content/validate';
 import { OnlineController, HOST_GRACE_MS, RESEND_MS } from '../src/session/online';
-import type {
-  ChannelHandlers,
-  JoinResult,
-  NetMessage,
-  RoomBackend,
-  RoomChannel,
-} from '../src/net/types';
+import { Bus } from './bus';
 
 const cats = ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => ({ id, name: id, icon: '' }));
 const bank = buildBank(
@@ -30,46 +24,6 @@ const bank = buildBank(
     ),
   ),
 );
-
-/** In-memory room server shared by both devices; messages are delivered asynchronously. */
-class Bus {
-  /** Number of upcoming guest->host intent messages to drop (simulates a flaky connection). */
-  dropIntents = 0;
-  room: { state: GameState | null; version: number } = { state: null, version: 0 };
-  members = new Map<Seat, ChannelHandlers>();
-  backend(): RoomBackend {
-    return {
-      createRoom: async () => true,
-      joinRoom: async (): Promise<JoinResult> => ({ ok: true, seat: 1, ...this.room }),
-      saveSnapshot: async (_c, state, version) => {
-        if (version > this.room.version) this.room = { state, version };
-      },
-      connect: async (_code, seat, h): Promise<RoomChannel> => {
-        this.members.set(seat, h);
-        this.presence();
-        return {
-          send: (m: NetMessage) => {
-            if (seat === 1 && m.t === 'intent' && this.dropIntents > 0) {
-              this.dropIntents--;
-              return;
-            }
-            for (const [s, other] of this.members) {
-              if (s !== seat) queueMicrotask(() => other.onMessage(structuredClone(m)));
-            }
-          },
-          close: () => {
-            this.members.delete(seat);
-            this.presence();
-          },
-        };
-      },
-    };
-  }
-  presence() {
-    const seats = [...this.members.keys()];
-    for (const h of this.members.values()) h.onPresence(seats);
-  }
-}
 
 const flush = () => vi.advanceTimersByTimeAsync(0);
 
@@ -91,10 +45,17 @@ describe('online rooms', () => {
       { bank, name: 'هدى' },
     );
     await host.start();
-    const guest = new OnlineController(bus.backend(), 'K7QX', 1, bus.room.state, bus.room.version, {
-      bank,
-      name: 'علي',
-    });
+    const guest = new OnlineController(
+      bus.backend(),
+      'K7QX',
+      1,
+      bus.room.state as GameState | null,
+      bus.room.version,
+      {
+        bank,
+        name: 'علي',
+      },
+    );
     await guest.start();
     await flush();
     return { bus, host, guest };
@@ -145,10 +106,17 @@ describe('online rooms', () => {
     expect(guest.snap.paused).toBe(true);
     expect(guest.snap.opponentConnected).toBe(false);
     // host reopens the app: loads the snapshot and continues
-    const back = new OnlineController(bus.backend(), 'K7QX', 0, bus.room.state, bus.room.version, {
-      bank,
-      name: 'هدى',
-    });
+    const back = new OnlineController(
+      bus.backend(),
+      'K7QX',
+      0,
+      bus.room.state as GameState | null,
+      bus.room.version,
+      {
+        bank,
+        name: 'هدى',
+      },
+    );
     await back.start();
     await flush();
     expect(guest.snap.paused).toBe(false);
@@ -166,10 +134,17 @@ describe('online rooms', () => {
     guest.close();
     bus.presence();
     expect(host.snap.opponentConnected).toBe(false);
-    const again = new OnlineController(bus.backend(), 'K7QX', 1, bus.room.state, bus.room.version, {
-      bank,
-      name: 'علي',
-    });
+    const again = new OnlineController(
+      bus.backend(),
+      'K7QX',
+      1,
+      bus.room.state as GameState | null,
+      bus.room.version,
+      {
+        bank,
+        name: 'علي',
+      },
+    );
     await again.start();
     await flush();
     expect(again.snap.state).toEqual(host.snap.state);
