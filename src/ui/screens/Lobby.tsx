@@ -1,7 +1,17 @@
 import { useState } from 'preact/hooks';
+import type { GameId } from '../../net/types';
 import { t } from '../strings';
+import { InviteFriends } from './InviteFriends';
 
-export function Lobby({ code, onLeave }: { code: string; onLeave: () => void }) {
+export function Lobby({
+  code,
+  game,
+  onLeave,
+}: {
+  code: string;
+  game: GameId;
+  onLeave: () => void;
+}) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -32,6 +42,7 @@ export function Lobby({ code, onLeave }: { code: string; onLeave: () => void }) 
       <p class="banner" role="status">
         {t.waitingOpponent}
       </p>
+      <InviteFriends room={code} game={game} />
       <button class="btn secondary" onClick={onLeave}>
         {t.leave}
       </button>

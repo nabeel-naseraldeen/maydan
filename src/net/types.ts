@@ -92,4 +92,43 @@ export interface RoomBackend {
   learnWord?(code: string, cat: string, word: string): Promise<void>;
   /** Words accepted by enough hosts to count for everyone. */
   learnedWords?(): Promise<{ cat: string; word: string }[]>;
+  /** Friends, on backends that have them. */
+  friends?: FriendsApi;
+}
+
+export type GameId = 'quiz' | 'hand' | 'u' | 'words';
+
+export interface Friend {
+  id: string;
+  name: string;
+  code: string;
+  online: boolean;
+  /** Our record against each other: wins and losses are mine. */
+  wins: number;
+  losses: number;
+  draws: number;
+}
+
+export interface Invite {
+  id: string;
+  fromName: string;
+  room: string;
+  game: GameId;
+}
+
+export type AddFriendResult = 'ok' | 'already' | 'self' | 'not_found' | 'limit';
+
+export interface FriendsApi {
+  /** I am here (name, online dot); returns my friend code. */
+  hello(name: string): Promise<string>;
+  list(): Promise<Friend[]>;
+  add(code: string): Promise<AddFriendResult>;
+  /** Add the other player of a room I am seated in. */
+  addFromRoom(room: string): Promise<AddFriendResult>;
+  remove(id: string): Promise<void>;
+  invite(id: string, room: string, game: GameId): Promise<boolean>;
+  invites(): Promise<Invite[]>;
+  dismiss(id: string): Promise<void>;
+  /** The host records how a match ended: seat 0 or 1 won, or null for a draw. */
+  recordMatch(room: string, game: GameId, winner: Seat | null): Promise<void>;
 }

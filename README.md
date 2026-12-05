@@ -100,6 +100,10 @@ Pick «إنسان حيوان» on the home screen, choose the number of letters 
 
 The values live in `src/words/rules.ts` (`WORDS_RULES`) and the built-in list in `src/words/lists.ts`. Rooms use the same trust model as Saudi Hand: the room creator's device judges, and the other player's words stay hidden until writing ends.
 
+### Friends (الأصدقاء)
+
+Open «الأصدقاء» at the bottom of the home screen. Your six-character code is shown there; share it, or type a friend's code to add them (friendship is mutual). You can also add the player you just played online with «أضف كصديق» on the result screen. The list shows who has the app open now (green dot) and your record against each friend. While waiting in a room you created, tap «ادعُ» next to a friend: they see the invite on their home screen and join with one tap. Accounts are anonymous, so the code and friends belong to the phone and are lost if the app's data is deleted. Data lives in Supabase (`profiles`, `friends`, `invites`, `match_results`), reached only through functions.
+
 ## Development (cloud only)
 
 Nothing is built on a personal computer. Work in a cloud environment (Claude Code on the web, or GitHub Codespaces using [`.devcontainer`](.devcontainer/devcontainer.json)); GitHub Actions builds, tests and publishes.

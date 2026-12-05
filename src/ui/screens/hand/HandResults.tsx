@@ -1,5 +1,6 @@
 import type { Seat } from '../../../game';
 import { HAND_RULES, type HandView } from '../../../hand';
+import { AddFriendButton } from '../InviteFriends';
 import { t } from '../../strings';
 import { useDigits } from '../../view';
 import { Card, Points } from './Card';
@@ -9,10 +10,13 @@ export function HandResults({
   view: v,
   onRematch,
   onLeave,
+  room = null,
 }: {
   view: HandView;
   onRematch: () => void;
   onLeave: () => void;
+  /** The online room, to add the other player as a friend. */
+  room?: string | null;
 }) {
   const { num } = useDigits();
   const r = v.results[v.results.length - 1];
@@ -92,6 +96,7 @@ export function HandResults({
             <button class="btn secondary" onClick={onLeave}>
               {t.home}
             </button>
+            <AddFriendButton room={room} />
           </>
         ) : (
           <p class="muted">{t.handNextRound}</p>

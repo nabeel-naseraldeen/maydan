@@ -1,8 +1,17 @@
 import { outcome, playerSummary, type Seat } from '../../game';
+import { AddFriendButton } from './InviteFriends';
 import { t } from '../strings';
 import { seatName, useCategory, useDigits, type GameView } from '../view';
 
-export function Result({ view, onHome }: { view: GameView; onHome: () => void }) {
+export function Result({
+  view,
+  onHome,
+  room = null,
+}: {
+  view: GameView;
+  onHome: () => void;
+  room?: string | null;
+}) {
   const { state } = view;
   const { num } = useDigits();
   const res = outcome(state);
@@ -74,6 +83,7 @@ export function Result({ view, onHome }: { view: GameView; onHome: () => void })
           <button class="btn secondary" onClick={onHome}>
             {t.home}
           </button>
+          <AddFriendButton room={room} />
         </div>
       </div>
     </>

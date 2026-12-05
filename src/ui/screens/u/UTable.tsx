@@ -342,7 +342,12 @@ export function UTable({
       )}
 
       {results && (
-        <UResults view={v} onRematch={() => g.send({ type: 'rematch' })} onLeave={onLeave} />
+        <UResults
+          view={v}
+          room={bot ? null : code}
+          onRematch={() => g.send({ type: 'rematch' })}
+          onLeave={onLeave}
+        />
       )}
       {leave.dialog}
     </div>

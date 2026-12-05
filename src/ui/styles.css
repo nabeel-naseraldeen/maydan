@@ -3907,3 +3907,171 @@ span.pcard {
     transform: translateY(50%);
   }
 }
+
+/* Friends */
+.home-footer.three {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.friends-btn {
+  position: relative;
+}
+
+.friends-dot {
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 5px;
+  border-radius: 10px;
+  background: var(--good);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.banner.invite {
+  background: linear-gradient(135deg, #1f4d5c, #1b2f4f);
+  border-color: var(--p0);
+  animation: pop-in 0.3s ease-out;
+}
+
+.friends-screen {
+  gap: 12px;
+}
+
+.friend-code-card {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 420px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+
+.friend-code-card .logo {
+  font-size: 34px;
+  letter-spacing: 0.15em;
+  direction: ltr;
+}
+
+.friend-add {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+  text-align: start;
+}
+
+.friend-add .row {
+  flex-wrap: nowrap;
+}
+
+.friend-add .code-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  letter-spacing: 0.2em;
+}
+
+.friend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 420px;
+  /* a long list scrolls inside, the screen itself does not */
+  max-height: 38dvh;
+  overflow-y: auto;
+}
+
+.friend-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 6%);
+}
+
+.friend-face {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--p0);
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.friend-face.online::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  inset-inline-end: -1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3ddc84;
+  border: 2px solid var(--bg);
+}
+
+.friend-name {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  text-align: start;
+}
+
+.friend-name b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friend-name small.online,
+.invite-friends small.online {
+  color: #3ddc84;
+}
+
+.friend-record {
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.friend-remove {
+  min-width: 40px;
+  padding-inline: 8px;
+}
+
+.friend-remove.confirm {
+  background: var(--bad);
+  color: #fff;
+}
+
+.invite-friends {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.invite-friends .friend-list {
+  max-height: 30dvh;
+}
+
+.add-friend-msg {
+  margin: 0;
+}

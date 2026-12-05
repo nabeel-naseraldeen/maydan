@@ -1,5 +1,6 @@
 import type { Seat } from '../../../game';
 import { showLetter, wordsMatchWinner, type WordsView } from '../../../words';
+import { AddFriendButton } from '../InviteFriends';
 import { t } from '../../strings';
 import { useDigits } from '../../view';
 import { Points } from '../table/Points';
@@ -9,10 +10,13 @@ export function WordsResults({
   view: v,
   onRematch,
   onLeave,
+  room = null,
 }: {
   view: WordsView;
   onRematch: () => void;
   onLeave: () => void;
+  /** The online room, to add the other player as a friend. */
+  room?: string | null;
 }) {
   const { num } = useDigits();
   const r = v.results[v.results.length - 1];
@@ -106,6 +110,7 @@ export function WordsResults({
             <button class="btn secondary" onClick={onLeave}>
               {t.home}
             </button>
+            <AddFriendButton room={room} />
           </>
         ) : (
           <p class="muted">{t.wNextLetter}</p>

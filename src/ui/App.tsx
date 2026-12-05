@@ -13,6 +13,9 @@ import { roomGame, type RoomBackend } from '../net/types';
 import { NeedsUpdate } from './screens/NeedsUpdate';
 import { Join } from './screens/Join';
 import { Lobby } from './screens/Lobby';
+import { FriendsScreen } from './screens/Friends';
+import { FriendsContext, useFriendsData, useRecordMatch } from './friends';
+import type { Seat } from '../game';
 import { t } from './strings';
 import { failureMessage } from './failures';
 import { markSeen } from '../content/seen';
@@ -52,6 +55,7 @@ type Screen =
   | { name: 'settings' }
   | { name: 'setup'; online: boolean }
   | { name: 'badges' }
+  | { name: 'friends' }
   | { name: 'local'; names: [string, string]; config: GameConfig }
   | { name: 'join'; error?: string }
   | { name: 'online'; room: RoomEntry }
@@ -59,6 +63,10 @@ type Screen =
 
 const backend: RoomBackend | null = getBackend();
 loadLearnedWords(backend);
+
+/** Higher total wins (lower in Hand, where points are bad). */
+const byTotals = (t: [number, number], lowWins = false): Seat | 'draw' =>
+  t[0] === t[1] ? 'draw' : t[0] > t[1] !== lowWins ? 0 : 1;
 
 export function useOnline(): boolean {
   const [online, setOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
@@ -107,6 +115,15 @@ function OnlineMatch({
   onLeave: () => void;
 }) {
   const { view, snap } = useOnlineGame(backend!, room, bank, name);
+  const quizEnded = view?.state.phase === 'ended';
+  useRecordMatch(
+    backend?.friends,
+    snap.code,
+    'quiz',
+    snap.seat,
+    quizEnded,
+    view && quizEnded ? byTotals(view.state.scores) : null,
+  );
   if (snap.error) {
     return (
       <div class="screen center">
@@ -122,7 +139,7 @@ function OnlineMatch({
   if (!view) return <div class="screen center">{t.connecting}</div>;
   // waiting room until the guest has joined (their name arrives with their first message)
   if (view.state.names[1] === '') {
-    return <Lobby code={snap.code} onLeave={onLeave} />;
+    return <Lobby code={snap.code} game="quiz" onLeave={onLeave} />;
   }
   return <OnlineGame view={view} code={snap.code} onLeave={onLeave} />;
 }
@@ -137,6 +154,15 @@ function HandMatch({
   onLeave: () => void;
 }) {
   const g = useHandGame(backend!, room, name);
+  const handEnded = g.view?.phase === 'ended';
+  useRecordMatch(
+    backend?.friends,
+    g.snap.code,
+    'hand',
+    g.snap.seat,
+    handEnded,
+    g.view && handEnded ? byTotals(g.view.totals, true) : null,
+  );
   if (g.snap.error) {
     return (
       <div class="screen center">
@@ -151,7 +177,7 @@ function HandMatch({
   }
   if (!g.view) return <div class="screen center">{t.connecting}</div>;
   if (g.view.phase === 'lobby' && !g.snap.lost)
-    return <Lobby code={g.snap.code} onLeave={onLeave} />;
+    return <Lobby code={g.snap.code} game="hand" onLeave={onLeave} />;
   return <HandTable g={g} code={g.snap.code} onLeave={onLeave} />;
 }
 
@@ -163,6 +189,15 @@ function BotMatch({ name, onLeave }: { name: string; onLeave: () => void }) {
 
 function UMatch({ room, name, onLeave }: { room: RoomEntry; name: string; onLeave: () => void }) {
   const g = useUGame(backend!, room, name);
+  const uEnded = g.view?.phase === 'ended';
+  useRecordMatch(
+    backend?.friends,
+    g.snap.code,
+    'u',
+    g.snap.seat,
+    uEnded,
+    g.view && uEnded ? byTotals(g.view.totals) : null,
+  );
   if (g.snap.error) {
     return (
       <div class="screen center">
@@ -177,7 +212,7 @@ function UMatch({ room, name, onLeave }: { room: RoomEntry; name: string; onLeav
   }
   if (!g.view) return <div class="screen center">{t.connecting}</div>;
   if (g.view.phase === 'lobby' && !g.snap.lost)
-    return <Lobby code={g.snap.code} onLeave={onLeave} />;
+    return <Lobby code={g.snap.code} game="u" onLeave={onLeave} />;
   return <UTable g={g} code={g.snap.code} onLeave={onLeave} />;
 }
 
@@ -206,6 +241,15 @@ function WordsMatch({
 }) {
   const g = useWordsGame(backend!, room, name);
   const v = g.view as WordsView | null;
+  const wEnded = v?.phase === 'ended';
+  useRecordMatch(
+    backend?.friends,
+    g.snap.code,
+    'words',
+    g.snap.seat,
+    wEnded,
+    v && wEnded ? byTotals(v.totals) : null,
+  );
   // the room creator sends one vote for each new word a player accepted
   const voted = useRef<number | null>(null);
   useEffect(() => {
@@ -230,7 +274,7 @@ function WordsMatch({
   }
   if (!g.view) return <div class="screen center">{t.connecting}</div>;
   if (g.view.phase === 'lobby' && !g.snap.lost)
-    return <Lobby code={g.snap.code} onLeave={onLeave} />;
+    return <Lobby code={g.snap.code} game="words" onLeave={onLeave} />;
   return <WordsTable g={g} code={g.snap.code} onLeave={onLeave} />;
 }
 
@@ -263,7 +307,7 @@ function OnlineGame({
   const { info, toast, dismiss } = useProgress(view, code);
   return (
     <>
-      <Game view={{ ...view, progress: info }} onLeave={onLeave} />
+      <Game view={{ ...view, progress: info }} onLeave={onLeave} room={code} />
       {toast && <BadgeToast badge={toast} onDone={dismiss} />}
     </>
   );
@@ -277,6 +321,12 @@ export function App() {
   const [splash, setSplash] = useState(true);
   useFitScreen();
   const online = useOnline();
+  // friends: polled on the screens that show them, and during online matches (online dot)
+  const friends = useFriendsData(
+    backend?.friends,
+    settings.name,
+    online && ['home', 'friends', 'online'].includes(screen.name),
+  );
   // the shortest match needs 4 categories
   const canPlay = categoriesFor(bank, 3).length >= 4;
   const update = (patch: Partial<Settings>) => {
@@ -409,6 +459,15 @@ export function App() {
     case 'badges':
       body = <BadgesScreen onBack={home} />;
       break;
+    case 'friends':
+      body = (
+        <FriendsScreen
+          lastRoom={rejoin && !roomLikelyExpired(rejoin) ? rejoin.code : null}
+          online={online}
+          onBack={home}
+        />
+      );
+      break;
     case 'setup':
       body = (
         <MatchSetup
@@ -510,6 +569,16 @@ export function App() {
           words={{ rounds: settings.wordsRounds, cats: settings.wordsCats }}
           onSettings={() => setScreen({ name: 'settings' })}
           onBadges={() => setScreen({ name: 'badges' })}
+          onFriends={friends ? () => setScreen({ name: 'friends' }) : undefined}
+          friendsOnline={friends?.friends.filter((f) => f.online).length ?? 0}
+          invites={friends?.invites ?? []}
+          onAcceptInvite={(i) => {
+            friends?.dismiss(i.id);
+            const blocked = onlineBlocker();
+            if (blocked) return setScreen({ name: 'home', notice: blocked });
+            void joinRoom(i.room, 'home');
+          }}
+          onDismissInvite={(i) => friends?.dismiss(i.id)}
         />
       );
   }
@@ -519,17 +588,19 @@ export function App() {
       <SoundContext.Provider value={settings.sound}>
         <DigitsContext.Provider value={settings.digits}>
           <CategoriesContext.Provider value={categories}>
-            {!['local', 'online', 'bot'].includes(screen.name) && <Backdrop />}
-            {body}
-            {splash && <Splash sound={settings.sound} onDone={() => setSplash(false)} />}
-            {iosGuide && (
-              <IosGuide
-                onDismiss={() => {
-                  setIosGuide(false);
-                  update({ iosGuideDismissed: true });
-                }}
-              />
-            )}
+            <FriendsContext.Provider value={friends}>
+              {!['local', 'online', 'bot'].includes(screen.name) && <Backdrop />}
+              {body}
+              {splash && <Splash sound={settings.sound} onDone={() => setSplash(false)} />}
+              {iosGuide && (
+                <IosGuide
+                  onDismiss={() => {
+                    setIosGuide(false);
+                    update({ iosGuideDismissed: true });
+                  }}
+                />
+              )}
+            </FriendsContext.Provider>
           </CategoriesContext.Provider>
         </DigitsContext.Provider>
       </SoundContext.Provider>

@@ -1,6 +1,16 @@
 import { createClient, type RealtimeChannel, type SupabaseClient } from '@supabase/supabase-js';
 import type { GameState, Seat } from '../game';
-import type { ChannelHandlers, JoinResult, NetMessage, RoomBackend, RoomChannel } from './types';
+import type {
+  AddFriendResult,
+  ChannelHandlers,
+  Friend,
+  FriendsApi,
+  Invite,
+  JoinResult,
+  NetMessage,
+  RoomBackend,
+  RoomChannel,
+} from './types';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
@@ -22,7 +32,34 @@ async function signedIn(): Promise<SupabaseClient> {
   return client;
 }
 
+async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
+  const sb = await signedIn();
+  const { data, error } = await sb.rpc(fn, args);
+  if (error) throw error;
+  return data as T;
+}
+
+const supabaseFriends: FriendsApi = {
+  hello: (name) => rpc<string>('friends_hello', { p_name: name }),
+  list: async () => (await rpc<Friend[] | null>('friends_list')) ?? [],
+  add: (code) => rpc<AddFriendResult>('add_friend', { p_code: code }),
+  addFromRoom: (room) => rpc<AddFriendResult>('add_room_friend', { p_room: room }),
+  remove: (id) => rpc<void>('remove_friend', { p_id: id }),
+  invite: (id, room, game) => rpc<boolean>('send_invite', { p_to: id, p_room: room, p_game: game }),
+  invites: async () =>
+    (
+      (await rpc<{ id: string; from_name: string; room: string; game: Invite['game'] }[] | null>(
+        'my_invites',
+      )) ?? []
+    ).map((i) => ({ id: i.id, fromName: i.from_name, room: i.room, game: i.game })),
+  dismiss: (id) => rpc<void>('dismiss_invite', { p_id: id }),
+  recordMatch: async (room, game, winner) =>
+    void (await rpc<boolean>('record_match', { p_room: room, p_game: game, p_winner: winner })),
+};
+
 export class SupabaseBackend implements RoomBackend {
+  readonly friends = supabaseFriends;
+
   async createRoom(code: string, state: GameState): Promise<boolean> {
     const sb = await signedIn();
     const { data, error } = await sb.rpc('create_room', { p_code: code, p_state: state });
