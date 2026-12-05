@@ -1,12 +1,32 @@
 import type { GameState, Seat } from '../game';
 import type { Intent } from '../session/host';
 import type { HandIntent, HandView, RejectReason } from '../hand';
+import type { UIntent, URejectReason, UView } from '../u';
 
-/** What a room stores: a quiz state, or the guest's view of a Hand match. */
-export type RoomState = GameState | HandView;
+/** What a room stores: a quiz state, or the guest's view of a card match. */
+export type RoomState = GameState | HandView | UView;
+
+/** The card games this version knows; a quiz state has no `game` field. */
+export const KNOWN_GAMES = ['hand', 'u'] as const;
 
 export const isHandRoom = (s: RoomState | null): s is HandView =>
   !!s && (s as { game?: string }).game === 'hand';
+
+export const isURoom = (s: RoomState | null): s is UView =>
+  !!s && (s as { game?: string }).game === 'u';
+
+/** Which screen a room's stored state belongs to. */
+export function roomGame(s: RoomState | null): 'hand' | 'u' | 'quiz' | 'unknown' {
+  if (isHandRoom(s)) return 'hand';
+  if (isURoom(s)) return 'u';
+  return isUnknownGameRoom(s) ? 'unknown' : 'quiz';
+}
+
+/** A room made by a newer version for a game this one does not know. */
+export const isUnknownGameRoom = (s: RoomState | null): boolean => {
+  const g = s ? (s as { game?: unknown }).game : undefined;
+  return g !== undefined && !(KNOWN_GAMES as readonly unknown[]).includes(g);
+};
 
 export type JoinResult =
   | { ok: true; seat: Seat; state: RoomState | null; version: number }
@@ -27,7 +47,13 @@ export type NetMessage =
   | { t: 'handReject'; id: number; reason: RejectReason }
   /** Saudi Hand: the host no longer has the match. */
   | { t: 'handLost' }
-  | { t: 'handHello'; name: string };
+  | { t: 'handHello'; name: string }
+  /** U: the same five messages as Hand, for U rooms. */
+  | { t: 'uView'; view: UView; version: number; sentAt: number }
+  | { t: 'uIntent'; id: number; intent: UIntent }
+  | { t: 'uReject'; id: number; reason: URejectReason }
+  | { t: 'uLost' }
+  | { t: 'uHello'; name: string };
 
 export interface RoomChannel {
   send(msg: NetMessage): void;

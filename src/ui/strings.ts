@@ -128,6 +128,8 @@ export const t = {
   draw: 'تعادل!',
   rematch: 'مباراة جديدة',
   home: 'الصفحة الرئيسية',
+  needsUpdate: 'هذه الغرفة تحتاج نسخة أحدث من ميدان',
+  needsUpdateHint: 'حدّث التطبيق ثم ادخل الغرفة من جديد.',
   passPhone: (name: string) => `أعطِ الجهاز إلى ${name}`,
 
   // settings

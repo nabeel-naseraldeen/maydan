@@ -9,7 +9,8 @@ import { getBackend } from '../net/backend';
 import { createWithUniqueCode } from '../net/code';
 import { forgetRoom, roomLikelyExpired, savedRoom } from '../session/online';
 import { useOnlineGame, type RoomEntry } from '../session/useOnline';
-import { isHandRoom, type RoomBackend } from '../net/types';
+import { roomGame, type RoomBackend } from '../net/types';
+import { NeedsUpdate } from './screens/NeedsUpdate';
 import { Join } from './screens/Join';
 import { Lobby } from './screens/Lobby';
 import { t } from './strings';
@@ -328,11 +329,16 @@ export function App() {
       body = <BotMatch name={playerName} onLeave={home} />;
       break;
     case 'online':
-      body = isHandRoom(screen.room.state) ? (
-        <HandMatch room={screen.room} name={playerName} onLeave={leaveOnline} />
-      ) : (
-        <OnlineMatch room={screen.room} name={playerName} onLeave={leaveOnline} />
-      );
+      switch (roomGame(screen.room.state)) {
+        case 'hand':
+          body = <HandMatch room={screen.room} name={playerName} onLeave={leaveOnline} />;
+          break;
+        case 'unknown':
+          body = <NeedsUpdate onHome={leaveOnline} />;
+          break;
+        default:
+          body = <OnlineMatch room={screen.room} name={playerName} onLeave={leaveOnline} />;
+      }
       break;
     default:
       body = (
