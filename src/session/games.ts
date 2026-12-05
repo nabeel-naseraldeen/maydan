@@ -24,8 +24,22 @@ import {
   type UState,
   type UView,
 } from '../u';
+import {
+  applyWordsIntent,
+  dealWordsRound,
+  newWordsLobby,
+  startWordsMatch,
+  timeoutWords,
+  wordsCats,
+  wordsRounds,
+  wordsViewFor,
+  type WordsIntent,
+  type WordsRejectReason,
+  type WordsState,
+  type WordsView,
+} from '../words';
 import type { CardGame } from './cardRoom';
-import { HAND_BRAIN, makeUBrain } from './botBrains';
+import { HAND_BRAIN, makeUBrain, makeWordsBrain } from './botBrains';
 
 /** Saudi Hand: keeps its original message names so older versions still play with newer ones. */
 export const HAND_GAME: CardGame<HandState, HandView, HandIntent, RejectReason> = {
@@ -61,4 +75,20 @@ export const U_GAME: CardGame<UState, UView, UIntent, URejectReason> = {
   random: cryptoRandom,
   bot: () => makeUBrain(),
   fromView: (v) => ({ rounds: uRounds(v.rounds) }),
+};
+
+/** إنسان، حيوان، نبات، جماد: both players write at once; the room creator's device judges. */
+export const WORDS_GAME: CardGame<WordsState, WordsView, WordsIntent, WordsRejectReason> = {
+  tag: 'words',
+  msg: { view: 'wView', intent: 'wIntent', reject: 'wReject', lost: 'wLost', hello: 'wHello' },
+  store: 'maydan.words.',
+  newLobby: (names) => newWordsLobby(names),
+  start: startWordsMatch,
+  apply: applyWordsIntent,
+  timeout: timeoutWords,
+  nextRound: dealWordsRound,
+  viewFor: wordsViewFor,
+  random: cryptoRandom,
+  bot: () => makeWordsBrain(),
+  fromView: (v) => ({ rounds: wordsRounds(v.rounds), cats: wordsCats(v.cats) }),
 };

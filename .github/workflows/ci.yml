@@ -47,6 +47,8 @@ jobs:
           for f in supabase/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -q -f "$f"; done
       - name: Row-level security and room function checks
         run: psql -v ON_ERROR_STOP=1 -q -f supabase/tests/rooms_test.sql | grep "rooms checks passed"
+      - name: Learned words checks
+        run: psql -v ON_ERROR_STOP=1 -q -f supabase/tests/words_test.sql | grep "learned words checks passed"
 
   android:
     runs-on: ubuntu-latest

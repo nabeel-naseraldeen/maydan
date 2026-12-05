@@ -1,5 +1,13 @@
 import { botDraw, botTurn, type HandIntent, type HandState } from '../hand';
 import { BOT_CATCH_RATE, botUStep, type UIntent, type UState } from '../u';
+import {
+  planWordsBot,
+  wordsBotNextAt,
+  wordsBotStep,
+  type WordsBotPlan,
+  type WordsIntent,
+  type WordsState,
+} from '../words';
 import { BOT_SEAT, type BotBrain } from './botDriver';
 
 /** The bot's own reactions: a few emojis at the moments that call for them. */
@@ -72,6 +80,42 @@ export function makeUBrain(random: () => number = Math.random): BotBrain<UState,
       if (noticed === null) noticed = random() < BOT_CATCH_RATE ? catchDelay(random) : -1;
       return noticed < 0 ? null : { intent: { type: 'catch' }, delay: noticed };
     },
+    rematch: { type: 'rematch' },
+  };
+}
+
+/** The computer's own reactions in إنسان حيوان. */
+function wordsReaction(prev: WordsState, next: WordsState): string | null {
+  const e = next.event;
+  if (!e || next.seq === prev.seq) return null;
+  if (e.kind === 'roundEnd') {
+    const [a, b] = e.result.scores;
+    if (b > a) return Math.random() < 0.5 ? '🔥' : '😂';
+    return a > b ? (Math.random() < 0.6 ? '😢' : '👏') : null;
+  }
+  if (e.kind === 'stop' && e.seat !== BOT_SEAT) return '😮';
+  return null;
+}
+
+/** The computer player for إنسان حيوان: it writes its answers over the first minute. */
+export function makeWordsBrain(
+  random: () => number = Math.random,
+): BotBrain<WordsState, WordsIntent> {
+  let plan: WordsBotPlan | null = null;
+  const planFor = (s: WordsState) => {
+    const key = `${s.round}:${s.letter}`;
+    if (!plan || plan.key !== key) plan = planWordsBot(s, random);
+    return plan;
+  };
+  return {
+    myMove: (s) =>
+      s.phase === 'playing' && wordsBotStep(s, BOT_SEAT, planFor(s), Date.now(), () => 0) !== null,
+    step(s, play) {
+      const i = wordsBotStep(s, BOT_SEAT, planFor(s), Date.now(), random);
+      if (i) play(i);
+    },
+    react: wordsReaction,
+    nextAt: (s) => (s.phase === 'playing' ? wordsBotNextAt(s, planFor(s), Date.now()) : null),
     rematch: { type: 'rematch' },
   };
 }

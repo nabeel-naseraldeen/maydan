@@ -15,6 +15,8 @@ export interface BotBrain<S, I> {
   watch?(s: S): { intent: I; delay: number } | null;
   /** The rematch intent. */
   rematch: I;
+  /** When the computer next wants to act although nothing changed (a timed answer), or null. */
+  nextAt?(s: S): number | null;
 }
 
 /** How long the bot "thinks" before each step, so its moves can be followed. */
@@ -52,13 +54,18 @@ export function driveBot<S extends CardMatch, I, R extends string>(
   let prev = engine.state;
   let stepTimer: ReturnType<typeof setTimeout> | null = null;
   let watchTimer: ReturnType<typeof setTimeout> | null = null;
+  let wakeTimer: ReturnType<typeof setTimeout> | null = null;
   const play = (i: I) => engine.intent(BOT_SEAT, i);
   /** Plan the computer's next move for state `s`. */
   const plan = (s: S, dealt: boolean) => {
-    // one pending step at a time: every new state re-plans the computer's next move
-    cancel(stepTimer);
-    stepTimer = null;
-    if (s.phase === 'playing' && brain.myMove(s)) {
+    // one pending step at a time: a new state re-plans the computer's next move,
+    // but a step already waiting stays (the other player's moves must not hold it back)
+    const mine = s.phase === 'playing' && brain.myMove(s);
+    if (!mine) {
+      cancel(stepTimer);
+      stepTimer = null;
+    }
+    if (mine && !stepTimer) {
       stepTimer = later(
         () => {
           stepTimer = null;
@@ -72,6 +79,11 @@ export function driveBot<S extends CardMatch, I, R extends string>(
     watchTimer = null;
     const w = brain.watch?.(s);
     if (w) watchTimer = later(() => play(w.intent), w.delay);
+    cancel(wakeTimer);
+    wakeTimer = null;
+    const at = brain.nextAt?.(s);
+    if (at != null && !stepTimer)
+      wakeTimer = later(() => plan(engine.state, false), Math.max(0, at - Date.now()));
   };
   const off = engine.subscribe((s) => {
     on.onState?.(s);

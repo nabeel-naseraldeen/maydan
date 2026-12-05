@@ -51,6 +51,19 @@ export class SupabaseBackend implements RoomBackend {
     if (error) throw error;
   }
 
+  async learnWord(code: string, cat: string, word: string): Promise<void> {
+    const sb = await signedIn();
+    const { error } = await sb.rpc('learn_word', { p_code: code, p_cat: cat, p_word: word });
+    if (error) throw error;
+  }
+
+  async learnedWords(): Promise<{ cat: string; word: string }[]> {
+    const sb = await signedIn();
+    const { data, error } = await sb.rpc('learned_words');
+    if (error) throw error;
+    return (data ?? []) as { cat: string; word: string }[];
+  }
+
   async connect(code: string, seat: Seat, h: ChannelHandlers): Promise<RoomChannel> {
     const sb = await signedIn();
     const channel: RealtimeChannel = sb.channel(`room:${code}`, {

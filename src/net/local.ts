@@ -21,8 +21,27 @@ const DAY = 24 * 60 * 60 * 1000;
 const rooms = (): Record<string, LocalRoom> => JSON.parse(localStorage.getItem(KEY) ?? '{}');
 const saveRooms = (r: Record<string, LocalRoom>) => localStorage.setItem(KEY, JSON.stringify(r));
 
+const VOTES = 'maydan.localWordVotes';
+
 export class LocalBackend implements RoomBackend {
   constructor(private readonly user: string) {}
+
+  /** Same rule as the server: three different hosts make a word count. */
+  async learnWord(code: string, cat: string, word: string): Promise<void> {
+    const r = rooms()[code];
+    if (!r || r.host !== this.user || !r.guest) return;
+    const votes: Record<string, string[]> = JSON.parse(localStorage.getItem(VOTES) ?? '{}');
+    const k = `${cat}|${word}`;
+    votes[k] = [...new Set([...(votes[k] ?? []), this.user])];
+    localStorage.setItem(VOTES, JSON.stringify(votes));
+  }
+
+  async learnedWords(): Promise<{ cat: string; word: string }[]> {
+    const votes: Record<string, string[]> = JSON.parse(localStorage.getItem(VOTES) ?? '{}');
+    return Object.entries(votes)
+      .filter(([, v]) => v.length >= 3)
+      .map(([k]) => ({ cat: k.split('|')[0], word: k.split('|')[1] }));
+  }
 
   async createRoom(code: string, state: GameState): Promise<boolean> {
     const all = rooms();

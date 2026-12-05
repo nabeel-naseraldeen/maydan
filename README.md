@@ -88,6 +88,18 @@ Pick «U» on the home screen, then create a room (2 players online) or play «�
 
 All of these values live in `src/u/rules.ts` (`U_RULES`). U rooms use the same trust model as Saudi Hand.
 
+### إنسان، حيوان، نبات، جماد
+
+Pick «إنسان حيوان» on the home screen, choose the number of letters (3, 5 or 7) and the categories (إنسان، حيوان، نبات، جماد، بلاد, plus optional أكلة; at least three), then create a room (2 players online) or play «أبو ميدان» on your device (works offline). This is the traditional Arab version of the categories game; there is no official rulebook, so these are Maydan's house rules.
+
+- **A letter:** both players see the same random letter (ث ذ ض ظ are left out) and write one word per category at the same time, within 90 seconds. Neither sees the other's words while writing, only how many boxes are filled.
+- **«ستوب!»:** once every box holds a word on the letter, a player can call «ستوب!». The other player then has 5 seconds to finish.
+- **The app checks the answers** against its own word list, with spelling forgiveness (أ/إ/ا, ة/ه, ى/ي, with or without «ال», and one-letter slips). A word on the wrong letter scores nothing. A word the list does not know goes to the other player, who accepts or rejects it within 25 seconds (undecided words are accepted). Against the computer it decides, accepting most new words.
+- **Scoring:** 10 points for a word only you wrote, 5 when both wrote the same word, 0 for an empty, wrong-letter or rejected answer, and 5 extra to whoever called «ستوب!» if all their answers scored.
+- **The list learns:** a new word the other player accepts gets a vote from the room creator's device. Once hosts of three different matches accepted it, it counts for everyone (Supabase `word_votes`, read with `learned_words()`). No AI is used.
+
+The values live in `src/words/rules.ts` (`WORDS_RULES`) and the built-in list in `src/words/lists.ts`. Rooms use the same trust model as Saudi Hand: the room creator's device judges, and the other player's words stay hidden until writing ends.
+
 ## Development (cloud only)
 
 Nothing is built on a personal computer. Work in a cloud environment (Claude Code on the web, or GitHub Codespaces using [`.devcontainer`](.devcontainer/devcontainer.json)); GitHub Actions builds, tests and publishes.
@@ -116,11 +128,12 @@ For local two-window testing without Supabase, open the dev server twice with `?
 - `src/game/` – pure, framework-free rules engine (`(state, action) -> state`).
 - `src/hand/` – Saudi Hand rules: cards, melds, the turn checks, scoring, per-seat views and the computer player (`bot.ts`).
 - `src/u/` – U rules: cards, the turn checks, «واحدة!», scoring, per-seat views and the computer player.
+- `src/words/` – إنسان حيوان rules: the word list and spelling checks, the round, scoring, per-seat views and the computer player.
 - `src/content/` – question bank loading, validation and board filling.
-- `src/session/` – the host engine (timers, board building), local/online sessions, and the card room shared by Saudi Hand and U (`cardRoom.ts`).
+- `src/session/` – the host engine (timers, board building), local/online sessions, and the card room shared by Saudi Hand, U and إنسان حيوان (`cardRoom.ts`).
 - `src/net/` – room codes and the Supabase realtime backend.
 - `src/ui/` – Preact screens, Arabic strings, RTL styles.
-- `content/` – categories and questions (JSON). `supabase/` – database migration and its tests.
+- `content/` – categories and questions (JSON). `supabase/` – database migrations and their tests.
 - `android/` – Capacitor Android project (built only in GitHub Actions).
 
 ### Questions
