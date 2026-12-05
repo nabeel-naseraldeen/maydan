@@ -66,6 +66,13 @@
 - [x] 7.4 A voice-pack reaction shows its picture and label, never its key; verify a browser check against the computer
 - [x] 7.5 Home page as a games hub: game tiles for «تحدي المعرفة» and «هاند سعودي», the actions for the chosen game, and a general tagline
 
+## 8. Owner feedback, round 2
+
+- [x] 8.1 Meld hints: cards in the hand that form the best melds glow, each meld in its own colour; verify a browser check that the hinted cards show
+- [x] 8.2 Smoother motion: positions are all read before any animation starts; cards outside the meld areas animate in place, and only cards flying into a meld area use a copy; verify no long tasks while dragging and discarding
+- [x] 8.3 A distinct joker card: a jester picture (Fluent Emoji, MIT), "JOKER" down the side, a gold and purple frame, and the card it stands for on the table
+- [x] 8.4 The reactions button shows a microphone instead of a laughing face; the sort button is labelled «بالرقم» / «بالنوع»
+
 ## Workflow follow-up
 
 - Archive the change after the owner confirms the on-device match.

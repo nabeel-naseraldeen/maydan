@@ -71,3 +71,10 @@ When Hand is selected, the home screen SHALL offer «العب ضد الكمبي�
 #### Scenario: Offline match
 - **WHEN** the device is offline and the player starts a match against the computer
 - **THEN** the match plays normally to its end
+
+### Requirement: Meld hints
+While a round is played, the cards in the player's hand that can form melds SHALL be highlighted, each meld in its own colour, so the player can see what could go down.
+
+#### Scenario: Three of a kind in hand
+- **WHEN** the player holds 9♠ 9♥ 9♦
+- **THEN** those three cards glow in the same colour

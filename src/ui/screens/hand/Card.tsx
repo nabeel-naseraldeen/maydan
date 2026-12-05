@@ -17,6 +17,7 @@ export function Card({
   selected,
   onClick,
   small,
+  hint,
 }: {
   id: CardId;
   /** What a joker on the table stands for. */
@@ -24,6 +25,8 @@ export function Card({
   selected?: boolean;
   onClick?: () => void;
   small?: boolean;
+  /** Part of a meld the player could lay (group number, for its colour). */
+  hint?: number;
 }) {
   const joker = isJoker(id);
   const suit = joker ? null : suitOf(id);
@@ -35,11 +38,25 @@ export function Card({
     joker ? 'joker' : isRed(suit!) ? 'red' : 'dark',
     selected ? 'selected' : '',
     small ? 'small' : '',
+    hint !== undefined ? `hint g${hint % 3}` : '',
   ].join(' ');
   const face = joker ? (
     <>
-      <span class="pc-rank">★</span>
-      <span class="pc-suit">{as ? RANK_LABEL[as.rank] + SUIT_SYMBOL[as.suit] : 'J'}</span>
+      <span class="pc-joker-word" aria-hidden="true">
+        JOKER
+      </span>
+      <img
+        class="pc-jester"
+        src={`${import.meta.env.BASE_URL}cards/joker.webp`}
+        alt=""
+        draggable={false}
+      />
+      {as && (
+        <span class={`pc-as ${isRed(as.suit) ? 'red' : ''}`}>
+          {RANK_LABEL[as.rank]}
+          {SUIT_SYMBOL[as.suit]}
+        </span>
+      )}
     </>
   ) : (
     <>

@@ -2310,15 +2310,98 @@ span.pcard {
 }
 
 .pcard.joker {
-  background: linear-gradient(160deg, #fff6d8, #f2c94c);
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 55%, #fff 0 45%, transparent 70%),
+    linear-gradient(160deg, #f3e6ff, #e3c8ff);
+  border: 2px solid #b48a1e;
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    inset 0 0 0 3px #8a4fd0,
+    -2px 2px 4px rgb(0 0 0 / 30%);
   color: #6b2fa3;
-  border-color: #b48a1e;
 }
 
-.pcard.joker .pc-suit {
-  margin-top: auto;
-  align-self: flex-end;
-  font-size: calc(var(--cw, 46px) * 0.26);
+.pc-jester {
+  width: 94%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pc-joker-word {
+  position: absolute;
+  top: 4px;
+  left: 3px;
+  writing-mode: vertical-lr;
+  text-orientation: upright;
+  font-family: system-ui, sans-serif;
+  font-size: calc(var(--cw, 46px) * 0.13);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: #c62828;
+}
+
+.pcard.small .pc-joker-word {
+  display: none;
+}
+
+.pc-as {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  padding: 0 2px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 85%);
+  color: var(--ink);
+  font-size: calc(var(--cw, 46px) * 0.3);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.pc-as.red {
+  color: #c62828;
+}
+
+/* meld hint: cards that could be laid together share a coloured glow */
+.pcard.hint {
+  box-shadow:
+    0 0 0 2px var(--hint),
+    0 0 10px var(--hint),
+    -2px 2px 4px rgb(0 0 0 / 30%);
+  --hint: #4ade80;
+}
+
+.pcard.hint.g1 {
+  --hint: #38bdf8;
+}
+
+.pcard.hint.g2 {
+  --hint: #f472b6;
+}
+
+.pcard.hint::after {
+  content: '';
+  position: absolute;
+  inset-inline: 18%;
+  bottom: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--hint);
+}
+
+.hand-sort-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.hand-sort-btn small {
+  font-size: 10px;
   font-weight: 700;
 }
 
