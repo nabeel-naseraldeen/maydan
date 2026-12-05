@@ -74,6 +74,8 @@ All of these values live in `src/hand/rules.ts` (`HAND_RULES`).
 
 **Trust model:** the room creator's device runs the match. The other player's device only ever receives its own cards, the table and card counts, and the snapshot stored in Supabase is that same limited view. The full match, including the creator's hand and the stock order, is kept only on the creator's device (local storage) so it can resume. A creator who reinstalls the app or switches phones loses the match, and both players are offered a new one. The creator's own device can see everything, so this suits matches between friends.
 
+**Leaving mid-match:** if the other player is gone for more than 8 seconds, «أبو ميدان» plays their seat on the creator's device until they rejoin. If the creator leaves, the match pauses until they come back, because no other device holds their cards.
+
 ### U
 
 Pick «U» on the home screen, then create a room (2 players online) or play «أبو ميدان», the computer, on your device (works offline). U is a colour-matching card game with original cards drawn in code in Maydan's colours.
@@ -82,7 +84,7 @@ Pick «U» on the home screen, then create a room (2 players online) or play «�
 - **Turns:** play a card that matches the top card's colour, number or symbol, or a wild card and choose the next colour. Otherwise draw one card; if it fits you may play it («العبها») or keep it («احتفظ»).
 - **Action cards (two players):** skip, reverse and +2 all give you another turn; +2 also makes the other player draw two. Wild +4 makes them draw four and may only be played when you hold no card of the colour to match.
 - **«واحدة!»:** call it when you are about to play your second-to-last card. If you play down to one card without calling, the other player can tap «أمسكتك!» before their next move and you draw two.
-- **Scoring:** the player who empties their hand scores the cards left in the other hand (numbers at face value, action cards 20, wild cards 50). The first to 500 wins. Each turn has 30 seconds, after which a card is drawn and the turn passes.
+- **Scoring:** the player who empties their hand scores the cards left in the other hand (numbers at face value, action cards 20, wild cards 50). Before the match you choose its length: 1, 3, 5 or 7 rounds (the highest total after the last round wins), or the first to 500 points. Each turn has 30 seconds, after which a card is drawn and the turn passes.
 
 All of these values live in `src/u/rules.ts` (`U_RULES`). U rooms use the same trust model as Saudi Hand.
 

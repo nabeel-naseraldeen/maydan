@@ -1,4 +1,6 @@
+import { useState } from 'preact/hooks';
 import { UCardBack } from './u/UCard';
+import { URoundsDialog } from './u/URoundsDialog';
 import { t } from '../strings';
 import { Emote } from './Emote';
 import { useAppUpdate } from '../useAppUpdate';
@@ -11,10 +13,11 @@ export interface HomeProps {
   online: boolean;
   onlineConfigured: boolean;
   canPlay: boolean;
-  onCreate: () => void;
+  /** Create a room; for U with the chosen number of rounds. */
+  onCreate: (rounds?: number) => void;
   onJoin: () => void;
   onLocal: () => void;
-  onBot: () => void;
+  onBot: (rounds?: number) => void;
   onSettings: () => void;
   onBadges: () => void;
   notice?: string;
@@ -24,10 +27,16 @@ export interface HomeProps {
   onForget: () => void;
   game: GameKind;
   onGame: (g: GameKind) => void;
+  /** The last U match length chosen. */
+  uRounds: number;
 }
 
 export function Home(p: HomeProps) {
   const update = useAppUpdate();
+  // U asks how many rounds before the room or the match against the computer starts
+  const [askRounds, setAskRounds] = useState<'create' | 'bot' | null>(null);
+  const create = () => (p.game === 'u' ? setAskRounds('create') : p.onCreate());
+  const bot = () => (p.game === 'u' ? setAskRounds('bot') : p.onBot());
   return (
     <div class="screen center">
       <div class="brand">
@@ -117,7 +126,7 @@ export function Home(p: HomeProps) {
           <button
             class="btn"
             disabled={(p.game === 'quiz' && !p.canPlay) || p.busy}
-            onClick={p.onCreate}
+            onClick={create}
           >
             {p.busy ? t.connecting : t.createRoom}
           </button>
@@ -129,7 +138,7 @@ export function Home(p: HomeProps) {
             {t.joinRoom}
           </button>
           {p.game !== 'quiz' ? (
-            <button class="btn secondary" onClick={p.onBot}>
+            <button class="btn secondary" onClick={bot}>
               🧔🏽 {t.handVsBot}
             </button>
           ) : (
@@ -148,6 +157,18 @@ export function Home(p: HomeProps) {
         </div>
         {!p.onlineConfigured && <small class="muted">{t.onlineUnavailable}</small>}
       </div>
+      {askRounds && (
+        <URoundsDialog
+          current={p.uRounds}
+          onCancel={() => setAskRounds(null)}
+          onPick={(n) => {
+            const action = askRounds;
+            setAskRounds(null);
+            if (action === 'create') p.onCreate(n);
+            else p.onBot(n);
+          }}
+        />
+      )}
     </div>
   );
 }

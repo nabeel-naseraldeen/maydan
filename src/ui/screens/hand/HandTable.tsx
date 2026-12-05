@@ -281,7 +281,7 @@ export function HandTable({
         name={v.names[opp]}
         seat={opp}
         count={v.opponentCount}
-        robot={bot}
+        robot={bot || !!g.snap.standIn}
         clock={v.turn === opp ? clock : null}
         reaction={g.reactions.shown[opp]}
         back={<CardBack small />}
@@ -293,6 +293,7 @@ export function HandTable({
         lost={g.snap.lost}
         host={me === 0}
         onNewMatch={g.newMatch}
+        standInFor={g.snap.standIn ? v.names[opp] : null}
       />
 
       <section class="felt" aria-label={t.handTable}>

@@ -191,7 +191,11 @@ export function UTable({
     <div class="screen game hand-screen u-screen" ref={root}>
       <TableTop
         onLeave={leave.ask}
-        round={`${t.handRoundCol} ${num(Math.max(1, v.round))}، ${t.uRoundOf(num(U_RULES.target))}`}
+        round={
+          v.rounds
+            ? t.handRound(num(Math.max(1, v.round)), num(v.rounds))
+            : `${t.handRoundCol} ${num(Math.max(1, v.round))}، ${t.uRoundOf(num(U_RULES.target))}`
+        }
         names={v.names}
         totals={v.totals}
         code={bot ? null : code}
@@ -201,7 +205,7 @@ export function UTable({
         name={v.names[opp]}
         seat={opp}
         count={v.opponentCount}
-        robot={bot}
+        robot={bot || !!g.snap.standIn}
         clock={v.turn === opp ? clock : null}
         reaction={g.reactions.shown[opp]}
         back={<UCardBack small />}
@@ -213,6 +217,7 @@ export function UTable({
         lost={g.snap.lost}
         host={me === 0}
         onNewMatch={g.newMatch}
+        standInFor={g.snap.standIn ? v.names[opp] : null}
       />
 
       <section class="felt u-felt" aria-label={t.handTable}>

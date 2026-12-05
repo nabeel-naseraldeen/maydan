@@ -26,4 +26,12 @@ describe('settings', () => {
     store.set('maydan.settings', JSON.stringify({ game: 'future' }));
     expect(loadSettings().game).toBe('quiz');
   });
+
+  it('remembers the U match length, 3 rounds by default', () => {
+    expect(loadSettings().uRounds).toBe(3);
+    store.set('maydan.settings', JSON.stringify({ uRounds: 0 }));
+    expect(loadSettings().uRounds).toBe(0);
+    store.set('maydan.settings', JSON.stringify({ uRounds: 4 }));
+    expect(loadSettings().uRounds).toBe(0);
+  });
 });

@@ -51,7 +51,7 @@ type Screen =
   | { name: 'local'; names: [string, string]; config: GameConfig }
   | { name: 'join'; error?: string }
   | { name: 'online'; room: RoomEntry }
-  | { name: 'bot'; game: 'hand' | 'u' };
+  | { name: 'bot'; game: 'hand' | 'u'; rounds?: number };
 
 const backend: RoomBackend | null = getBackend();
 
@@ -176,8 +176,16 @@ function UMatch({ room, name, onLeave }: { room: RoomEntry; name: string; onLeav
   return <UTable g={g} code={g.snap.code} onLeave={onLeave} />;
 }
 
-function UBotMatch({ name, onLeave }: { name: string; onLeave: () => void }) {
-  const g = useBotU(name, t.handBotName);
+function UBotMatch({
+  name,
+  rounds,
+  onLeave,
+}: {
+  name: string;
+  rounds: number;
+  onLeave: () => void;
+}) {
+  const g = useBotU(name, t.handBotName, rounds);
   if (!g.view || g.view.phase === 'lobby') return <div class="screen center">{t.connecting}</div>;
   return <UTable g={g} code={g.snap.code} onLeave={onLeave} bot />;
 }
@@ -254,14 +262,14 @@ export function App() {
   };
 
   /** A Hand or U room: its stored state is the guest's view of an empty lobby. */
-  const createCardRoom = async (game: 'hand' | 'u') => {
+  const createCardRoom = async (game: 'hand' | 'u', rounds = 0) => {
     const blocked = onlineBlocker();
     if (blocked) return setScreen({ name: 'home', notice: blocked });
     setBusy(true);
     try {
       const state =
         game === 'u'
-          ? uViewFor(newULobby([playerName, '']), 1)
+          ? uViewFor(newULobby([playerName, ''], rounds), 1)
           : viewFor(newLobby([playerName, '']), 1);
       const code = await createWithUniqueCode((c) => backend!.createRoom(c, state));
       setScreen({ name: 'online', room: { code, seat: 0, state, version: 1 } });
@@ -362,7 +370,7 @@ export function App() {
     case 'bot':
       body =
         screen.game === 'u' ? (
-          <UBotMatch name={playerName} onLeave={home} />
+          <UBotMatch name={playerName} rounds={screen.rounds ?? 0} onLeave={home} />
         ) : (
           <BotMatch name={playerName} onLeave={home} />
         );
@@ -400,9 +408,11 @@ export function App() {
           }}
           game={settings.game}
           onGame={(game) => update({ game })}
-          onCreate={() => {
+          onCreate={(rounds) => {
+            if (rounds !== undefined) update({ uRounds: rounds });
             const blocked = onlineBlocker();
-            if (!blocked && settings.game !== 'quiz') return void createCardRoom(settings.game);
+            if (!blocked && settings.game !== 'quiz')
+              return void createCardRoom(settings.game, rounds ?? 0);
             setScreen(
               blocked ? { name: 'home', notice: blocked } : { name: 'setup', online: true },
             );
@@ -412,7 +422,11 @@ export function App() {
             setScreen(blocked ? { name: 'home', notice: blocked } : { name: 'join' });
           }}
           onLocal={() => setScreen({ name: 'setup', online: false })}
-          onBot={() => setScreen({ name: 'bot', game: settings.game === 'u' ? 'u' : 'hand' })}
+          onBot={(rounds) => {
+            if (rounds !== undefined) update({ uRounds: rounds });
+            setScreen({ name: 'bot', game: settings.game === 'u' ? 'u' : 'hand', rounds });
+          }}
+          uRounds={settings.uRounds}
           onSettings={() => setScreen({ name: 'settings' })}
           onBadges={() => setScreen({ name: 'badges' })}
         />

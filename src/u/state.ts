@@ -46,6 +46,8 @@ export interface UState {
   /** A player left with one card who did not call «واحدة!». */
   catchable: Seat | null;
   totals: [number, number];
+  /** Rounds in the match, or 0 to play until someone reaches the target. */
+  rounds: number;
   results: URoundResult[];
   rematch: [boolean, boolean];
   event: UEvent | null;

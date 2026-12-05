@@ -3296,3 +3296,30 @@ span.pcard {
   font-size: 20px;
   font-weight: 800;
 }
+
+.u-rounds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.u-round {
+  min-height: 52px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: linear-gradient(180deg, #23406b, var(--bg));
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.u-round.wide {
+  grid-column: 1 / -1;
+}
+
+.u-round[aria-pressed='true'] {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgb(232 182 76 / 30%);
+}

@@ -17,6 +17,7 @@ import {
   newULobby,
   startUMatch,
   timeoutUTurn,
+  uRounds,
   uViewFor,
   type UIntent,
   type URejectReason,
@@ -24,6 +25,7 @@ import {
   type UView,
 } from '../u';
 import type { CardGame } from './cardRoom';
+import { HAND_BRAIN, makeUBrain } from './botBrains';
 
 /** Saudi Hand: keeps its original message names so older versions still play with newer ones. */
 export const HAND_GAME: CardGame<HandState, HandView, HandIntent, RejectReason> = {
@@ -43,6 +45,7 @@ export const HAND_GAME: CardGame<HandState, HandView, HandIntent, RejectReason> 
   nextRound: dealRound,
   viewFor,
   random: cryptoRandom,
+  bot: () => HAND_BRAIN,
 };
 
 export const U_GAME: CardGame<UState, UView, UIntent, URejectReason> = {
@@ -56,4 +59,6 @@ export const U_GAME: CardGame<UState, UView, UIntent, URejectReason> = {
   nextRound: dealURound,
   viewFor: uViewFor,
   random: cryptoRandom,
+  bot: () => makeUBrain(),
+  fromView: (v) => ({ rounds: uRounds(v.rounds) }),
 };

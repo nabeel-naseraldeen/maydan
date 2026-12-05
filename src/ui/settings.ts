@@ -1,3 +1,4 @@
+import { uRounds } from '../u/rules';
 export type DigitStyle = 'arabic' | 'western';
 export type GameKind = 'quiz' | 'hand' | 'u';
 
@@ -10,6 +11,8 @@ export interface Settings {
   haptics: boolean;
   /** The game the home screen creates rooms for. */
   game: GameKind;
+  /** The last U match length chosen (rounds, or 0 for first to 500). */
+  uRounds: number;
 }
 
 const KEY = 'maydan.settings';
@@ -20,6 +23,7 @@ const DEFAULTS: Settings = {
   sound: true,
   haptics: true,
   game: 'quiz',
+  uRounds: 3,
 };
 
 export function loadSettings(): Settings {
@@ -34,6 +38,7 @@ export function loadSettings(): Settings {
       sound: parsed.sound !== false,
       haptics: parsed.haptics !== false,
       game: parsed.game === 'hand' || parsed.game === 'u' ? parsed.game : 'quiz',
+      uRounds: parsed.uRounds === undefined ? DEFAULTS.uRounds : uRounds(parsed.uRounds),
     };
   } catch {
     return { ...DEFAULTS };

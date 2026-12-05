@@ -239,6 +239,7 @@ export const t = {
   handLost: 'تعذّر إكمال المباراة لأنها لم تعد محفوظة على جهاز صاحب الغرفة.',
   handNewMatch: 'ابدأ مباراة جديدة',
   handWaitNew: 'بانتظار صاحب الغرفة ليبدأ مباراة جديدة…',
+  standIn: (name: string, bot: string) => `غادر ${name}، ويلعب ${bot} مكانه حتى يعود.`,
   handReasons: {
     phase: 'لا يمكن الآن.',
     not_your_turn: 'ليس دورك.',
@@ -274,6 +275,11 @@ export const t = {
   uCatch: 'أمسكتك!',
   uChooseColour: 'اختر اللون',
   uCancel: 'إلغاء',
+  uRoundsTitle: 'كم جولة تلعبون؟',
+  uRoundsLabel: (n: number, num: (x: number) => string) =>
+    n === 0 ? `حتى ${num(500)} نقطة` : n === 1 ? 'جولة واحدة' : `${num(n)} جولات`,
+  uRoundsHint: 'يفوز صاحب النقاط الأعلى بعد آخر جولة.',
+  uTargetHint: 'أول من يصل إلى ٥٠٠ نقطة يفوز.',
   uHintPlay: 'العب ورقة بنفس اللون أو الرقم أو الرمز، أو اسحب',
   uHintDrawn: 'الورقة التي سحبتها تنفع: العبها أو احتفظ بها',
   uHintColour: 'اختر اللون التالي',
