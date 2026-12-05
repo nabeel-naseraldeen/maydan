@@ -14,7 +14,15 @@ export type SoundKind =
   | 'lifeline'
   | 'turn'
   | 'react'
-  | 'streak';
+  | 'streak'
+  // Saudi Hand
+  | 'cardDraw'
+  | 'cardMeld'
+  | 'cardDiscard'
+  | 'reject'
+  | 'roundWin'
+  | 'roundLose'
+  | 'handWin';
 
 /** Streak length from which a streak is celebrated. */
 export const STREAK_MIN = 3;
@@ -190,6 +198,32 @@ export function playSound(kind: SoundKind, secondsLeft = 5): void {
       break;
     case 'end':
       [523, 659, 784, 1047].forEach((f, i) => tone(ac, f, i * 0.13, 0.3, 'triangle'));
+      break;
+    case 'cardDraw':
+      // a card sliding off the pile
+      burst(ac, 0, 0.09, 'bandpass', 2400, 0.35, 1200);
+      break;
+    case 'cardMeld':
+      [0, 0.06, 0.12].forEach((t) => burst(ac, t, 0.05, 'highpass', 2600, 0.4));
+      tone(ac, 700, 0.1, 0.12, 'triangle', 0.06);
+      break;
+    case 'cardDiscard':
+      burst(ac, 0, 0.07, 'lowpass', 1400, 0.5);
+      break;
+    case 'reject':
+      tone(ac, 300, 0, 0.1, 'square', 0.06);
+      tone(ac, 220, 0.1, 0.16, 'square', 0.06);
+      break;
+    case 'roundWin':
+      [523, 659, 784].forEach((f, i) => tone(ac, f, i * 0.1, 0.22, 'triangle'));
+      break;
+    case 'roundLose':
+      [392, 330, 262].forEach((f, i) => tone(ac, f, i * 0.12, 0.25, 'sine', 0.1));
+      break;
+    case 'handWin':
+      // «هاند»: a bigger fanfare
+      [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(ac, f, i * 0.08, 0.3, 'triangle'));
+      [0.5, 0.62, 0.74].forEach((t) => burst(ac, t, 0.06, 'highpass', 3000, 0.4));
       break;
   }
 }

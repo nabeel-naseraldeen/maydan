@@ -1,0 +1,73 @@
+import { useDigits } from '../../view';
+import {
+  isJoker,
+  isRed,
+  RANK_LABEL,
+  rankOf,
+  suitOf,
+  SUIT_SYMBOL,
+  type CardId,
+  type Stand,
+} from '../../../hand';
+
+/** A playing card drawn in Maydan's style: rank, suit, red or dark; jokers stand out. */
+export function Card({
+  id,
+  as,
+  selected,
+  onClick,
+  small,
+}: {
+  id: CardId;
+  /** What a joker on the table stands for. */
+  as?: Stand;
+  selected?: boolean;
+  onClick?: () => void;
+  small?: boolean;
+}) {
+  const joker = isJoker(id);
+  const suit = joker ? null : suitOf(id);
+  const label = joker
+    ? `جوكر${as ? ` بدل ${RANK_LABEL[as.rank]}${SUIT_SYMBOL[as.suit]}` : ''}`
+    : `${RANK_LABEL[rankOf(id)]}${SUIT_SYMBOL[suit!]}`;
+  const cls = [
+    'pcard',
+    joker ? 'joker' : isRed(suit!) ? 'red' : 'dark',
+    selected ? 'selected' : '',
+    small ? 'small' : '',
+  ].join(' ');
+  const face = joker ? (
+    <>
+      <span class="pc-rank">★</span>
+      <span class="pc-suit">{as ? RANK_LABEL[as.rank] + SUIT_SYMBOL[as.suit] : 'J'}</span>
+    </>
+  ) : (
+    <>
+      <span class="pc-rank">{RANK_LABEL[rankOf(id)]}</span>
+      <span class="pc-suit">{SUIT_SYMBOL[suit!]}</span>
+    </>
+  );
+  if (!onClick) {
+    return (
+      <span class={cls} role="img" aria-label={label}>
+        {face}
+      </span>
+    );
+  }
+  return (
+    <button class={cls} onClick={onClick} aria-pressed={!!selected} aria-label={label}>
+      {face}
+    </button>
+  );
+}
+
+/** The back of a card (stock, opponent's hand). */
+export function CardBack({ small }: { small?: boolean }) {
+  return <span class={`pcard back ${small ? 'small' : ''}`} aria-hidden="true" />;
+}
+
+/** A score that may be negative, kept left-to-right so the minus sign stays in front. */
+export function Points({ n }: { n: number }) {
+  const { num } = useDigits();
+  return <bdi dir="ltr">{n < 0 ? `−${num(-n)}` : num(n)}</bdi>;
+}

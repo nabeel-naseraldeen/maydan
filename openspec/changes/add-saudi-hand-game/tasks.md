@@ -20,9 +20,9 @@
 
 ## 3. Online Hand rooms
 
-- [ ] 3.1 Room game type: the `game` field on room state (missing means quiz), creating a Hand room with a lobby state, and joining that routes by `game`; verify unit tests with the local backend for a Hand room and for an old quiz state without `game`
-- [ ] 3.2 `HandHostEngine`: applies intents through the reducer, runs the 60‑second turn timer and timeout auto-play, round transitions and rematch; verify fake-timer tests for timeout auto-play and round-to-round flow
-- [ ] 3.3 `HandOnlineController`:
+- [x] 3.1 Room game type: the `game` field on room state (missing means quiz), creating a Hand room with a lobby state, and joining that routes by `game`; verify unit tests with the local backend for a Hand room and for an old quiz state without `game`
+- [x] 3.2 `HandHostEngine`: applies intents through the reducer, runs the 60‑second turn timer and timeout auto-play, round transitions and rematch; verify fake-timer tests for timeout auto-play and round-to-round flow
+- [x] 3.3 `HandOnlineController`:
   - the `handView`, `handIntent` (with resend), `handReject` and `handLost` messages;
   - the guest view in the channel and in `rooms.state`;
   - the full state in the host's `localStorage` per version;
@@ -33,16 +33,16 @@
 
 ## 4. Hand UI
 
-- [ ] 4.1 Home game picker («تحدي المعرفة» / «هاند سعودي», with Hand marked online, 2 players) and Arabic strings; verify a browser check that creating a Hand room shows its code, and that joining by code opens the Hand table
-- [ ] 4.2 Card component (rank, suit symbol, red/dark suits, a distinct joker, Maydan styling) and the overlapped hand strip with selection, sort by suit/rank and reordering kept on the device; verify screenshots at 360×640 with 15 cards and a joker, all cards tappable
-- [ ] 4.3 Table screen:
+- [x] 4.1 Home game picker («تحدي المعرفة» / «هاند سعودي», with Hand marked online, 2 players) and Arabic strings; verify a browser check that creating a Hand room shows its code, and that joining by code opens the Hand table
+- [x] 4.2 Card component (rank, suit symbol, red/dark suits, a distinct joker, Maydan styling) and the overlapped hand strip with selection, sort by suit/rank and reordering kept on the device; verify screenshots at 360×640 with 15 cards and a joker, all cards tappable
+- [x] 4.3 Table screen:
   - the opponent's name and card count, the scrollable melds panel, the stock count and top discard, the turn indicator with the timer, and the round and totals;
   - the action buttons «سحب», «خذ الأرض», «نزّل», «ركّب», «ارمِ», «تراجع», each disabled when not usable;
   - the opening progress (x of 51) and Arabic rejection messages;
   - verify a two-player Playwright check at 360×640 and 390×844 with 15 cards and 10 melds: no page scroll or horizontal overflow, and buttons disabled on the opponent's turn
-- [ ] 4.4 Round result and match result screens (round scores, totals, a «هاند» badge, winner or draw, rematch and home); verify a browser check that plays a scripted round to its end and sees the results on both devices
-- [ ] 4.5 Shared `ReactionBar` and bubbles on the Hand table, during rounds and between rounds; verify a two-player browser check that an emoji, a voice line and an imported pack clip all show on the other device and play
-- [ ] 4.6 Card sounds and haptics (draw, meld, discard, rejected move, your turn, round end, a distinct «هاند»), following the settings; verify unit tests for the event-to-sound mapping and that nothing plays with sound off
+- [x] 4.4 Round result and match result screens (round scores, totals, a «هاند» badge, winner or draw, rematch and home); verify a browser check that plays a scripted round to its end and sees the results on both devices
+- [x] 4.5 Shared `ReactionBar` and bubbles on the Hand table, during rounds and between rounds; verify a two-player browser check that an emoji, a voice line and an imported pack clip all show on the other device and play
+- [x] 4.6 Card sounds and haptics (draw, meld, discard, rejected move, your turn, round end, a distinct «هاند»), following the settings; verify unit tests for the event-to-sound mapping and that nothing plays with sound off
 
 ## 5. Docs and release
 

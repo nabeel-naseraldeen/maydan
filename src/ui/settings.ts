@@ -1,4 +1,5 @@
 export type DigitStyle = 'arabic' | 'western';
+export type GameKind = 'quiz' | 'hand';
 
 export interface Settings {
   digits: DigitStyle;
@@ -7,6 +8,8 @@ export interface Settings {
   sound: boolean;
   /** Vibration feedback where supported. */
   haptics: boolean;
+  /** The game the home screen creates rooms for. */
+  game: GameKind;
 }
 
 const KEY = 'maydan.settings';
@@ -16,6 +19,7 @@ const DEFAULTS: Settings = {
   iosGuideDismissed: false,
   sound: true,
   haptics: true,
+  game: 'quiz',
 };
 
 export function loadSettings(): Settings {
@@ -29,6 +33,7 @@ export function loadSettings(): Settings {
       iosGuideDismissed: parsed.iosGuideDismissed === true,
       sound: parsed.sound !== false,
       haptics: parsed.haptics !== false,
+      game: parsed.game === 'hand' ? 'hand' : 'quiz',
     };
   } catch {
     return { ...DEFAULTS };
