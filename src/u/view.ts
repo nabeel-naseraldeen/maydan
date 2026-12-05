@@ -27,6 +27,7 @@ export interface UView {
   called: [boolean, boolean];
   catchable: Seat | null;
   totals: [number, number];
+  rounds: number;
   results: URoundResult[];
   rematch: [boolean, boolean];
   event: UEvent | null;
@@ -56,6 +57,7 @@ export function uViewFor(s: UState, seat: Seat): UView {
     called: s.called,
     catchable: s.catchable,
     totals: s.totals,
+    rounds: s.rounds,
     results: s.results,
     rematch: s.rematch,
     event: s.event,

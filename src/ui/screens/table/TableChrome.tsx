@@ -120,14 +120,22 @@ export function RoomBanners({
   lost,
   host,
   onNewMatch,
+  standInFor,
 }: {
   paused: boolean;
   lost: boolean;
   host: boolean;
   onNewMatch: () => void;
+  /** The guest who left while the computer plays for them. */
+  standInFor?: string | null;
 }) {
   return (
     <>
+      {standInFor && (
+        <div class="banner warn" role="status">
+          {t.standIn(standInFor, t.handBotName)}
+        </div>
+      )}
       {paused && <div class="banner warn">{t.paused}</div>}
       {lost && (
         <div class="banner error" role="alert">

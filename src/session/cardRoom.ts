@@ -2,6 +2,10 @@ import type { Seat } from '../game';
 import type { NetMessage, RoomBackend, RoomChannel, RoomState } from '../net/types';
 import { HOST_GRACE_MS, MAX_RESENDS, RESEND_MS } from './online';
 import { ReactionHub, type Reaction } from './reactions';
+import { driveBot, type BotBrain } from './botDriver';
+
+/** How long the other player may be gone before the computer plays for them. */
+export const STAND_IN_MS = 8000;
 
 /** The parts every card match state and view share. */
 export interface CardMatch {
@@ -31,6 +35,10 @@ export interface CardGame<S extends CardMatch, V extends CardMatch, I, R extends
   nextRound(s: S, random: () => number, now: number): S;
   viewFor(s: S, seat: Seat): V;
   random: () => number;
+  /** The computer player, to stand in for a guest who left. */
+  bot?: () => BotBrain<S, I>;
+  /** Match settings carried by the room's stored lobby view (U's number of rounds). */
+  fromView?(v: V): Partial<S>;
 }
 
 export interface TableHostOptions {
@@ -135,6 +143,8 @@ export interface TableSnapshot<V, R> {
   /** The last move the rules rejected, shown to the player. */
   reject: { reason: R; id: number } | null;
   error: unknown;
+  /** Host only: the guest left and the computer is playing for them until they return. */
+  standIn?: boolean;
 }
 
 /** The host keeps the full match on its own device; it never goes to the server. */
@@ -183,6 +193,8 @@ export class TableOnlineController<S extends CardMatch, V extends CardMatch, I, 
   private resendTimer: ReturnType<typeof setTimeout> | null = null;
   private pauseTimer: ReturnType<typeof setTimeout> | null = null;
   private pingTimer: ReturnType<typeof setInterval> | null = null;
+  private standInTimer: ReturnType<typeof setTimeout> | null = null;
+  private stopStandIn: (() => void) | null = null;
   private reactions = new ReactionHub(
     () => this.snap.seat,
     (m) => this.channel?.send(m),
@@ -215,7 +227,10 @@ export class TableOnlineController<S extends CardMatch, V extends CardMatch, I, 
         this.engine = new TableHostEngine(game, saved.state, opts.host);
         this.snap = { ...this.snap, version: Math.max(version, saved.version) };
       } else {
-        const lobby = game.newLobby([opts.name, '']);
+        const lobby = {
+          ...game.newLobby([opts.name, '']),
+          ...(view && game.fromView ? game.fromView(view) : {}),
+        };
         this.engine = new TableHostEngine(game, lobby, opts.host);
         // a match was under way but this device no longer has it
         if (view && view.phase !== 'lobby') {
@@ -296,7 +311,8 @@ export class TableOnlineController<S extends CardMatch, V extends CardMatch, I, 
 
   close(): void {
     this.closed = true;
-    for (const t of [this.resendTimer, this.pauseTimer]) if (t) clearTimeout(t);
+    for (const t of [this.resendTimer, this.pauseTimer, this.standInTimer]) if (t) clearTimeout(t);
+    this.stopStandIn?.();
     if (this.pingTimer) clearInterval(this.pingTimer);
     this.engine?.dispose();
     this.channel?.close();
@@ -412,7 +428,7 @@ export class TableOnlineController<S extends CardMatch, V extends CardMatch, I, 
     const connected = seats.includes(other);
     const was = this.snap.opponentConnected;
     this.set({ opponentConnected: connected });
-    if (this.snap.seat !== 1) return;
+    if (this.snap.seat === 0) return this.hostPresence(connected);
     if (connected) {
       if (this.pauseTimer) clearTimeout(this.pauseTimer);
       this.pauseTimer = null;
@@ -426,5 +442,29 @@ export class TableOnlineController<S extends CardMatch, V extends CardMatch, I, 
         if (!this.snap.opponentConnected) this.set({ paused: true });
       }, HOST_GRACE_MS);
     }
+  }
+
+  /** Host: the computer plays for a guest who has been gone a while, until they return. */
+  private hostPresence(connected: boolean) {
+    if (connected) {
+      if (this.standInTimer) clearTimeout(this.standInTimer);
+      this.standInTimer = null;
+      if (this.stopStandIn) {
+        this.stopStandIn();
+        this.stopStandIn = null;
+        this.set({ standIn: false });
+      }
+      return;
+    }
+    const brain = this.game.bot;
+    if (!brain || !this.engine || this.stopStandIn || this.standInTimer) return;
+    this.standInTimer = setTimeout(() => {
+      this.standInTimer = null;
+      const engine = this.engine;
+      if (this.closed || this.snap.opponentConnected || !engine) return;
+      if (engine.state.phase === 'lobby') return;
+      this.stopStandIn = driveBot(engine, brain(), { rematch: false });
+      this.set({ standIn: true });
+    }, STAND_IN_MS);
   }
 }

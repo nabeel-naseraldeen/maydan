@@ -21,7 +21,8 @@ export function UResults({
   const ended = v.phase === 'ended';
   const me = v.seat;
   const loser: Seat = r.winner === 0 ? 1 : 0;
-  const champion: Seat = v.totals[0] >= v.totals[1] ? 0 : 1;
+  const champion: Seat | 'draw' =
+    v.totals[0] === v.totals[1] ? 'draw' : v.totals[0] > v.totals[1] ? 0 : 1;
   return (
     <div
       class="overlay hand-results"
@@ -30,7 +31,10 @@ export function UResults({
     >
       <div class="hand-results-card">
         <h2>
-          {ended ? t.handMatchOver : t.handRoundOver} <small class="muted">({num(v.round)})</small>
+          {ended ? t.handMatchOver : t.handRoundOver}{' '}
+          <small class="muted">
+            ({v.rounds ? t.handRound(num(v.round), num(v.rounds)) : num(v.round)})
+          </small>
         </h2>
         <p>{t.handRoundWinner(v.names[r.winner])}</p>
         <p class="u-points">{t.uRoundPoints(num(r.points))}</p>
@@ -52,10 +56,12 @@ export function UResults({
                   <b>
                     <Points n={v.totals[s]} />
                   </b>
-                  <small class="muted">
-                    {' '}
-                    / <bdi dir="ltr">{num(U_RULES.target)}</bdi>
-                  </small>
+                  {!v.rounds && (
+                    <small class="muted">
+                      {' '}
+                      / <bdi dir="ltr">{num(U_RULES.target)}</bdi>
+                    </small>
+                  )}
                 </td>
               </tr>
             ))}
@@ -78,7 +84,9 @@ export function UResults({
         )}
         {ended ? (
           <>
-            <p class="hand-final">{t.handMatchWinner(v.names[champion])}</p>
+            <p class="hand-final">
+              {champion === 'draw' ? t.draw : t.handMatchWinner(v.names[champion])}
+            </p>
             {v.rematch[me] ? (
               <p class="muted">{t.handWaitingRematch}</p>
             ) : (

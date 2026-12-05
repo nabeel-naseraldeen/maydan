@@ -12,7 +12,7 @@ import {
   type UCardId,
   type UColour,
 } from './cards';
-import { U_RULES } from './rules';
+import { U_RULES, uRounds } from './rules';
 import type { UEvent, UIntent, URejectReason, URoundResult, UState } from './state';
 
 export type UStep = { ok: true; state: UState } | { ok: false; reason: URejectReason };
@@ -25,7 +25,7 @@ const pair = <T>(s: Seat, mine: T, theirs: T): [T, T] =>
 const top = (s: UState): UCardId => s.discard[s.discard.length - 1];
 const withEvent = (s: UState, event: UEvent): UState => ({ ...s, event, seq: s.seq + 1 });
 
-export function newULobby(names: [string, string] = ['', '']): UState {
+export function newULobby(names: [string, string] = ['', ''], rounds = 0): UState {
   return {
     game: 'u',
     phase: 'lobby',
@@ -44,6 +44,7 @@ export function newULobby(names: [string, string] = ['', '']): UState {
     called: [false, false],
     catchable: null,
     totals: [0, 0],
+    rounds: uRounds(rounds),
     results: [],
     rematch: [false, false],
     event: null,
@@ -249,7 +250,8 @@ export function endURound(s: UState, winner: Seat, now: number): UState {
   const result: URoundResult = { winner, points, left: [s.hands[0], s.hands[1]] };
   const totals: [number, number] = [...s.totals];
   totals[winner] += points;
-  const done = totals[winner] >= U_RULES.target;
+  // a set number of rounds, or first to the target
+  const done = s.rounds ? s.round >= s.rounds : totals[winner] >= U_RULES.target;
   return {
     ...withEvent(s, { kind: 'roundEnd', result }),
     phase: done ? 'ended' : 'roundEnd',
@@ -287,7 +289,8 @@ export function timeoutUTurn(s: UState, random: () => number, now: number): USta
 }
 
 /** The match winner once it has ended. */
-export function uMatchWinner(s: UState): Seat | null {
+export function uMatchWinner(s: UState): Seat | 'draw' | null {
   if (s.phase !== 'ended') return null;
-  return s.totals[0] >= s.totals[1] ? 0 : 1;
+  if (s.totals[0] === s.totals[1]) return 'draw';
+  return s.totals[0] > s.totals[1] ? 0 : 1;
 }
