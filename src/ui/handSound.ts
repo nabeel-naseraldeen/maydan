@@ -5,7 +5,14 @@ import type { SoundKind } from './sound';
 /** Sounds for what changed between two views of a Hand match, from one player's seat. */
 export function handSoundEvents(prev: HandView | null, next: HandView): SoundKind[] {
   const e = next.event;
-  if (!prev || !e || prev.event === e || JSON.stringify(prev.event) === JSON.stringify(e)) {
+  // the first view of a match: its opening deal still deserves its sounds
+  if (!prev) {
+    if (e?.kind !== 'deal' || next.phase !== 'playing') return [];
+    return next.turn === next.seat
+      ? ['cardShuffle', 'cardDeal', 'turn']
+      : ['cardShuffle', 'cardDeal'];
+  }
+  if (!e || prev.event === e || JSON.stringify(prev.event) === JSON.stringify(e)) {
     // same event: only a new turn of ours can still matter
     return [];
   }
@@ -27,7 +34,7 @@ export function handSoundEvents(prev: HandView | null, next: HandView): SoundKin
       if (next.phase === 'ended') out.push('end');
       break;
     case 'deal':
-      out.push('cardShuffle');
+      out.push('cardShuffle', 'cardDeal');
       if (next.turn === me) out.push('turn');
       break;
   }

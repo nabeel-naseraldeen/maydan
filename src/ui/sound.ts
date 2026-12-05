@@ -21,6 +21,7 @@ export type SoundKind =
   | 'cardDiscard'
   | 'cardPlace'
   | 'cardShuffle'
+  | 'cardDeal'
   | 'reject'
   | 'roundWin'
   | 'roundLose'
@@ -181,12 +182,15 @@ export function tone(
 /** Recorded card sounds (public/sounds/cards). */
 const CARD_FILES = ['draw', 'place', 'shuffle'] as const;
 type CardFile = (typeof CARD_FILES)[number];
-const CARD_SOUND: Partial<Record<SoundKind, { file: CardFile; at: number[] }>> = {
+/** When each dealt card lands: matches the deal motion (320 ms flight, 45 ms apart). */
+const DEAL_AT = Array.from({ length: 15 }, (_, i) => 0.3 + i * 0.045);
+const CARD_SOUND: Partial<Record<SoundKind, { file: CardFile; at: number[]; gain?: number }>> = {
   cardDraw: { file: 'draw', at: [0] },
   cardDiscard: { file: 'place', at: [0] },
   cardPlace: { file: 'place', at: [0] },
   cardMeld: { file: 'place', at: [0, 0.09, 0.18] },
-  cardShuffle: { file: 'shuffle', at: [0] },
+  cardShuffle: { file: 'shuffle', at: [0], gain: 0.6 },
+  cardDeal: { file: 'place', at: DEAL_AT, gain: 0.5 },
 };
 
 /** Play a recorded card sound, or the synthesized stand-in until it has loaded. */
@@ -203,7 +207,7 @@ function playCard(ac: AudioContext, kind: SoundKind): boolean {
     src.buffer = buf;
     src.playbackRate.value = 0.94 + Math.random() * 0.12; // no two cards sound the same
     const g = ac.createGain();
-    g.gain.value = 0.8;
+    g.gain.value = c.gain ?? 0.8;
     src.connect(g).connect(ac.destination);
     src.start(ac.currentTime + t);
   }
@@ -267,6 +271,9 @@ export function playSound(kind: SoundKind, secondsLeft = 5): void {
     case 'cardDiscard':
     case 'cardPlace':
       burst(ac, 0, 0.07, 'lowpass', 1400, 0.5);
+      break;
+    case 'cardDeal':
+      DEAL_AT.forEach((t) => burst(ac, t, 0.05, 'lowpass', 1400, 0.3));
       break;
     case 'cardShuffle':
       for (let i = 0; i < 10; i++) burst(ac, i * 0.05, 0.05, 'bandpass', 2600, 0.25);
