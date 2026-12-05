@@ -80,6 +80,8 @@
 - [x] 9.3 No undo button; taking the ground card only when it can be used this turn (`canUseDiscard`); a refused turn clears its plan
 - [x] 9.4 Leaving a match (quiz or Hand) asks for confirmation
 - [x] 9.5 Copy, cut, paste, the long-press menu and text selection are blocked across the app
+- [x] 9.6 The opening deal plays its sounds
+- [x] 9.7 No screen scrolls: compact menus on short screens, a zoom-to-fit fallback; verify at 320×568, 360×640 and 390×844
 
 ## Workflow follow-up
 

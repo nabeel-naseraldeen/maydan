@@ -1191,7 +1191,7 @@ a.btn {
 #app {
   height: 100dvh;
   min-height: 0;
-  overflow-y: auto; /* menus may scroll on very small phones; game screens never do */
+  overflow: hidden; /* an app: nothing scrolls (menus that do not fit are zoomed out, see fit.ts) */
 }
 
 .screen.game {
@@ -2571,4 +2571,79 @@ span.pcard {
 
 .confirm-actions .btn {
   flex: 1;
+}
+
+/* ===== No scrolling: compact menus on short screens ===== */
+.screen {
+  min-height: 0;
+}
+
+@media (max-height: 760px) {
+  :root {
+    --tap: 44px;
+  }
+
+  .screen:not(.game) {
+    gap: 10px;
+    padding-block: 10px 12px;
+  }
+
+  .stack {
+    gap: 8px;
+  }
+
+  .brand {
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+  }
+
+  .logo {
+    font-size: 44px;
+  }
+
+  .game-tile {
+    min-height: 0;
+    padding: 8px 6px;
+    gap: 2px;
+  }
+
+  .game-tile .emote {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .setting-title {
+    font-size: 16px;
+    margin-block-start: 2px;
+  }
+
+  .screen:not(.game) h1 {
+    font-size: 26px;
+  }
+
+  .screen:not(.game) p {
+    margin-block: 4px;
+  }
+}
+
+/* lifeline picks: fewer description lines on short screens, so none is cut mid-line */
+@media (max-height: 760px) {
+  .game-main .loadout-card small {
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* the smallest phones: names only, so the cards stay readable without shrinking */
+@media (max-height: 600px) {
+  .game-main .loadout-card small,
+  .badge-card small {
+    display: none;
+  }
 }
