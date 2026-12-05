@@ -2,6 +2,7 @@ import { t } from '../strings';
 import { Emote } from './Emote';
 import { useAppUpdate } from '../useAppUpdate';
 import type { GameKind } from '../settings';
+import { Greeting } from './Greeting';
 
 export interface HomeProps {
   name: string;
@@ -38,7 +39,7 @@ export function Home(p: HomeProps) {
         />
         <h1 class="logo display">{t.appName}</h1>
       </div>
-      <p class="muted">{t.tagline}</p>
+      <Greeting name={p.name} />
       <div class="stack">
         {update?.status === 'available' && (
           <div class="banner update stack" style={{ maxWidth: 'none' }}>

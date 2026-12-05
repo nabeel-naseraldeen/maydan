@@ -1,3 +1,5 @@
+import { Backdrop } from './screens/Backdrop';
+import { Splash } from './screens/Splash';
 import { useFitScreen } from './fit';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { bank } from '../content/shipped';
@@ -173,6 +175,7 @@ const JOIN_ERRORS = { not_found: t.roomNotFound, full: t.roomFull, expired: t.ro
 export function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
+  const [splash, setSplash] = useState(true);
   useFitScreen();
   const online = useOnline();
   // the shortest match needs 4 categories
@@ -373,7 +376,9 @@ export function App() {
       <SoundContext.Provider value={settings.sound}>
         <DigitsContext.Provider value={settings.digits}>
           <CategoriesContext.Provider value={categories}>
+            {!['local', 'online', 'bot'].includes(screen.name) && <Backdrop />}
             {body}
+            {splash && <Splash sound={settings.sound} onDone={() => setSplash(false)} />}
             {iosGuide && (
               <IosGuide
                 onDismiss={() => {
