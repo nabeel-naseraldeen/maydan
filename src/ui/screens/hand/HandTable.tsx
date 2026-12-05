@@ -13,7 +13,6 @@ import {
   toPlay,
   type CardId,
   type HandView,
-  type MeldCard,
   type RejectReason,
   type Stage,
   type StageTarget,
@@ -25,8 +24,10 @@ import { playSound } from '../../sound';
 import { t } from '../../strings';
 import { HapticsContext, SoundContext, useDigits } from '../../view';
 import { ReactionBar, ReactionBubble } from '../ReactionBar';
+import { Avatar } from './Avatar';
 import { Card, CardBack, Points } from './Card';
 import { HandResults } from './HandResults';
+import { useCardMotion } from './motion';
 
 const ORDER_KEY = 'maydan.handOrder.';
 
@@ -57,20 +58,50 @@ function useClock(deadline: number, hostNow: () => number): number {
   useEffect(() => {
     const tick = () => setLeft(Math.max(0, deadline - hostNow()));
     tick();
-    const id = setInterval(tick, 500);
+    const id = setInterval(tick, 250);
     return () => clearInterval(id);
   }, [deadline]);
-  return Math.ceil(left / 1000);
+  return left;
+}
+
+/** One overlapped row of the hand; columns are narrower than a card so it always fits. */
+function HandRow({
+  cards,
+  sel,
+  onToggle,
+}: {
+  cards: CardId[];
+  sel: CardId[];
+  onToggle: (c: CardId) => void;
+}) {
+  return (
+    <div
+      class="hand-row"
+      style={{
+        gridTemplateColumns:
+          cards.length > 1
+            ? `repeat(${cards.length - 1}, minmax(0, var(--cw))) var(--cw)`
+            : 'var(--cw)',
+      }}
+    >
+      {cards.map((c) => (
+        <Card key={c} id={c} selected={sel.includes(c)} onClick={() => onToggle(c)} />
+      ))}
+    </div>
+  );
 }
 
 export function HandTable({
   g,
   code,
   onLeave,
+  bot = false,
 }: {
   g: HandGameView;
   code: string;
   onLeave: () => void;
+  /** Playing the computer: its avatar is the robot. */
+  bot?: boolean;
 }) {
   const v = g.view as HandView;
   const { num } = useDigits();
@@ -86,13 +117,12 @@ export function HandTable({
   const [stage, setStage] = useState<Stage>(emptyStage);
   const [order, setOrder] = useState<CardId[]>(() => loadOrder(code));
   const [msg, setMsg] = useState<string | null>(null);
-  const [picking, setPicking] = useState(false);
+  const [sortMode, setSortMode] = useState<'suit' | 'rank'>('suit');
 
   // a new turn or round starts clean
   useEffect(() => {
     setStage(emptyStage());
     setSel([]);
-    setPicking(false);
   }, [v.turn, v.round, v.phase]);
 
   // sounds and vibration for what just happened
@@ -132,12 +162,34 @@ export function HandTable({
     }
   }, [order, v.hand]);
 
+  // where a card that just appeared comes from
+  const root = useRef<HTMLDivElement>(null);
+  const lastTop = useRef<CardId | null>(null);
+  const inHand = new Set(v.hand);
+  const takenFrom = lastTop.current;
+  useCardMotion(root, (id, first) => {
+    if (inHand.has(id)) {
+      return id === takenFrom && !first ? '[data-pile="discard"]' : '[data-pile="stock"]';
+    }
+    if (first) return null;
+    const e = v.event;
+    // the opponent took the discard: the card under it is simply revealed
+    if (id === v.discardTop && e?.kind === 'draw' && e.from === 'discard') return null;
+    return '[data-pile="opp"] .pcard';
+  });
+  useEffect(() => {
+    lastTop.current = v.discardTop;
+  }, [v.discardTop]);
+
   const toggle = (c: CardId) => {
     setMsg(null);
     setSel((s) => (s.includes(c) ? s.filter((x) => x !== c) : [...s, c]));
   };
-  const sortBy = (cmp: (a: CardId, b: CardId) => number) =>
-    setOrder([...arrange(order, v.hand)].sort(cmp));
+  const sortHand = () => {
+    const mode = sortMode === 'suit' ? 'rank' : 'suit';
+    setSortMode(mode);
+    setOrder([...arrange(order, v.hand)].sort(mode === 'suit' ? bySuit : byRank));
+  };
   const move = (dir: -1 | 1) => {
     if (sel.length !== 1) return;
     const cur = arrange(order, [...v.hand, ...(pv?.freed ?? [])]);
@@ -148,25 +200,25 @@ export function HandTable({
     setOrder(cur);
   };
 
-  const onMeld = () => {
-    const r = stageMeld(v.table, stage, sel);
-    if (typeof r === 'string') return fail(r);
+  const staged = (r: Stage) => {
     setStage(r);
     setSel([]);
     setMsg(null);
+    if (soundOn) playSound('cardPlace');
+  };
+  const onMeld = () => {
+    const r = stageMeld(v.table, stage, sel);
+    if (typeof r === 'string') return fail(r);
+    staged(r);
   };
   const onto = (target: StageTarget) => {
     if (!canPlay || !sel.length) return;
     const r = stageOnto(v.table, stage, target, sel, v.opened[me]);
     if (typeof r === 'string') return fail(r);
-    setStage(r);
-    setSel([]);
-    setPicking(false);
-    setMsg(null);
+    staged(r);
   };
   const onUndo = () => {
     setMsg(null);
-    setPicking(false);
     if (!stageIsEmpty(stage)) {
       setStage(emptyStage());
       setSel([]);
@@ -177,41 +229,86 @@ export function HandTable({
     if (sel.length !== 1) return fail('must_discard');
     g.send({ type: 'endTurn', ...toPlay(stage, sel[0]) });
   };
+  const onStock = () => {
+    if (myTurn && !v.drawn) g.send({ type: 'draw', from: 'stock' });
+  };
+  const onDiscardPile = () => {
+    if (!myTurn) return;
+    if (!v.drawn) {
+      if (v.discardTop !== null) g.send({ type: 'draw', from: 'discard' });
+    } else if (sel.length === 1) onDiscard();
+  };
 
-  const secs = useClock(v.deadline, g.hostNow);
+  // the one main button changes with what the player can do now
+  let primary: { label: string; run: () => void; disabled?: boolean } | null = null;
+  if (myTurn && !v.drawn) primary = { label: t.handDraw, run: onStock };
+  else if (canPlay && hand.length === 0) primary = { label: t.handFinish, run: onDiscard };
+  else if (canPlay && sel.length >= 3) primary = { label: t.handMeld, run: onMeld };
+  else if (canPlay && sel.length === 1) primary = { label: t.handDiscard, run: onDiscard };
+  else if (canPlay) primary = { label: t.handDiscard, run: onDiscard, disabled: true };
+
+  const leftMs = useClock(v.deadline, g.hostNow);
+  const pct = playing ? Math.max(0, Math.min(1, leftMs / HAND_RULES.turnMs)) : 0;
+  const secs = Math.ceil(leftMs / 1000);
   const needOpen = !v.opened[me];
   const freshPoints = pv?.points ?? 0;
   const results = v.phase === 'roundEnd' || v.phase === 'ended';
-  const meldCards = (cards: MeldCard[]) =>
-    cards.map((c) => <Card key={c.id} id={c.id} as={c.as} small />);
+  const half = Math.ceil(hand.length / 2);
+  const rows = hand.length > 8 ? [hand.slice(0, half), hand.slice(half)] : [hand];
+  const fan = Math.min(v.opponentCount, 15);
+  const tableMelds = pv?.table ?? v.table;
 
   return (
-    <div class="screen game hand-screen">
-      <div class="row spread game-top">
-        <button class="btn secondary small" onClick={onLeave}>
-          {t.leave}
+    <div class="screen game hand-screen" ref={root}>
+      <div class="hand-top">
+        <button class="hand-icon-btn" onClick={onLeave} aria-label={t.leave}>
+          ✕
         </button>
-        <span class="hand-round">
-          {t.handRound(num(Math.max(1, v.round)), num(HAND_RULES.rounds))}
-        </span>
-        <span class="latin muted">{code}</span>
+        <div class="hand-score" aria-label={t.handTotal}>
+          <span class="hand-score-round">
+            {t.handRound(num(Math.max(1, v.round)), num(HAND_RULES.rounds))}
+          </span>
+          {([0, 1] as Seat[]).map((s) => (
+            <span key={s} class="hand-score-row">
+              <span class={`p-dot p${s}`} />
+              <span class="hand-score-name">{v.names[s]}</span>
+              <b>
+                <Points n={v.totals[s]} />
+              </b>
+            </span>
+          ))}
+        </div>
+        {!bot && <span class="latin muted hand-code">{code}</span>}
       </div>
 
-      <div class={`hand-player p${opp} ${v.turn === opp && playing ? 'on-turn' : ''}`}>
-        {g.reactions.shown[opp] && (
-          <ReactionBubble key={g.reactions.shown[opp]!.id} reaction={g.reactions.shown[opp]!} />
-        )}
-        <span class="name">
-          <span class="dot" />
-          {v.names[opp]}
-          {v.opened[opp] && <small class="hand-opened"> · {t.handOpened}</small>}
-        </span>
-        <span class="hand-count">
-          <CardBack small /> {t.handCards(num(v.opponentCount))}
-        </span>
-        <b class="hand-total">
-          <Points n={v.totals[opp]} />
-        </b>
+      <div class="hand-opp">
+        <div class="hand-fan" data-pile="opp" aria-label={t.handCards(num(v.opponentCount))}>
+          {Array.from({ length: fan }, (_, i) => (
+            <span
+              key={i}
+              class="fan-card"
+              style={{ transform: `rotate(${(i - (fan - 1) / 2) * 6}deg)` }}
+            >
+              <CardBack small />
+            </span>
+          ))}
+          <span class="fan-count">{num(v.opponentCount)}</span>
+        </div>
+        <div class="hand-seat">
+          {g.reactions.shown[opp] && (
+            <ReactionBubble key={g.reactions.shown[opp]!.id} reaction={g.reactions.shown[opp]!} />
+          )}
+          <Avatar
+            name={v.names[opp]}
+            seat={opp}
+            robot={bot}
+            ring={playing && v.turn === opp ? pct : null}
+          />
+          <span class={`name-chip p${opp}`}>
+            {v.names[opp]}
+            {v.opened[opp] && <small> · {t.handOpened}</small>}
+          </span>
+        </div>
       </div>
 
       {g.snap.paused && <div class="banner warn">{t.paused}</div>}
@@ -228,150 +325,141 @@ export function HandTable({
         </div>
       )}
 
-      <section class={`hand-table ${picking ? 'picking' : ''}`} aria-label={t.handTable}>
-        {!v.table.length && !pv?.fresh.length && <p class="muted">{t.handEmptyTable}</p>}
-        {(pv?.table ?? v.table).map((m) => (
+      <section class="felt" aria-label={t.handTable}>
+        <div class={`felt-melds ${canPlay && sel.length ? 'can-drop' : ''}`}>
+          {!tableMelds.length && !pv?.fresh.length && <p class="felt-empty">{t.handEmptyTable}</p>}
+          {tableMelds.map((m) => (
+            <button
+              key={m.id}
+              class={`meld p${m.owner}`}
+              disabled={!canPlay || !sel.length}
+              onClick={() => onto({ kind: 'table', id: m.id })}
+            >
+              {m.cards.map((c) => (
+                <Card key={c.id} id={c.id} as={c.as} small />
+              ))}
+            </button>
+          ))}
+          {pv?.fresh.map((m, i) => (
+            <button
+              key={`f${i}`}
+              class={`meld p${me} fresh`}
+              disabled={!canPlay || !sel.length}
+              onClick={() => onto({ kind: 'fresh', index: i })}
+            >
+              <small class="meld-tag">{t.handNew}</small>
+              {m.cards.map((c) => (
+                <Card key={c.id} id={c.id} as={c.as} small />
+              ))}
+            </button>
+          ))}
+        </div>
+        <div class="felt-piles">
           <button
-            key={m.id}
-            class={`meld p${m.owner}`}
-            disabled={!canPlay || !sel.length}
-            onClick={() => onto({ kind: 'table', id: m.id })}
+            class={`pile ${myTurn && !v.drawn ? 'hint' : ''}`}
+            data-pile="stock"
+            onClick={onStock}
+            disabled={!myTurn || v.drawn}
+            aria-label={`${t.handDraw} · ${t.handStock}: ${num(v.stockCount)}`}
           >
-            {meldCards(m.cards)}
+            <CardBack />
+            <span class="pile-count">{num(v.stockCount)}</span>
           </button>
-        ))}
-        {pv?.fresh.map((m, i) => (
+          <span class="pile-arrows" aria-hidden="true">
+            ‹‹
+          </span>
           <button
-            key={`f${i}`}
-            class={`meld p${me} fresh`}
-            disabled={!canPlay || !sel.length}
-            onClick={() => onto({ kind: 'fresh', index: i })}
+            class={`pile ${myTurn && v.drawn && sel.length === 1 ? 'hint' : ''}`}
+            data-pile="discard"
+            onClick={onDiscardPile}
+            disabled={
+              !myTurn || (!v.drawn && v.discardTop === null) || (v.drawn && sel.length !== 1)
+            }
+            aria-label={v.drawn ? t.handDiscard : `${t.handTake} · ${t.handDiscardPile}`}
           >
-            <small class="meld-tag">{t.handNew}</small>
-            {meldCards(m.cards)}
+            {v.discardTop !== null ? (
+              <Card key={v.discardTop} id={v.discardTop} />
+            ) : (
+              <span class="pcard empty" />
+            )}
           </button>
-        ))}
+        </div>
       </section>
-
-      <div class="hand-middle">
-        <div class="pile" aria-label={`${t.handStock}: ${num(v.stockCount)}`}>
-          <CardBack />
-          <small>{num(v.stockCount)}</small>
-        </div>
-        <div class="pile" aria-label={t.handDiscardPile}>
-          {v.discardTop !== null ? <Card id={v.discardTop} /> : <span class="pcard empty" />}
-          <small>{t.handDiscardPile}</small>
-        </div>
-        <div class={`hand-turn ${myTurn ? 'mine' : ''}`} role="status">
-          <b>{playing ? (v.turn === me ? t.handYourTurn : t.handTheirTurn(v.names[opp])) : ''}</b>
-          {playing && <span class={`latin ${secs <= 10 ? 'low' : ''}`}>{num(secs)}</span>}
-        </div>
-      </div>
 
       <div class="hand-status" aria-live="polite">
         {msg ? (
           <span class="hand-msg">{msg}</span>
-        ) : picking ? (
-          <span>{t.handPickMeld}</span>
-        ) : needOpen && myTurn ? (
-          <span class={freshPoints >= HAND_RULES.openPoints ? 'good' : ''}>
-            {t.handOpening(num(freshPoints), num(HAND_RULES.openPoints))}
+        ) : playing ? (
+          <span class={myTurn ? 'mine' : ''}>
+            {v.turn === me
+              ? v.drawn
+                ? t.handHintPlay
+                : t.handHintDraw
+              : t.handTheirTurn(v.names[opp])}
           </span>
         ) : null}
       </div>
 
-      <div class={`hand-player mine p${me} ${myTurn ? 'on-turn' : ''}`}>
-        {g.reactions.shown[me] && (
-          <ReactionBubble key={g.reactions.shown[me]!.id} reaction={g.reactions.shown[me]!} />
-        )}
-        <span class="name">
-          <span class="dot" />
-          {v.names[me]} (أنت)
-          {v.opened[me] && <small class="hand-opened"> · {t.handOpened}</small>}
-        </span>
-        <span class="hand-sort">
+      <div class="hand-cards" dir="ltr" role="group" aria-label={t.handYourHand}>
+        {rows.map((r, i) => (
+          <HandRow key={i} cards={r} sel={sel} onToggle={toggle} />
+        ))}
+      </div>
+
+      <div class="hand-bar">
+        <div class="hand-seat mine">
+          {g.reactions.shown[me] && (
+            <ReactionBubble key={g.reactions.shown[me]!.id} reaction={g.reactions.shown[me]!} />
+          )}
+          <Avatar name={v.names[me]} seat={me} ring={myTurn ? pct : null} small />
+          {myTurn && <span class={`hand-secs latin ${secs <= 10 ? 'low' : ''}`}>{num(secs)}</span>}
+        </div>
+        <ReactionBar send={g.reactions.send} shown={g.reactions.shown} compact />
+        <div
+          class={`hand-sum ${needOpen && freshPoints >= HAND_RULES.openPoints ? 'good' : ''}`}
+          aria-label={t.handOpening(num(freshPoints), num(HAND_RULES.openPoints))}
+        >
+          <small>{needOpen ? t.handSum : t.handOpened}</small>
+          <b>
+            {needOpen ? (
+              <bdi dir="ltr">
+                {num(freshPoints)}/{num(HAND_RULES.openPoints)}
+              </bdi>
+            ) : (
+              '✓'
+            )}
+          </b>
+        </div>
+        <div class="hand-tools">
           {sel.length === 1 && (
             <>
-              <button class="icon-btn" onClick={() => move(-1)} aria-label={t.handMoveLeft}>
+              <button class="hand-icon-btn" onClick={() => move(-1)} aria-label={t.handMoveLeft}>
                 ◀
               </button>
-              <button class="icon-btn" onClick={() => move(1)} aria-label={t.handMoveRight}>
+              <button class="hand-icon-btn" onClick={() => move(1)} aria-label={t.handMoveRight}>
                 ▶
               </button>
             </>
           )}
-          <button class="icon-btn" onClick={() => sortBy(bySuit)} aria-label={t.handSortSuit}>
-            ♠♥
+          <button
+            class="hand-icon-btn"
+            onClick={sortHand}
+            aria-label={sortMode === 'suit' ? t.handSortRank : t.handSortSuit}
+          >
+            {sortMode === 'suit' ? '٧٨' : '♠♥'}
           </button>
-          <button class="icon-btn" onClick={() => sortBy(byRank)} aria-label={t.handSortRank}>
-            ٧٨
+          {myTurn && (!stageIsEmpty(stage) || v.taken !== null) && (
+            <button class="hand-icon-btn" onClick={onUndo} aria-label={t.handUndo}>
+              ↶
+            </button>
+          )}
+        </div>
+        {primary && (
+          <button class="btn hand-primary" disabled={primary.disabled} onClick={primary.run}>
+            {primary.label}
           </button>
-        </span>
-        <b class="hand-total">
-          <Points n={v.totals[me]} />
-        </b>
+        )}
       </div>
-
-      <div
-        class="hand-strip"
-        dir="ltr"
-        role="group"
-        aria-label={t.handYourHand}
-        style={{
-          gridTemplateColumns:
-            hand.length > 1
-              ? `repeat(${hand.length - 1}, minmax(0, var(--cw))) var(--cw)`
-              : 'var(--cw)',
-        }}
-      >
-        {hand.map((c) => (
-          <Card key={c} id={c} selected={sel.includes(c)} onClick={() => toggle(c)} />
-        ))}
-      </div>
-
-      <div class="hand-actions">
-        <button
-          class="btn small"
-          disabled={!myTurn || v.drawn}
-          onClick={() => g.send({ type: 'draw', from: 'stock' })}
-        >
-          {t.handDraw}
-        </button>
-        <button
-          class="btn small secondary"
-          disabled={!myTurn || v.drawn || v.discardTop === null}
-          onClick={() => g.send({ type: 'draw', from: 'discard' })}
-        >
-          {t.handTake}
-        </button>
-        <button class="btn small secondary" disabled={!canPlay || sel.length < 3} onClick={onMeld}>
-          {t.handMeld}
-        </button>
-        <button
-          class="btn small secondary"
-          disabled={!canPlay || !sel.length || (needOpen && !pv?.fresh.length)}
-          aria-pressed={picking}
-          onClick={() => setPicking((p) => !p)}
-        >
-          {t.handLayoff}
-        </button>
-        <button
-          class="btn small"
-          disabled={!canPlay || (hand.length > 0 && sel.length !== 1)}
-          onClick={onDiscard}
-        >
-          {hand.length === 0 ? t.handFinish : t.handDiscard}
-        </button>
-        <button
-          class="btn small secondary"
-          disabled={!myTurn || (stageIsEmpty(stage) && v.taken === null)}
-          onClick={onUndo}
-        >
-          {t.handUndo}
-        </button>
-      </div>
-
-      <ReactionBar send={g.reactions.send} shown={g.reactions.shown} />
 
       {results && (
         <HandResults view={v} onRematch={() => g.send({ type: 'rematch' })} onLeave={onLeave} />

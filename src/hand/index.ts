@@ -5,3 +5,4 @@ export * from './state';
 export * from './reducer';
 export * from './view';
 export * from './stage';
+export * from './bot';

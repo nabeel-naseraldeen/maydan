@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Choosing a game
-The home screen SHALL let the player choose between «تحدي المعرفة» (the quiz) and «هاند سعودي» before creating a room. Joining by code SHALL NOT ask for a game. Saudi Hand SHALL be marked as online-only for 2 players.
+The home screen SHALL let the player choose between «تحدي المعرفة» (the quiz) and «هاند سعودي» before creating a room. Joining by code SHALL NOT ask for a game. Saudi Hand SHALL offer a 2-player room and a match against the computer.
 
 #### Scenario: Creating a Hand room
 - **WHEN** a player picks «هاند سعودي» and creates a room
@@ -24,11 +24,11 @@ Each card SHALL show its rank and suit symbol with enough contrast to read at ar
 - **THEN** it is visibly different from every natural card
 
 ### Requirement: Selecting and playing cards
-The player SHALL select cards by tapping them. Selected cards SHALL be raised, and actions SHALL be buttons labelled in Arabic: «سحب» (draw), «خذ الأرض» (take the discard), «نزّل» (meld the selection), «ركّب» (lay off on a chosen meld), «ارمِ» (discard) and «تراجع» (undo the current turn's unconfirmed plays). Buttons that cannot be used now SHALL be disabled.
+The player SHALL select cards by tapping them, and selected cards SHALL be raised. One main button labelled in Arabic SHALL follow the turn: «سحب» (draw) before drawing, «نزّل» (meld) with three or more cards selected, «ارمِ» (discard) with one, and «أنهِ الجولة» when no cards are left. The player SHALL also be able to tap the stock to draw, tap the discard to take it (before drawing) or to discard the one selected card (after drawing), tap a meld to lay the selection off on it, and undo the current turn's unconfirmed plays.
 
 #### Scenario: Not the player's turn
 - **WHEN** it is the opponent's turn
-- **THEN** all action buttons are disabled and the player can still select and sort cards
+- **THEN** no main button is shown, the piles cannot be used, and the player can still select and sort cards
 
 ### Requirement: Sorting the hand
 The player SHALL be able to sort their hand by suit or by rank and to move a card to another position. The order SHALL be kept on that device only.
@@ -50,3 +50,24 @@ After each round the screen SHALL show both players' round scores, totals, and w
 #### Scenario: End of a round
 - **WHEN** a round ends
 - **THEN** both players see the round scores and totals before the next round starts
+
+### Requirement: Green-felt table layout
+The Hand table SHALL use Maydan's own layout: a top bar with the round and both totals, the opponent's round avatar with fanned card backs and a name chip, a large rounded green felt holding the melds with the stock and discard in its centre, the player's hand in up to two rows of large overlapping cards, and a bottom bar with the player's avatar, a turn-timer ring, the reactions button and the opening sum (x/51). It SHALL NOT copy another app's characters, art or branding.
+
+#### Scenario: Turn timer
+- **WHEN** it is a player's turn
+- **THEN** a ring around that player's avatar shrinks with the time left and turns red in the last seconds
+
+### Requirement: Card motion
+Cards SHALL move smoothly between the hand, the table and the piles: a drawn card from the stock or discard into the hand, a discarded or melded card from the hand to its place, and the opponent's discards and melds from their hand. A new round SHALL deal the hand card by card. Motion SHALL be skipped when the device asks for reduced motion.
+
+#### Scenario: Opponent discards
+- **WHEN** the opponent discards
+- **THEN** the card glides from the opponent's hand to the discard pile on the player's screen
+
+### Requirement: Play against the computer
+When Hand is selected, the home screen SHALL offer «العب ضد الكمبيوتر». The match SHALL run entirely on the device, work without internet, use the same rules, timer, results and rematch as an online match, and show the computer as «ميدو» with a robot avatar.
+
+#### Scenario: Offline match
+- **WHEN** the device is offline and the player starts a match against the computer
+- **THEN** the match plays normally to its end

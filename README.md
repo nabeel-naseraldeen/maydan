@@ -51,7 +51,7 @@ There is also a single-device "pass the phone" mode.
 
 ### Saudi Hand (هاند سعودي)
 
-Pick «هاند سعودي» on the home screen, create a room and share the code (2 players, online only).
+Pick «هاند سعودي» on the home screen, then create a room and share the code (2 players online), or tap «العب ضد الكمبيوتر» to play the computer on your device (works offline).
 
 - **Cards:** two decks plus 2 jokers (106 cards). Each player gets 14 cards; the starting player gets 15 and only discards on the first turn. The starting player alternates each round.
 - **Turns:** draw from the stock («سحب») or take the top discard («خذ الأرض»), lay down sets and runs, then discard one card («ارمِ»).
@@ -100,7 +100,7 @@ For local two-window testing without Supabase, open the dev server twice with `?
 ### Project layout
 
 - `src/game/` – pure, framework-free rules engine (`(state, action) -> state`).
-- `src/hand/` – Saudi Hand rules: cards, melds, the turn checks, scoring and per-seat views.
+- `src/hand/` – Saudi Hand rules: cards, melds, the turn checks, scoring, per-seat views and the computer player (`bot.ts`).
 - `src/content/` – question bank loading, validation and board filling.
 - `src/session/` – the host engine (timers, board building) and local/online sessions.
 - `src/net/` – room codes and the Supabase realtime backend.
@@ -130,7 +130,9 @@ A free Supabase project pauses after a week without activity. The daily cleanup 
 
 Fonts: [Tajawal](public/licenses/Tajawal-OFL.txt) and [Cairo](public/licenses/Cairo-OFL.txt), SIL Open Font License 1.1, self-hosted so the game works offline.
 
-Reaction sounds and voice lines (`public/sounds/`) were generated with ElevenLabs. The voices are original designed characters, not imitations of real people.
+Reaction sounds, voice lines and card sounds (`public/sounds/`) were generated with ElevenLabs. The voices are original designed characters, not imitations of real people.
+
+Reaction pictures (`public/emotes/`): [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, MIT License.
 
 ### Voice packs
 

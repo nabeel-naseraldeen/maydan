@@ -4,6 +4,7 @@ import { voiceLine } from '../../session/voiceLines';
 import { playReaction } from '../sound';
 import { t } from '../strings';
 import { SoundContext, type ShownReaction } from '../view';
+import { Emote } from './Emote';
 import { VoicePanel } from './VoicePanel';
 
 /**
@@ -14,11 +15,14 @@ export function ReactionBar({
   send,
   shown,
   enabled = true,
+  compact = false,
 }: {
   send: (key: string) => void;
   shown: [ShownReaction | null, ShownReaction | null];
   /** Hide the bar (e.g. after the match); reactions still play. */
   enabled?: boolean;
+  /** Only a round button that opens the panel (the card table). */
+  compact?: boolean;
 }) {
   const soundOn = useContext(SoundContext);
   const [open, setOpen] = useState(false);
@@ -35,12 +39,36 @@ export function ReactionBar({
     playReaction(newest.emoji, newest.icon);
   }, [ids]);
   if (!enabled) return null;
+  const panel = open && (
+    <VoicePanel
+      onPick={(key) => {
+        send(key);
+        setOpen(false);
+      }}
+      onClose={() => setOpen(false)}
+    />
+  );
+  if (compact) {
+    return (
+      <>
+        <button
+          class="react-fab"
+          onClick={() => setOpen((o) => !o)}
+          aria-label={t.reactions}
+          aria-expanded={open}
+        >
+          <Emote emoji="😂" size={30} />
+        </button>
+        {panel}
+      </>
+    );
+  }
   return (
     <>
       <div class="reactions" role="group" aria-label={t.reactions}>
         {REACTIONS.map((e) => (
           <button key={e} onClick={() => send(e)} aria-label={e}>
-            {e}
+            <Emote emoji={e} size={26} />
           </button>
         ))}
         <button
@@ -52,15 +80,7 @@ export function ReactionBar({
           🎙️
         </button>
       </div>
-      {open && (
-        <VoicePanel
-          onPick={(key) => {
-            send(key);
-            setOpen(false);
-          }}
-          onClose={() => setOpen(false)}
-        />
-      )}
+      {panel}
     </>
   );
 }
@@ -72,7 +92,7 @@ export function ReactionBubble({ reaction }: { reaction: ShownReaction }) {
   const text = line?.text ?? reaction.label;
   return (
     <span class={`reaction-bubble ${text ? 'voice' : ''}`} aria-live="polite">
-      {text ? icon : reaction.emoji}
+      <Emote emoji={(text ? icon : reaction.emoji) ?? reaction.emoji} size={text ? 34 : 40} />
       {text && <span class="voice-text">{text}</span>}
     </span>
   );

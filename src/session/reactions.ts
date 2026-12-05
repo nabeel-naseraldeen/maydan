@@ -6,6 +6,27 @@ import { voiceLine } from './voiceLines';
 
 /** Quick reactions a player can send, and how often. */
 export const REACTIONS = ['👏', '😂', '😮', '🔥', '😢', '🤔'] as const;
+/** Silent picture stickers in the reactions panel. */
+export const STICKERS = [
+  '😭',
+  '🥳',
+  '🤲',
+  '🙄',
+  '💃',
+  '🚀',
+  '😳',
+  '👌',
+  '😡',
+  '🧐',
+  '🫤',
+  '😏',
+  '🧠',
+  '😵',
+  '🤨',
+  '🙏',
+  '🎶',
+  '📢',
+] as const;
 export const REACTION_GAP_MS = 1000;
 /** Voice lines last up to ~3 s, so they are spaced further apart. */
 export const VOICE_GAP_MS = 2500;
@@ -14,6 +35,7 @@ export const VOICE_GAP_MS = 2500;
 export function isReaction(key: string): boolean {
   return (
     (REACTIONS as readonly string[]).includes(key) ||
+    (STICKERS as readonly string[]).includes(key) ||
     voiceLine(key) !== null ||
     parsePackKey(key) !== null
   );

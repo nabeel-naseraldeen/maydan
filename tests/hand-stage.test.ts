@@ -53,6 +53,7 @@ describe('composing a turn', () => {
 describe('card sounds', () => {
   const base = { seat: 0, phase: 'playing', turn: 1 } as unknown as HandView;
   const v = (patch: Partial<HandView>) => ({ ...base, ...patch }) as HandView;
+  const same0 = () => v({ event: { kind: 'draw', seat: 1, from: 'stock' } });
   it('maps match events to sounds', () => {
     const prev = v({ event: { kind: 'deal' } });
     expect(handSoundEvents(prev, v({ event: { kind: 'draw', seat: 1, from: 'stock' } }))).toEqual([
@@ -73,6 +74,11 @@ describe('card sounds', () => {
     expect(
       handSoundEvents(prev, v({ phase: 'roundEnd', event: { kind: 'roundEnd', result } })),
     ).toEqual(['handWin']);
+    // a new round is dealt with the shuffle sound
+    expect(handSoundEvents(same0(), v({ turn: 0, event: { kind: 'deal' } }))).toEqual([
+      'cardShuffle',
+      'turn',
+    ]);
     // the same event again (a re-sent view) is silent
     const same = v({ event: { kind: 'draw', seat: 1, from: 'stock' } });
     expect(handSoundEvents(same, v({ event: { kind: 'draw', seat: 1, from: 'stock' } }))).toEqual(
