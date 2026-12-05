@@ -3,7 +3,8 @@ import type { Seat } from '../game';
 import { botDraw, botTurn, newLobby, viewFor, type HandIntent, type HandState } from '../hand';
 import type { ShownReaction } from '../ui/view';
 import { HandHostEngine } from './handHost';
-import { isReaction } from './reactions';
+import { isReaction, REACTION_GAP_MS, VOICE_GAP_MS } from './reactions';
+import { voiceLine } from './voiceLines';
 import { parsePackKey } from './voicePack';
 import { packClip } from './voicePackStore';
 import type { HandSnapshot } from './handOnline';
@@ -48,9 +49,16 @@ export function useBotHand(name: string, botName: string): HandGameView {
   const reactId = useRef(Date.now());
   const later = (fn: () => void, ms: number) => timers.current.push(setTimeout(fn, ms));
 
+  const lastSent = useRef(0);
   const show = (seat: Seat, emoji: string) => {
     if (!isReaction(emoji)) return;
     const clip = parsePackKey(emoji) ? packClip(emoji) : null;
+    if (seat === 0) {
+      // same pacing as an online room: voices at least 2.5 s apart
+      const gap = clip || voiceLine(emoji) ? VOICE_GAP_MS : REACTION_GAP_MS;
+      if (Date.now() - lastSent.current < gap) return;
+      lastSent.current = Date.now();
+    }
     const id = ++reactId.current;
     setShown((cur) => {
       const next = [...cur] as typeof cur;

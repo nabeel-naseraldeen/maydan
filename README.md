@@ -132,7 +132,7 @@ Fonts: [Tajawal](public/licenses/Tajawal-OFL.txt) and [Cairo](public/licenses/Ca
 
 Reaction sounds, voice lines and card sounds (`public/sounds/`) were generated with ElevenLabs. The voices are original designed characters, not imitations of real people.
 
-Reaction pictures (`public/emotes/`) and the joker's jester (`public/cards/joker.webp`): [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, MIT License.
+Reaction pictures (`public/emotes/`) and the joker's jester (`public/cards/joker.webp`) and the computer's picture (`public/avatars/`): [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, MIT License.
 
 ### Voice packs
 

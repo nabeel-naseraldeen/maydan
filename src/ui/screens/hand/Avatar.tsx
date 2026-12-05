@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Seat } from '../../../game';
 import { useDigits } from '../../view';
-import { Emote } from '../Emote';
 
 /** The running turn: when it ends (host clock) and how long a full turn is. */
 export interface TurnClock {
@@ -63,7 +62,17 @@ export function Avatar({
           />
         </svg>
       )}
-      <span class="avatar-face">{robot ? <Emote emoji="🤖" /> : letter}</span>
+      <span class="avatar-face">
+        {robot ? (
+          <img
+            class="avatar-img"
+            src={`${import.meta.env.BASE_URL}avatars/abu-maydan.webp`}
+            alt=""
+          />
+        ) : (
+          letter
+        )}
+      </span>
       {clock && showSecs && <Secs clock={clock} />}
     </span>
   );

@@ -73,6 +73,14 @@
 - [x] 8.3 A distinct joker card: a jester picture (Fluent Emoji, MIT), "JOKER" down the side, a gold and purple frame, and the card it stands for on the table
 - [x] 8.4 The reactions button shows a microphone instead of a laughing face; the sort button is labelled «بالرقم» / «بالنوع»
 
+## 9. Owner feedback, round 3
+
+- [x] 9.1 The computer is «أبو ميدان» with a bearded picture (Fluent Emoji, MIT)
+- [x] 9.2 Voice reactions play at least 2.5 s apart, on the sender and on the listener
+- [x] 9.3 No undo button; taking the ground card only when it can be used this turn (`canUseDiscard`); a refused turn clears its plan
+- [x] 9.4 Leaving a match (quiz or Hand) asks for confirmation
+- [x] 9.5 Copy, cut, paste, the long-press menu and text selection are blocked across the app
+
 ## Workflow follow-up
 
 - Archive the change after the owner confirms the on-device match.

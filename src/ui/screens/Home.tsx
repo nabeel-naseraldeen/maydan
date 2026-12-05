@@ -121,7 +121,7 @@ export function Home(p: HomeProps) {
           </button>
           {p.game === 'hand' ? (
             <button class="btn secondary" onClick={p.onBot}>
-              🤖 {t.handVsBot}
+              🧔🏽 {t.handVsBot}
             </button>
           ) : (
             <button class="btn secondary" disabled={!p.canPlay} onClick={p.onLocal}>
